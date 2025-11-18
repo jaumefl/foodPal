@@ -14,4 +14,13 @@ public class SomeController {
     public String index() {
         return "Hello world!";
     }
+
+    @GetMapping ("/name/{name}")
+    @ResponseBody
+    public String name (@PathVariable( "name" ) String name ) {
+        var sb = new StringBuilder ( "Hello " );
+        sb.append(name);
+        sb.append('!');
+        return sb.toString();
+    }
 }
