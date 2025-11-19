@@ -1,5 +1,6 @@
 package server;
 
+import commons.Name;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import server.database.NameRepository;
@@ -30,6 +31,11 @@ public class SomeController {
         sb.append(name);
         sb.append('!');
         sb . append ( " You are visitor # " ). append(counter.getAndIncrease());
+
+        var n = new Name();
+        n.name = name ;
+        db.save ( n );
+
         return sb.toString();
     }
 }
