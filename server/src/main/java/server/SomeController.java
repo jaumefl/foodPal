@@ -2,13 +2,16 @@ package server;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import server.database.NameRepository;
 
 @Controller
 @RequestMapping("/")
 public class SomeController {
     private CounterService counter ;
-    public SomeController(CounterService counter ){
+    private NameRepository db;
+    public SomeController(CounterService counter,NameRepository db ){
         this.counter = counter;
+        this.db=db;
     }
 
     @GetMapping("/")
