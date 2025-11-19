@@ -15,7 +15,7 @@ public class SomeController {
 
     @GetMapping ("/name/{name}")
     @ResponseBody
-    public String name (@PathVariable( "name" ) String name ) {
+    public String name ( @PathVariable ( "name" ) String name , @RequestParam( "title" ) String title ) {
         var sb = new StringBuilder ( "Hello " );
         sb.append(name);
         sb.append('!');
