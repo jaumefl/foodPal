@@ -6,6 +6,10 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 @RequestMapping("/")
 public class SomeController {
+    private CounterService counter ;
+    public SomeController(CounterService counter ){
+        this.counter = counter;
+    }
 
     @GetMapping("/")
     @ResponseBody
