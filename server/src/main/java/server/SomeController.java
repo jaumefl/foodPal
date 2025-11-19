@@ -26,6 +26,7 @@ public class SomeController {
         }
         sb.append(name);
         sb.append('!');
+        sb . append ( " You are visitor # " ). append(counter.getAndIncrease());
         return sb.toString();
     }
 }
