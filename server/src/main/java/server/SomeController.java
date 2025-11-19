@@ -17,6 +17,9 @@ public class SomeController {
     @ResponseBody
     public String name ( @PathVariable ( "name" ) String name , @RequestParam( "title" ) String title ) {
         var sb = new StringBuilder ( "Hello " );
+        if ( title != null ) {
+            sb.append(title).append(" ");
+        }
         sb.append(name);
         sb.append('!');
         return sb.toString();
