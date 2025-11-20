@@ -48,10 +48,12 @@ public class Main extends Application {
 			return;
 		}
 
-		var overview = FXML.load(QuoteOverviewCtrl.class, "client", "scenes", "QuoteOverview.fxml");
-		var add = FXML.load(AddQuoteCtrl.class, "client", "scenes", "AddQuote.fxml");
+        var login = FXML.load(LoginCtrl.class, "client", "login.fxml");
+        var main = FXML.load(MainSceneCtrl.class, "client", "mainMenu.fxml");
 
-		var mainCtrl = INJECTOR.getInstance(MainCtrl.class);
-		mainCtrl.initialize(primaryStage, overview, add);
+        var primary = INJECTOR.getInstance(PrimaryCtrl.class);
+        primary.init(primaryStage, login, main);
+
+        primaryStage.show();
 	}
 }

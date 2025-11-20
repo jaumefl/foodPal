@@ -28,7 +28,7 @@ public class MyModule implements Module {
     @Override
     public void configure(Binder binder) {
         binder.bind(PrimaryCtrl.class).in(Scopes.SINGLETON );
-        binder.bind(RedCtrl.class).in(Scopes.SINGLETON );
-        binder.bind(BlueCtrl.class).in(Scopes.SINGLETON );
+        binder.bind(LoginCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(MainSceneCtrl.class).in(Scopes.SINGLETON);
     }
 }

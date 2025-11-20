@@ -4,22 +4,28 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 public class PrimaryCtrl {
-    private Stage primaryStage;
-    private Scene redScene;
-    private Scene blueScene;
-    public void init ( Stage primaryStage , Pair < RedCtrl , Parent > red , Pair < BlueCtrl , Parent > blue ) {
-        this.primaryStage = primaryStage;
-        this.redScene = new Scene(red.getValue ());
-        this.blueScene = new Scene(blue.getValue ());
-        showRed();
-        primaryStage.show ();
+
+    private Stage stage;
+    private Scene loginScene;
+    private Scene mainScene;  // optional
+
+    public void init(Stage stage,
+                     Pair<LoginCtrl, Parent> login,
+                     Pair<MainSceneCtrl, Parent> main) {
+        this.stage = stage;
+        this.loginScene = new Scene(login.getValue());
+        this.mainScene = new Scene(main.getValue());
+        showLogin();
+        stage.show();
     }
-    public void showRed () {
-        primaryStage.setTitle("Red!");
-        primaryStage.setScene(redScene);
+
+    public void showLogin() {
+        stage.setTitle("Login");
+        stage.setScene(loginScene);
     }
-    public void showBlue () {
-        primaryStage.setTitle("Blue!");
-        primaryStage.setScene(blueScene);
+
+    public void showMainMenu() {
+        stage.setTitle("Main Menu");
+        stage.setScene(mainScene); // load this like your red/blue scenes
     }
 }
