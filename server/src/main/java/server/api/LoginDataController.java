@@ -9,22 +9,39 @@ import server.database.LoginDataRepository;
 @RequestMapping("/api/users")
 public class LoginDataController {
 
-    private final LoginDataRepository repo;
+    private final LoginDataRepository users;
 
-    public LoginDataController(LoginDataRepository repo) {
-        this.repo = repo;
+    public LoginDataController(LoginDataRepository users) {
+        this.users = users;
     }
 
     @PostMapping("/signup")
     public ResponseEntity<LoginData> signup(@RequestBody LoginData user) {
-
-        // Check if username already exists
-        if (repo.findByUsername(user.username) != null) {
+        var existing = users.findByUsername(user.username);
+        if (existing != null) {
             return ResponseEntity.badRequest().build();
         }
 
-        // Save user in DB
-        LoginData saved = repo.save(user);
+        var saved = users.save(user);
         return ResponseEntity.ok(saved);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginData> login(@RequestBody LoginData user) {
+
+        var existing = users.findByUsername(user.username);
+
+        if (existing == null) {
+            // Username does not exist
+            return ResponseEntity.status(404).build();
+        }
+
+        if (!existing.password.equals(user.password)) {
+            // Wrong password
+            return ResponseEntity.status(401).build();
+        }
+
+        // Login successful
+        return ResponseEntity.ok(existing);
     }
 }
