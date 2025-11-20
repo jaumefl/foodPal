@@ -37,4 +37,10 @@ public class LoginCtrl {
             System.out.println("Invalid credentials.");
         }
     }
+
+    @FXML
+    public void showSignUp() {
+        System.out.println("Transition to sign up");
+        primaryCtrl.showSignup();
+    }
 }
