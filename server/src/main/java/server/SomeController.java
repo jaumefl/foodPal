@@ -1,16 +1,17 @@
 package server;
 
 import commons.Name;
+import server.database.NameRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-import server.database.NameRepository;
+
 
 @Controller
 @RequestMapping("/")
 public class SomeController {
     private CounterService counter ;
     private NameRepository db;
-    public SomeController(CounterService counter,NameRepository db ){
+    public SomeController(CounterService counter,NameRepository db){
         this.counter = counter;
         this.db=db;
     }
@@ -18,7 +19,7 @@ public class SomeController {
     @GetMapping("/")
     @ResponseBody
     public String index() {
-        return "Hello world! pls";
+        return "Hello world!";
     }
 
     @GetMapping ("/name/{name}")
