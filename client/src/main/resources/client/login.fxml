@@ -12,7 +12,8 @@
       <Label layoutX="243.0" layoutY="72.0" text="Login user then pass" />
       <TextField fx:id="usernameField" layoutX="228.0" layoutY="146.0" />
       <Button layoutX="259.0" layoutY="251.0" mnemonicParsing="false" onAction="#login" text="Click to login" />
-      <Button fx:id="signUp" layoutX="171.0" layoutY="301.0" mnemonicParsing="false" text="Haven't logged in? Sign up! TO be implemnted" />
+      <Button fx:id="signUp" layoutX="227.0" layoutY="302.0" mnemonicParsing="false" onAction="#showSignUp" text="Haven't logged in? Sign up!" />
       <PasswordField fx:id="passwordField" layoutX="229.0" layoutY="200.0" />
+      <Button layoutX="234.0" layoutY="356.0" mnemonicParsing="false" text="Forgot password? TODO" />
    </children>
 </AnchorPane>

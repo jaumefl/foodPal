@@ -7,14 +7,17 @@ public class PrimaryCtrl {
 
     private Stage stage;
     private Scene loginScene;
-    private Scene mainScene;  // optional
+    private Scene mainScene;
+    private Scene signUpScene;
 
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,
-                     Pair<MainSceneCtrl, Parent> main) {
+                     Pair<MainSceneCtrl, Parent> main,
+                     Pair<SignUpCtrl, Parent> signUp) {
         this.stage = stage;
         this.loginScene = new Scene(login.getValue());
         this.mainScene = new Scene(main.getValue());
+        this.signUpScene=new Scene(signUp.getValue());
         showLogin();
         stage.show();
     }
@@ -27,5 +30,10 @@ public class PrimaryCtrl {
     public void showMainMenu() {
         stage.setTitle("Main Menu");
         stage.setScene(mainScene); // load this like your red/blue scenes
+    }
+
+    public void showSignup() {
+        stage.setTitle("Sign Up");
+        stage.setScene(signUpScene);
     }
 }

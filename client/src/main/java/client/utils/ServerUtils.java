@@ -25,9 +25,10 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 
+import commons.LoginData;
+import jakarta.ws.rs.core.MediaType;
 import org.glassfish.jersey.client.ClientConfig;
 
-import commons.Quote;
 import jakarta.ws.rs.ProcessingException;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
@@ -36,31 +37,6 @@ import jakarta.ws.rs.core.GenericType;
 public class ServerUtils {
 
 	private static final String SERVER = "http://localhost:8080/";
-
-	public void getQuotesTheHardWay() throws IOException, URISyntaxException {
-		var url = new URI("http://localhost:8080/api/quotes").toURL();
-		var is = url.openConnection().getInputStream();
-		var br = new BufferedReader(new InputStreamReader(is));
-		String line;
-		while ((line = br.readLine()) != null) {
-			System.out.println(line);
-		}
-	}
-
-	public List<Quote> getQuotes() {
-		return ClientBuilder.newClient(new ClientConfig()) //
-				.target(SERVER).path("api/quotes") //
-				.request(APPLICATION_JSON) //
-				.get(new GenericType<List<Quote>>() {});
-	}
-
-	public Quote addQuote(Quote quote) {
-		return ClientBuilder.newClient(new ClientConfig()) //
-				.target(SERVER).path("api/quotes") //
-				.request(APPLICATION_JSON) //
-				.post(Entity.entity(quote, APPLICATION_JSON), Quote.class);
-	}
-
 	public boolean isServerAvailable() {
 		try {
 			ClientBuilder.newClient(new ClientConfig()) //
@@ -73,5 +49,17 @@ public class ServerUtils {
 			}
 		}
 		return true;
-	}
+    }
+    public LoginData signup(LoginData data) {
+        var response = ClientBuilder.newClient()
+                .target("http://localhost:8080/api/users/signup")
+                .request(MediaType.APPLICATION_JSON)
+                .post(Entity.json(data));
+
+        if (response.getStatus() == 200) {
+            return response.readEntity(LoginData.class);
+        } else {
+            throw new RuntimeException("Signup failed: " + response.getStatus());
+        }
+    }
 }

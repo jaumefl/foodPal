@@ -22,9 +22,6 @@ import java.net.URISyntaxException;
 
 import com.google.inject.Injector;
 
-import client.scenes.AddQuoteCtrl;
-import client.scenes.MainCtrl;
-import client.scenes.QuoteOverviewCtrl;
 import client.utils.ServerUtils;
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -50,9 +47,10 @@ public class Main extends Application {
 
         var login = FXML.load(LoginCtrl.class, "client", "login.fxml");
         var main = FXML.load(MainSceneCtrl.class, "client", "mainMenu.fxml");
+        var signUp = FXML.load(SignUpCtrl.class, "client", "signup.fxml");
 
         var primary = INJECTOR.getInstance(PrimaryCtrl.class);
-        primary.init(primaryStage, login, main);
+        primary.init(primaryStage, login, main,signUp);
 
         primaryStage.show();
 	}
