@@ -1,11 +1,14 @@
 package client;
 
+import client.utils.ServerUtils;
 import com.google.inject.Inject;
+import commons.LoginData;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
 public class SignUpCtrl {
+
     @FXML
     private TextField usernameField;
 
@@ -13,32 +16,39 @@ public class SignUpCtrl {
     private PasswordField passwordField;
 
     @FXML
-    private PasswordField passwordConfirmField;
+    private PasswordField confirmField;
 
-    private final PrimaryCtrl primaryCtrl;
+    private final PrimaryCtrl primary;
+    private final ServerUtils server;
+
     @Inject
-    public SignUpCtrl(PrimaryCtrl primaryCtrl) {
-        this.primaryCtrl = primaryCtrl;
+    public SignUpCtrl(PrimaryCtrl primary, ServerUtils server) {
+        this.primary = primary;
+        this.server = server;
     }
 
     @FXML
     public void signUp() {
-        String username=usernameField.getText();
-        String password=passwordField.getText();
-        String passwordConfirm=passwordConfirmField.getText();
-        if(password.equals("")) {
-            System.out.println("Cant be empty");
-            return; //implement other security checks.
-        }
-        // will username or password be unique?? Or will we use salting so they both can. Hmm. Question one must ask themselves.
-        if(!password.equals(passwordConfirm)){
-            System.out.println("Passwords don't match!");
+        var username = usernameField.getText();
+        var password = passwordField.getText();
+        var confirm = confirmField.getText();
+
+        if (username.isBlank() || password.isBlank()) {
+            System.out.println("Fields cannot be empty!");
             return;
         }
-        System.out.println("Login successful!");
-        // append to database
-        primaryCtrl.showLogin();
 
+        if (!password.equals(confirm)) {
+            System.out.println("Passwords do not match!");
+            return;
+        }
 
+        try {
+            server.signup(new LoginData(username, password));
+            System.out.println("Signup OK");
+            primary.showLogin();
+        } catch (Exception e) {
+            System.out.println("Signup failed: username exists");
+        }
     }
 }

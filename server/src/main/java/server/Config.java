@@ -28,9 +28,5 @@ public class Config {
         return new Random();
     }
 
-    @Bean
-    //@Scope(value = WebApplicationContext.SCOPE_SESSION,proxyMode = ScopedProxyMode.TARGET_CLASS )
-    public CounterService getCounterService() {
-        return new CounterService();
-    }
+
 }
