@@ -51,7 +51,6 @@ public class SignUpCtrl {
             System.out.println("Signup failed: username exists");
         }
     }
-
     @FXML
     public void goToLogin(){
         System.out.println("Going back to login");

@@ -47,6 +47,7 @@ public class LoginCtrl {
             System.out.println("Login failed: " + e.getMessage());
         }
     }
+
     @FXML
     public void showSignUp() {
         System.out.println("Transition to sign up");
