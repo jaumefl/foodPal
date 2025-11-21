@@ -11,10 +11,12 @@ public class MainSceneCtrl {
         this.primaryCtrl = primaryCtrl;
     }
 
+
+
     @FXML
-    public void goToLogin(){
-        System.out.println("Going back to login");
-        primaryCtrl.showLogin();
+    public void goToUserMangment(){
+        System.out.println("Going to user manager");
+        primaryCtrl.showUserManagerScene();
     }
 
 

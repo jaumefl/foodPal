@@ -9,15 +9,18 @@ public class PrimaryCtrl {
     private Scene loginScene;
     private Scene mainScene;
     private Scene signUpScene;
+    private Scene userMangerScene;
 
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,
                      Pair<MainSceneCtrl, Parent> main,
-                     Pair<SignUpCtrl, Parent> signUp) {
+                     Pair<SignUpCtrl, Parent> signUp,
+                     Pair<UserManagmentCtrl, Parent> userManger) {
         this.stage = stage;
         this.loginScene = new Scene(login.getValue());
         this.mainScene = new Scene(main.getValue());
         this.signUpScene=new Scene(signUp.getValue());
+        this.userMangerScene=new Scene(userManger.getValue());
         showLogin();
         stage.show();
     }
@@ -35,5 +38,10 @@ public class PrimaryCtrl {
     public void showSignup() {
         stage.setTitle("Sign Up");
         stage.setScene(signUpScene);
+    }
+
+    public void showUserManagerScene() {
+        stage.setTitle("UserManagerScene");
+        stage.setScene(userMangerScene);
     }
 }
