@@ -18,8 +18,10 @@ Agenda Items :
 - < Agenda - item 1 > (databases schema min 5)
 - < Agenda - item 2 > (Additional feature min 5)
 - < Agenda - item 3 > (Git min 5)
-- < Agenda - item 3 > (Ask question min 5)
-- < Agenda - item 3 > (Ask about agenda min 5)
+- < Agenda - item 4 > (Ask question min 5)
+- < Agenda - item 5 > (Ask about agenda min 5)
+- < Agenda - item 6 > (Talk about current changes min 4)
+- < Agenda - item 7 > (Talk about code of conduct)
 - Feedback round : What went well and what can be improved next time 
-- Planned meeting duration 30 min however vraible
+- Planned meeting duration 30 min however variable
 - Closure (1 min )
