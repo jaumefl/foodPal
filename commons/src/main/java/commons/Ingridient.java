@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class Ingridient {
-    public String name;
+    public String name; //primary key
     public int protien; // optionals don't work. May be null
     public boolean allergen;
     public boolean vegeterian;
