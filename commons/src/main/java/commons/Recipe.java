@@ -14,7 +14,7 @@ public class Recipe {
 
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "recipie_id")
-    public List<Ingridient> ingridients;
+    public List<Ingredient> ingredients;
 
     @ElementCollection
     public List<String> cookingTools;
@@ -26,11 +26,11 @@ public class Recipe {
 
     public Recipe(String name,
                   List<String> cookingTools,
-                  List<Ingridient> ingridients,
+                  List<Ingredient> ingredients,
                   List<String> steps) {
         this.name = name;
         this.cookingTools = cookingTools;
-        this.ingridients = ingridients;
+        this.ingredients = ingredients;
         this.steps = steps;
     }
 }

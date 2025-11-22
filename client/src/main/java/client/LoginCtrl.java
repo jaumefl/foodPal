@@ -41,6 +41,8 @@ public class LoginCtrl {
             LoginData loggedIn = server.login(request);
 
             System.out.println("Login successful for user: " + loggedIn.username);
+            primaryCtrl.loggedInUser = loggedIn;
+
             primaryCtrl.showMainMenu();
 
         } catch (Exception e) {

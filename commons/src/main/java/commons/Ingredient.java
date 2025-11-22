@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import java.util.List;
 
 @Entity
-public class Ingridient {
+public class Ingredient {
     @Id
     @GeneratedValue
     public long id;
@@ -28,10 +28,10 @@ public class Ingridient {
     @ElementCollection
     public List<String> minerals; // could have 2D array or second array with quantity later
 
-    public Ingridient() {
+    public Ingredient() {
     }
 
-    public Ingridient(boolean allergen, int fat, int fiber, List<String> minerals, String name, int protein, boolean vegan, boolean vegetarian) {
+    public Ingredient(boolean allergen, int fat, int fiber, List<String> minerals, String name, int protein, boolean vegan, boolean vegetarian) {
         this.allergen = allergen;
         this.fat = fat;
         this.fiber = fiber;

@@ -44,4 +44,17 @@ public class LoginDataController {
         // Login successful
         return ResponseEntity.ok(existing);
     }
+    @DeleteMapping("/delete/{username}")
+    public ResponseEntity<Void> deleteUser(@PathVariable String username) {
+
+        var existing = users.findByUsername(username);
+
+        if (existing == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        users.delete(existing);
+        return ResponseEntity.ok().build();
+    }
+
 }

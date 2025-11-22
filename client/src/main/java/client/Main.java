@@ -48,7 +48,7 @@ public class Main extends Application {
         var login = FXML.load(LoginCtrl.class, "client", "login.fxml");
         var main = FXML.load(MainSceneCtrl.class, "client", "mainScene.fxml");
         var signUp = FXML.load(SignUpCtrl.class, "client", "signup.fxml");
-        var userManger = FXML.load(UserManagmentCtrl.class, "client", "userManagment.fxml");
+        var userManger = FXML.load(UserManagementCtrl.class, "client", "userManagment.fxml");
 
 
         var primary = INJECTOR.getInstance(PrimaryCtrl.class);

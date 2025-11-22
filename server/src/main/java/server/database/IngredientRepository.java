@@ -1,9 +1,9 @@
 package server.database;
 
 
-import commons.Ingridient;
+import commons.Ingredient;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface IngredientRepository extends JpaRepository<Ingridient, Long> {
-    Ingridient findByName(String name);
+public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
+    Ingredient findByName(String name);
 }

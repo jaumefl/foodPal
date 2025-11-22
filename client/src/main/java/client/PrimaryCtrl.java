@@ -1,4 +1,5 @@
 package client;
+import commons.LoginData;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -10,12 +11,15 @@ public class PrimaryCtrl {
     private Scene mainScene;
     private Scene signUpScene;
     private Scene userMangerScene;
+    public LoginData loggedInUser;
+
+
 
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,
                      Pair<MainSceneCtrl, Parent> main,
                      Pair<SignUpCtrl, Parent> signUp,
-                     Pair<UserManagmentCtrl, Parent> userManger) {
+                     Pair<UserManagementCtrl, Parent> userManger) {
         this.stage = stage;
         this.loginScene = new Scene(login.getValue());
         this.mainScene = new Scene(main.getValue());

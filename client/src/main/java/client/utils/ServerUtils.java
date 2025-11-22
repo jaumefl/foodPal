@@ -73,4 +73,12 @@ public class ServerUtils {
         throw new RuntimeException("Login failed: " + response.getStatus());
     }
 
+    public void deleteUser(String username) {
+        ClientBuilder.newClient()
+                .target("http://localhost:8080/api/users/delete/" + username)
+                .request()
+                .delete();
+    }
+
+
 }
