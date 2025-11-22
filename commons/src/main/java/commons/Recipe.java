@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-public class Recipie {
+public class Recipe {
 
     @Id
     @GeneratedValue
@@ -22,12 +22,12 @@ public class Recipie {
     @ElementCollection
     public List<String> steps;
 
-    public Recipie() {}
+    public Recipe() {}
 
-    public Recipie(String name,
-                   List<String> cookingTools,
-                   List<Ingridient> ingridients,
-                   List<String> steps) {
+    public Recipe(String name,
+                  List<String> cookingTools,
+                  List<Ingridient> ingridients,
+                  List<String> steps) {
         this.name = name;
         this.cookingTools = cookingTools;
         this.ingridients = ingridients;

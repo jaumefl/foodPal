@@ -16,26 +16,29 @@ public class Ingridient {
 
 
     public String name;
-    public int protien; // optionals don't work. May be null
+    public int protein; // optionals don't work. May be null
     public boolean allergen;
-    public boolean vegeterian;
+    public boolean vegetarian;
     public boolean vegan;
     public int fiber;
     public int fat;
+    public int calories;
+
+
     @ElementCollection
     public List<String> minerals; // could have 2D array or second array with quantity later
 
     public Ingridient() {
     }
 
-    public Ingridient(boolean allergen, int fat, int fiber, List<String> minerals, String name, int protien, boolean vegan, boolean vegeterian) {
+    public Ingridient(boolean allergen, int fat, int fiber, List<String> minerals, String name, int protein, boolean vegan, boolean vegetarian) {
         this.allergen = allergen;
         this.fat = fat;
         this.fiber = fiber;
         this.minerals = minerals;
         this.name = name;
-        this.protien = protien;
+        this.protein = protein;
         this.vegan = vegan;
-        this.vegeterian = vegeterian;
+        this.vegetarian = vegetarian;
     }
 }
