@@ -83,6 +83,11 @@ public class ServerUtils {
                 .delete();
     }
 
+    /**
+     * Contacts server and asks for list of recipes.
+     * @return
+     */
+
     public List<Recipe> getAllRecipes() {
         Recipe[] array = ClientBuilder.newClient()
                 .target("http://localhost:8080/api/recipes/")

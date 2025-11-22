@@ -11,18 +11,18 @@ import java.util.List;
 @RequestMapping("/api/recipes")
 public class RecipeController {
 
-    private final RecipeRepository RecipeRepo;
+    private final RecipeRepository recipeRepo;
 
     public RecipeController(RecipeRepository repo) {
-        this.RecipeRepo = repo;
+        this.recipeRepo = repo;
     }
 
     /**
-     * sql query to find all recipes.
-     * @return
+     * Sends a get request to server which is then processed in server utils. 
+     * @return list of recipes in server.
      */
     @GetMapping("/")
     public List<Recipe> getAllRecipes() {
-        return RecipeRepo.findAll();
+        return recipeRepo.findAll();
     }
 }
