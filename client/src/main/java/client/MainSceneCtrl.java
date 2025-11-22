@@ -1,25 +1,62 @@
 package client;
 
+import client.utils.ServerUtils;
 import com.google.inject.Inject;
+import commons.Recipe;
 import javafx.fxml.FXML;
+import javafx.scene.control.ListView;
+
+import java.util.List;
 
 public class MainSceneCtrl {
 
     private final PrimaryCtrl primaryCtrl;
+    private final ServerUtils server;
     @Inject
-    public MainSceneCtrl(PrimaryCtrl primaryCtrl) {
+    public MainSceneCtrl(PrimaryCtrl primaryCtrl,ServerUtils server) {
+        this.server=server;
         this.primaryCtrl = primaryCtrl;
     }
 
 
 
     @FXML
-    public void goToUserMangment(){
+    public void goToUserManagement(){
         System.out.println("Going to user manager");
         primaryCtrl.showUserManagerScene();
     }
 
 
+    /**
+     * Initializes list for recipes.
+     */
+    @FXML
+    private ListView<String> recipeList;
 
-    // once you've logged in, do tings.
+
+    private List<Recipe> recipes;
+
+    @FXML
+    public void initialize() {
+        System.out.println("MainSceneCtrl initialized!");
+
+        // Load recipe names
+        List<Recipe> recipes = server.getAllRecipes();
+
+        recipeList.getItems().clear();
+
+        for (Recipe r : recipes) {
+            recipeList.getItems().add(r.name);
+        }
+
+        // Open popup when selecting a recipe
+        recipeList.setOnMouseClicked(e -> {
+            String selected = recipeList.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                System.out.println("Clicked recipe: " + selected);
+                // TODO: open popup
+            }
+        });
+    }
+
 }

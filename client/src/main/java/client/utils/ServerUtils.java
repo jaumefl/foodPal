@@ -19,9 +19,12 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
 
 import java.net.ConnectException;
+import java.util.Arrays;
+import java.util.List;
 
 
 import commons.LoginData;
+import commons.Recipe;
 import jakarta.ws.rs.core.MediaType;
 import org.glassfish.jersey.client.ClientConfig;
 
@@ -79,6 +82,16 @@ public class ServerUtils {
                 .request()
                 .delete();
     }
+
+    public List<Recipe> getAllRecipes() {
+        Recipe[] array = ClientBuilder.newClient()
+                .target("http://localhost:8080/api/recipes/")
+                .request(MediaType.APPLICATION_JSON)
+                .get(Recipe[].class);
+
+        return Arrays.asList(array);
+    }
+
 
 
 }
