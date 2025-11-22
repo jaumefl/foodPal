@@ -36,6 +36,9 @@ public class MainSceneCtrl {
 
     private List<Recipe> recipes;
 
+    /**
+     * Initializes the list view in the fxml files and details what happens when one clicks on recipe.
+     */
     @FXML
     public void initialize() {
         System.out.println("MainSceneCtrl initialized!");

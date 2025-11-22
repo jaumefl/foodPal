@@ -15,6 +15,11 @@ public class LoginDataController {
         this.users = users;
     }
 
+    /**
+     * Adds a new user to the database
+     * @param user
+     * @return
+     */
     @PostMapping("/signup")
     public ResponseEntity<LoginData> signup(@RequestBody LoginData user) {
         var existing = users.findByUsername(user.username);
@@ -26,6 +31,11 @@ public class LoginDataController {
         return ResponseEntity.ok(saved);
     }
 
+    /**
+     * Verifies user is in the database
+     * @param user
+     * @return
+     */
     @PostMapping("/login")
     public ResponseEntity<LoginData> login(@RequestBody LoginData user) {
 
@@ -44,6 +54,12 @@ public class LoginDataController {
         // Login successful
         return ResponseEntity.ok(existing);
     }
+
+    /**
+     * Deletes user from database.
+     * @param username
+     * @return
+     */
     @DeleteMapping("/delete/{username}")
     public ResponseEntity<Void> deleteUser(@PathVariable String username) {
 

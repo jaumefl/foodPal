@@ -17,6 +17,10 @@ public class RecipeController {
         this.RecipeRepo = repo;
     }
 
+    /**
+     * sql query to find all recipes.
+     * @return
+     */
     @GetMapping("/")
     public List<Recipe> getAllRecipes() {
         return RecipeRepo.findAll();

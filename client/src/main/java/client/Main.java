@@ -35,6 +35,11 @@ public class Main extends Application {
 		launch();
 	}
 
+    /**
+     * Starts the application and initialize primary with all my fxml files.
+     * @param primaryStage
+     * @throws Exception
+     */
 	@Override
 	public void start(Stage primaryStage) throws Exception {
 

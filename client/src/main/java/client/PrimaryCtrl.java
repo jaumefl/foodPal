@@ -14,7 +14,15 @@ public class PrimaryCtrl {
     public LoginData loggedInUser;
     public Scene recipePopupScene;
 
-
+    /**
+     * To initialize PrimaryCtrl
+     * @param stage
+     * @param login
+     * @param main
+     * @param signUp
+     * @param userManger
+     * @param recipePopup
+     */
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,
                      Pair<MainSceneCtrl, Parent> main,
@@ -30,26 +38,41 @@ public class PrimaryCtrl {
         showLogin();
         stage.show();
     }
-
+    /**
+     * Shows login
+     */
     public void showLogin() {
         stage.setTitle("Login");
         stage.setScene(loginScene);
     }
 
+    /**
+     * Shows main menu
+     */
     public void showMainMenu() {
         stage.setTitle("Main Menu");
         stage.setScene(mainScene); // load this like your red/blue scenes
     }
 
+    /**
+     * Shows sign up
+     */
     public void showSignup() {
         stage.setTitle("Sign Up");
         stage.setScene(signUpScene);
     }
 
+    /**
+     * Shows user manager screen
+     */
     public void showUserManagerScene() {
         stage.setTitle("UserManagerScene");
         stage.setScene(userMangerScene);
     }
+
+    /**
+     * Shows recipe popup
+     */
     public void showRecipePopup() {
         stage.setTitle("RecipePopupScene");
         stage.setScene(recipePopupScene);
