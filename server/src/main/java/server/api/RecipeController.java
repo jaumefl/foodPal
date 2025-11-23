@@ -18,7 +18,7 @@ public class RecipeController {
     }
 
     /**
-     * Sends a get request to server which is then processed in server utils. 
+     * Sends a get request to server which is then processed in server utils.
      * @return list of recipes in server.
      */
     @GetMapping("/")

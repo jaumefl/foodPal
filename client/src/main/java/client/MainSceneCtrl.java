@@ -62,4 +62,14 @@ public class MainSceneCtrl {
         });
     }
 
+
+    /**
+     * opens recipie FXML for the purpose of adding one.
+     */
+    @FXML
+    public void AddRecipe(){
+        System.out.println("adding recipe");
+        primaryCtrl.showAddRecipe();
+    }
+
 }
