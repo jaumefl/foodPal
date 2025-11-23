@@ -61,7 +61,7 @@ public class AddRecipeCtrl {
     }
     @FXML
     public void AddIngredient(){
-        
+
     }
 
 }
