@@ -11,15 +11,15 @@
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.AddRecipeCtrl">
    <children>
       <Label text="Add name" />
-      <TextField prefHeight="25.0" prefWidth="472.0" />
+      <TextField fx:id="nameField" prefHeight="25.0" prefWidth="472.0" />
       <Label text="Add method. NOTE AFTER AN ENTER YOU WILL GET THE NEXT STEP. STORED AS LIST" />
-      <TextArea prefHeight="57.0" prefWidth="600.0" />
+      <TextArea fx:id="stepsField" prefHeight="57.0" prefWidth="600.0" />
       <Label text="Add ingredient" />
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="40.0">
          <children>
-            <Button mnemonicParsing="false" text="Save" />
+            <Button mnemonicParsing="false" onAction="#Save" text="Save\ADD" />
             <Button mnemonicParsing="false" text="Add ingredient" />
-            <Button mnemonicParsing="false" text="Cancel (Go back)" />
+            <Button mnemonicParsing="false" onAction="#GoToMain" text="Cancel (Go back)" />
          </children>
       </HBox>
    </children>

@@ -97,6 +97,18 @@ public class ServerUtils {
         return Arrays.asList(array);
     }
 
+    /**
+     * Adds recipe to server database.
+     * @param recipe recipe to request.
+     * @return tells us if it can be added to server
+     */
+    public Recipe addRecipe(Recipe recipe) {
+        return ClientBuilder.newClient()
+                .target("http://localhost:8080/api/recipes/")
+                .request(MediaType.APPLICATION_JSON)
+                .post(Entity.json(recipe))
+                .readEntity(Recipe.class);
+    }
 
 
 }

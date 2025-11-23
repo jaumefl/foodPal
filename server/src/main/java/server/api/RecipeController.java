@@ -25,4 +25,10 @@ public class RecipeController {
     public List<Recipe> getAllRecipes() {
         return recipeRepo.findAll();
     }
+
+    @PostMapping("/")
+    public Recipe addRecipe(@RequestBody Recipe recipe) {
+        return recipeRepo.save(recipe);
+    }
+
 }

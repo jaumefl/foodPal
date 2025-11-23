@@ -13,7 +13,7 @@ public class Recipe {
     public String name;
 
     @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "recipie_id")
+    @JoinColumn(name = "recipe_id")
     public List<Ingredient> ingredients;
 
     @ElementCollection
