@@ -15,22 +15,27 @@ public class PrimaryCtrl {
     public Scene recipePopupScene;
     public Scene addRecipeScene;
     public MainSceneCtrl mainSceneCtrl;
+    public Scene ingredientManagerScene;
+
     /**
-     * To initialize PrimaryCtrl
+     * initialize primaryCtrl. this is a injectable that you use across all FXML files to access/interact with other FXML files.
      * @param stage
      * @param login
      * @param main
      * @param signUp
      * @param userManger
      * @param recipePopup
+     * @param addRecipe
+     * @param ingredientManager
      */
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,
                      Pair<MainSceneCtrl, Parent> main,
                      Pair<SignUpCtrl, Parent> signUp,
                      Pair<UserManagementCtrl, Parent> userManger,
-                        Pair<RecipePopupCtrl, Parent> recipePopup,
-                     Pair<AddRecipeCtrl, Parent> addRecipe) {
+                     Pair<RecipePopupCtrl, Parent> recipePopup,
+                     Pair<AddRecipeCtrl, Parent> addRecipe,
+                     Pair<IngredientManagerCtrl, Parent> ingredientManager) {
         this.stage = stage;
         this.loginScene = new Scene(login.getValue());
         this.mainScene = new Scene(main.getValue());
@@ -39,6 +44,8 @@ public class PrimaryCtrl {
         this.userMangerScene=new Scene(userManger.getValue());
         this.recipePopupScene=new Scene(recipePopup.getValue());
         this.addRecipeScene=new Scene(addRecipe.getValue());
+        this.ingredientManagerScene=new Scene(ingredientManager.getValue());
+
         showLogin();
         stage.show();
     }
