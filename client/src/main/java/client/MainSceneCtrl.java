@@ -42,16 +42,7 @@ public class MainSceneCtrl {
     @FXML
     public void initialize() {
         System.out.println("MainSceneCtrl initialized!");
-
-        // Load recipe names
-        List<Recipe> recipes = server.getAllRecipes();
-
-        recipeList.getItems().clear();
-
-        for (Recipe r : recipes) {
-            recipeList.getItems().add(r.name);
-        }
-
+        refreshRecipes();
         // Open popup when selecting a recipe
         recipeList.setOnMouseClicked(e -> {
             String selected = recipeList.getSelectionModel().getSelectedItem();
@@ -62,6 +53,21 @@ public class MainSceneCtrl {
         });
     }
 
+    /**
+     * Refreshes recipes each time a new one is added.
+     */
+    public void refreshRecipes() {
+        // loads recipe names.
+        System.out.println("Refreshing recipes...");
+        List<Recipe> recipes = server.getAllRecipes();
+
+        recipeList.getItems().clear();
+        for (Recipe r : recipes) {
+            recipeList.getItems().add(r.name);
+        }
+    }
+
+
 
     /**
      * opens recipie FXML for the purpose of adding one.
@@ -71,5 +77,7 @@ public class MainSceneCtrl {
         System.out.println("adding recipe");
         primaryCtrl.showAddRecipe();
     }
+
+
 
 }

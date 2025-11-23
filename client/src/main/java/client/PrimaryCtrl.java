@@ -14,6 +14,7 @@ public class PrimaryCtrl {
     public LoginData loggedInUser;
     public Scene recipePopupScene;
     public Scene addRecipeScene;
+    public MainSceneCtrl mainSceneCtrl;
     /**
      * To initialize PrimaryCtrl
      * @param stage
@@ -33,6 +34,7 @@ public class PrimaryCtrl {
         this.stage = stage;
         this.loginScene = new Scene(login.getValue());
         this.mainScene = new Scene(main.getValue());
+        this.mainSceneCtrl=main.getKey();
         this.signUpScene=new Scene(signUp.getValue());
         this.userMangerScene=new Scene(userManger.getValue());
         this.recipePopupScene=new Scene(recipePopup.getValue());
