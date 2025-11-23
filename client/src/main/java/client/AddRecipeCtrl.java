@@ -3,7 +3,6 @@ package client;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Ingredient;
-import commons.LoginData;
 import commons.Recipe;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
