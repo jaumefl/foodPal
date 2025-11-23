@@ -31,7 +31,7 @@ public class Ingredient {
     public Ingredient() {
     }
 
-    public Ingredient(boolean allergen, int fat, int fiber, List<String> minerals, String name, int protein, boolean vegan, boolean vegetarian) {
+    public Ingredient(boolean allergen, int fat, int fiber, List<String> minerals, String name, int protein, boolean vegan, boolean vegetarian,int calories) {
         this.allergen = allergen;
         this.fat = fat;
         this.fiber = fiber;
@@ -40,5 +40,6 @@ public class Ingredient {
         this.protein = protein;
         this.vegan = vegan;
         this.vegetarian = vegetarian;
+        this.calories=calories;
     }
 }

@@ -16,6 +16,9 @@ public class Recipe {
     @JoinColumn(name = "recipe_id")
     public List<Ingredient> ingredients;
 
+    @ManyToOne
+    public LoginData createdBy;
+
     @ElementCollection
     public List<String> cookingTools;
 
@@ -27,10 +30,12 @@ public class Recipe {
     public Recipe(String name,
                   List<String> cookingTools,
                   List<Ingredient> ingredients,
-                  List<String> steps) {
+                  List<String> steps,
+                  LoginData createdBy) {
         this.name = name;
         this.cookingTools = cookingTools;
         this.ingredients = ingredients;
         this.steps = steps;
+        this.createdBy=createdBy;
     }
 }

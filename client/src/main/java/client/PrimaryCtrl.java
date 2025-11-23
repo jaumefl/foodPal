@@ -11,7 +11,7 @@ public class PrimaryCtrl {
     private Scene mainScene;
     private Scene signUpScene;
     private Scene userMangerScene;
-    public LoginData loggedInUser;
+    public LoginData loggedInUser; //Current user logged in.
     public Scene recipePopupScene;
     public Scene addRecipeScene;
     public MainSceneCtrl mainSceneCtrl;

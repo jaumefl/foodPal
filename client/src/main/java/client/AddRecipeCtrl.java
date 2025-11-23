@@ -42,7 +42,7 @@ public class AddRecipeCtrl {
             return;
         }
         List<Ingredient> ingredients = new ArrayList<>(); //TODO: handle ingredients. Empty List for now.
-        Recipe recipe =new Recipe(name, new ArrayList<>(),ingredients,List.of(steps)); //TODO: haven't discussed with team how to implement cooking utensils.
+        Recipe recipe =new Recipe(name, new ArrayList<>(),ingredients,List.of(steps),primaryCtrl.loggedInUser); //TODO: haven't discussed with team how to implement cooking utensils. Add as anonymous?
         try {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
@@ -58,6 +58,10 @@ public class AddRecipeCtrl {
     public void GoToMain(){
         System.out.println("go to main");
         primaryCtrl.showMainMenu();
+    }
+    @FXML
+    public void AddIngredient(){
+        
     }
 
 }
