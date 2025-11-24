@@ -57,8 +57,9 @@ public class Main extends Application {
         var recipePopup = FXML.load(RecipePopupCtrl.class, "client", "recipePopup.fxml");
         var addRecipe = FXML.load(AddRecipeCtrl.class, "client", "addRecipe.fxml");
         var ingredientManager = FXML.load(IngredientManagerCtrl.class, "client", "ingredientManager.fxml");
+        var addIngredient = FXML.load(AddIngredientCtrl.class, "client", "addIngredient.fxml");
         var primary = INJECTOR.getInstance(PrimaryCtrl.class);
-        primary.init(primaryStage, login, main,signUp,userManger,recipePopup,addRecipe,ingredientManager);
+        primary.init(primaryStage, login, main,signUp,userManger,recipePopup,addRecipe,ingredientManager, addIngredient);
 
         primaryStage.show();
 	}

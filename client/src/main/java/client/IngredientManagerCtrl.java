@@ -19,8 +19,16 @@ public class IngredientManagerCtrl {
      */
     @FXML
     public void goBack(){
-        System.out.println("adding recipe");
+        System.out.println("Going to add recipe.");
         primaryCtrl.showAddRecipe();
     }
 
+    /**
+     * Button to add Ingredient
+     */
+    @FXML
+    public void addIngredient(){
+        System.out.println("adding ingredient");
+        primaryCtrl.showAddIngredient();
+    }
 }
