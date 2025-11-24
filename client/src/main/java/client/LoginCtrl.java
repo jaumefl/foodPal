@@ -12,12 +12,12 @@ public class LoginCtrl {
     @FXML
     private TextField usernameField;
 
-
     @FXML
     private PasswordField passwordField;
-    private final ServerUtils server;
 
+    private final ServerUtils server;
     private final PrimaryCtrl primaryCtrl;
+
     @Inject
     public LoginCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
 

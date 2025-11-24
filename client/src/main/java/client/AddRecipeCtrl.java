@@ -51,6 +51,7 @@ public class AddRecipeCtrl {
             System.out.println("Error saving recipe: " + e.getMessage());
         }
     }
+
     /**
      * opens recipie FXML for the purpose of adding one.
      */

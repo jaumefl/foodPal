@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
+import commons.Ingredient;
 import commons.LoginData;
 import commons.Recipe;
 import jakarta.ws.rs.core.MediaType;
@@ -108,6 +109,19 @@ public class ServerUtils {
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(recipe))
                 .readEntity(Recipe.class);
+    }
+
+    /**
+     * Adds ingredient to database through server.
+     * @param ingredient to add
+     * @return sends a post request that adds recipie to /api/ingredients
+     */
+    public Ingredient addIngredient(Ingredient ingredient) {
+        return ClientBuilder.newClient()
+                .target("http://localhost:8080/api/ingredients/")
+                .request(MediaType.APPLICATION_JSON)
+                .post(Entity.json(ingredient))
+                .readEntity(Ingredient.class);
     }
 
 

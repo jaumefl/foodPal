@@ -17,7 +17,7 @@ public class Recipe {
     public List<Ingredient> ingredients;
 
     @ManyToOne
-    public LoginData createdBy;
+    public LoginData createdBy; //do i have to add this to LoginData later?
 
     @ElementCollection
     public List<String> cookingTools;
