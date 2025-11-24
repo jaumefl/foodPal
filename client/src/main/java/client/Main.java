@@ -35,6 +35,11 @@ public class Main extends Application {
 		launch();
 	}
 
+    /**
+     * Starts the application and initialize primary with all my fxml files.
+     * @param primaryStage
+     * @throws Exception
+     */
 	@Override
 	public void start(Stage primaryStage) throws Exception {
 
@@ -46,11 +51,13 @@ public class Main extends Application {
 		}
 
         var login = FXML.load(LoginCtrl.class, "client", "login.fxml");
-        var main = FXML.load(MainSceneCtrl.class, "client", "mainMenu.fxml");
+        var main = FXML.load(MainSceneCtrl.class, "client", "mainScene.fxml");
         var signUp = FXML.load(SignUpCtrl.class, "client", "signup.fxml");
-
+        var userManger = FXML.load(UserManagementCtrl.class, "client", "userManagment.fxml");
+        var recipePopup = FXML.load(RecipePopupCtrl.class, "client", "recipePopup.fxml");
+        var addRecipe = FXML.load(AddRecipeCtrl.class, "client", "addRecipe.fxml");
         var primary = INJECTOR.getInstance(PrimaryCtrl.class);
-        primary.init(primaryStage, login, main,signUp);
+        primary.init(primaryStage, login, main,signUp,userManger,recipePopup,addRecipe);
 
         primaryStage.show();
 	}

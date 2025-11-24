@@ -1,6 +1,8 @@
 package client;
 
+import client.utils.ServerUtils;
 import com.google.inject.Inject;
+import commons.LoginData;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -10,31 +12,41 @@ public class LoginCtrl {
     @FXML
     private TextField usernameField;
 
+
     @FXML
     private PasswordField passwordField;
+    private final ServerUtils server;
 
     private final PrimaryCtrl primaryCtrl;
     @Inject
-    public LoginCtrl(PrimaryCtrl primaryCtrl) {
+    public LoginCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
+
         this.primaryCtrl = primaryCtrl;
+        this.server = server;
     }
 
     @FXML
     public void login() {
-        var username = usernameField.getText();
-        var password = passwordField.getText();
+        String username = usernameField.getText();
+        String password = passwordField.getText();
 
         if (username.isBlank() || password.isBlank()) {
-            System.out.println("Please fill both fields!");
+            System.out.println("Please fill in both fields!");
             return;
         }
 
-        // Example logic — replace with API later. Somehow.
-        if (username.equals("admin") && password.equals("1234")) {
-            System.out.println("Login successful!");
+        try {
+            // sends data to server
+            LoginData request = new LoginData(username, password);
+            LoginData loggedIn = server.login(request);
+
+            System.out.println("Login successful for user: " + loggedIn.username);
+            primaryCtrl.loggedInUser = loggedIn;
+
             primaryCtrl.showMainMenu();
-        } else {
-            System.out.println("Invalid credentials.");
+
+        } catch (Exception e) {
+            System.out.println("Login failed: " + e.getMessage());
         }
     }
 
@@ -43,4 +55,5 @@ public class LoginCtrl {
         System.out.println("Transition to sign up");
         primaryCtrl.showSignup();
     }
+
 }

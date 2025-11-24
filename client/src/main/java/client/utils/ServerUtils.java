@@ -17,22 +17,21 @@ package client.utils;
 
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+
 import java.net.ConnectException;
-import java.net.URI;
-import java.net.URISyntaxException;
+import java.util.Arrays;
 import java.util.List;
 
+
 import commons.LoginData;
+import commons.Recipe;
 import jakarta.ws.rs.core.MediaType;
 import org.glassfish.jersey.client.ClientConfig;
 
 import jakarta.ws.rs.ProcessingException;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
-import jakarta.ws.rs.core.GenericType;
+
 
 public class ServerUtils {
 
@@ -62,4 +61,54 @@ public class ServerUtils {
             throw new RuntimeException("Signup failed: " + response.getStatus());
         }
     }
+
+    public LoginData login(LoginData data) {
+        var response = ClientBuilder.newClient()
+                .target("http://localhost:8080/api/users/login")
+                .request(MediaType.APPLICATION_JSON)
+                .post(Entity.json(data));
+
+        if (response.getStatus() == 200) {
+            return response.readEntity(LoginData.class);
+        }
+
+        // convert error status into exceptions
+        throw new RuntimeException("Login failed: " + response.getStatus());
+    }
+
+    public void deleteUser(String username) {
+        ClientBuilder.newClient()
+                .target("http://localhost:8080/api/users/delete/" + username)
+                .request()
+                .delete();
+    }
+
+    /**
+     * Contacts server and asks for list of recipes.
+     * @return
+     */
+
+    public List<Recipe> getAllRecipes() {
+        Recipe[] array = ClientBuilder.newClient()
+                .target("http://localhost:8080/api/recipes/")
+                .request(MediaType.APPLICATION_JSON)
+                .get(Recipe[].class);
+
+        return Arrays.asList(array);
+    }
+
+    /**
+     * Adds recipe to server database.
+     * @param recipe recipe to request.
+     * @return tells us if it can be added to server
+     */
+    public Recipe addRecipe(Recipe recipe) {
+        return ClientBuilder.newClient()
+                .target("http://localhost:8080/api/recipes/")
+                .request(MediaType.APPLICATION_JSON)
+                .post(Entity.json(recipe))
+                .readEntity(Recipe.class);
+    }
+
+
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.MainSceneCtrl">
+   <top>
+      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button mnemonicParsing="false" onAction="#goToUserManagement" text="Manage your acount" />
+            <Label text="Filter" />
+            <Button mnemonicParsing="false" onAction="#AddRecipe" text="AddRecipe" />
+            <Button mnemonicParsing="false" text="Seach for recipies" />
+            <Label text="order" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="The layout can be work in progress. I have no idea how to make this nicer. I've watched 3 tutorials and i give up.  Im deleagting to you guys" wrappingWidth="183.45956420898438" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <ListView fx:id="recipeList" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+   </center>
+</BorderPane>
