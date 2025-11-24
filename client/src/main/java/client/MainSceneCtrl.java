@@ -34,8 +34,6 @@ public class MainSceneCtrl {
     private ListView<String> recipeList;
 
 
-    private List<Recipe> recipes;
-
     /**
      * Initializes the list view in the fxml files and details what happens when one clicks on recipe.
      */

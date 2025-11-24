@@ -124,5 +124,18 @@ public class ServerUtils {
                 .readEntity(Ingredient.class);
     }
 
+    /**
+     * Searches database for all ingredients
+     * @return list of ingredients in database
+     */
+
+    public List<Ingredient> getAllIngredients() {
+        Ingredient[] array = ClientBuilder.newClient()
+                .target("http://localhost:8080/api/ingredients/")
+                .request(MediaType.APPLICATION_JSON)
+                .get(Ingredient[].class);
+
+        return Arrays.asList(array);
+    }
 
 }

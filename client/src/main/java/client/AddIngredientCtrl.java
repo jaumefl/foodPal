@@ -54,8 +54,9 @@ public class AddIngredientCtrl {
     }
 
 
-
-
+    /**
+     * Adds ingredient if all criteria are met.
+     */
     @FXML
     public void addIngredient(){ // Can implement this method later to add a ingredient without going through the recipe scene
         boolean isVegan = veganCheck.isSelected();
@@ -98,6 +99,7 @@ public class AddIngredientCtrl {
         try {
             server.addIngredient(ingredient);
             System.out.println("Ingredient saved!");
+            primaryCtrl.ingredientManagerCtrl.refreshIngredients();
         } catch (Exception e) {
             System.out.println("Error saving Ingredient: " + e.getMessage());
         }
@@ -133,9 +135,12 @@ public class AddIngredientCtrl {
         return num;
     }
 
+    /**
+     * Goes back to add ingredient.
+     */
     @FXML public void goBack(){
         System.out.println("Going back");
-        primaryCtrl.showAddRecipe();
+        primaryCtrl.showIngredientManager();
     }
 
 }

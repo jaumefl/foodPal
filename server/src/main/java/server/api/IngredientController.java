@@ -28,7 +28,7 @@ public class IngredientController {
 
     /**
      * Gets list of ingredients from database
-     * @return list of ingredients. 
+     * @return list of ingredients.
      */
     @GetMapping("/")
     public List<Ingredient> getAllIngredients() {
