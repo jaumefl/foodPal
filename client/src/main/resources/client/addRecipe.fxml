@@ -9,7 +9,7 @@
 
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.AddRecipeCtrl">
    <children>
-      <Label text="Add name" />
+      <Label text="Add name of recipe" />
       <TextField fx:id="nameField" prefHeight="25.0" prefWidth="472.0" />
       <Label text="Add method. NOTE AFTER AN ENTER YOU WILL GET THE NEXT STEP. STORED AS LIST" />
       <TextArea fx:id="stepsField" prefHeight="57.0" prefWidth="600.0" />

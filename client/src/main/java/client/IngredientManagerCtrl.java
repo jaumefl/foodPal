@@ -2,6 +2,7 @@ package client;
 
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
+import javafx.fxml.FXML;
 
 public class IngredientManagerCtrl {
     private final PrimaryCtrl primaryCtrl;
@@ -12,4 +13,14 @@ public class IngredientManagerCtrl {
         this.server=server;
         this.primaryCtrl = primaryCtrl;
     }
+
+    /**
+     * Goes back
+     */
+    @FXML
+    public void goBack(){
+        System.out.println("adding recipe");
+        primaryCtrl.showAddRecipe();
+    }
+
 }
