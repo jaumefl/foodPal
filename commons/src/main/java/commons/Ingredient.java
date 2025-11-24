@@ -25,17 +25,15 @@ public class Ingredient {
     public int calories;
 
 
-    @ElementCollection
-    public List<String> minerals; // could have 2D array or second array with quantity later
+
 
     public Ingredient() {
     }
 
-    public Ingredient(boolean allergen, int fat, int fiber, List<String> minerals, String name, int protein, boolean vegan, boolean vegetarian,int calories) {
+    public Ingredient(boolean allergen, int fat, int fiber, String name, int protein, boolean vegan, boolean vegetarian,int calories) {
         this.allergen = allergen;
         this.fat = fat;
         this.fiber = fiber;
-        this.minerals = minerals;
         this.name = name;
         this.protein = protein;
         this.vegan = vegan;

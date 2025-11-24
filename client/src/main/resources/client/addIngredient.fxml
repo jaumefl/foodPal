@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Text?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.AddIngredientCtrl" />
+<SplitPane dividerPositions="0.29797979797979796" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25">
+  <items>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+         <children>
+            <Text layoutX="14.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Location to get it from" />
+            <Text layoutX="14.0" layoutY="106.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Description" />
+            <Text layoutX="14.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Optional fields" />
+            <Text layoutX="4.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Kcal (will be infred if not filled out)" wrappingWidth="167.7109375" />
+         </children></AnchorPane>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+         <children>
+            <Text layoutX="41.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name" />
+            <Text layoutX="41.0" layoutY="99.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Protein content" />
+            <Text layoutX="292.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Per 100g" wrappingWidth="46.927734375" />
+            <Text layoutX="41.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Fat content" />
+            <Text layoutX="46.0" layoutY="183.0" strokeType="OUTSIDE" strokeWidth="0.0" text="FIber" />
+            <CheckBox layoutX="43.0" layoutY="219.0" mnemonicParsing="false" text="Vegan" />
+            <CheckBox layoutX="43.0" layoutY="191.0" mnemonicParsing="false" text="vegaterain" />
+            <Text layoutX="150.0" layoutY="249.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Can make this pop up if its vegeterian" />
+            <CheckBox layoutX="57.0" layoutY="263.0" mnemonicParsing="false" text="Common allergen" />
+         </children></AnchorPane>
+  </items>
+</SplitPane>
