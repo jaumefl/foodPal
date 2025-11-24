@@ -96,4 +96,11 @@ public class PrimaryCtrl {
         stage.setTitle("Adding recipe");
         stage.setScene(addRecipeScene);
     }
+    /**
+     * Shows ingredients toadd
+     */
+    public void showIngredientManager() {
+        stage.setTitle("Adding recipe");
+        stage.setScene(ingredientManagerScene);
+    }
 }
