@@ -34,8 +34,6 @@ public class MainSceneCtrl {
     private ListView<String> recipeList;
 
 
-    private List<Recipe> recipes;
-
     /**
      * Initializes the list view in the fxml files and details what happens when one clicks on recipe.
      */
@@ -63,14 +61,15 @@ public class MainSceneCtrl {
 
         recipeList.getItems().clear();
         for (Recipe r : recipes) {
-            recipeList.getItems().add(r.name);
+            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
+            recipeList.getItems().add(r.name + "  (by " + creator + ")");
         }
     }
 
 
 
     /**
-     * opens recipie FXML for the purpose of adding one.
+     * opens recipe FXML for the purpose of adding one.
      */
     @FXML
     public void AddRecipe(){

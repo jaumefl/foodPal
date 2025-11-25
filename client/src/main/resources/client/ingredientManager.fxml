@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Text?>
+
+<SplitPane dividerPositions="0.29797979797979796" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.IngredientManagerCtrl">
+  <items>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+         <children>
+            <ListView fx:id="ingredientList" layoutX="-3.0" layoutY="41.0" prefHeight="330.0" prefWidth="191.0" />
+            <Text layoutX="3.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="List of ingredients in database" />
+            <Button layoutY="372.0" mnemonicParsing="false" onAction="#addIngredient" text="Add ingredient to list" />
+            <Text layoutX="3.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Select" />
+            <Text layoutX="37.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Search" />
+            <Text layoutX="76.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Filter" />
+         </children></AnchorPane>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+         <children>
+            <Label fx:id="nameLabel" layoutX="3.0" layoutY="23.0" text="Name" />
+            <Text layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nutrional value" />
+            <Label fx:id="proteinLabel" layoutX="16.0" layoutY="62.0" text="protien" />
+            <Label fx:id="fatLabel" layoutX="15.0" layoutY="79.0" text="Fat" />
+            <Label fx:id="caloriesLabel" layoutX="26.0" layoutY="206.0" text="calories" />
+            <Label layoutX="5.0" layoutY="376.0" text="used in " />
+            <CheckBox fx:id="allergenCheck" layoutX="23.0" layoutY="128.0" mnemonicParsing="false" text="Is a commen allergen(eg. peanuts)" />
+            <CheckBox fx:id="vegetarianCheck" layoutX="22.0" layoutY="156.0" mnemonicParsing="false" text="Vegeterian" />
+            <CheckBox fx:id="veganCheck" layoutX="22.0" layoutY="182.0" mnemonicParsing="false" text="Vegan" />
+            <Button layoutX="330.0" layoutY="372.0" mnemonicParsing="false" onAction="#addToRecipe" text="add to recipe" />
+            <Button layoutX="270.0" layoutY="372.0" mnemonicParsing="false" onAction="#goBack" text="Go Back" />
+            <Label fx:id="descriptionLabel" layoutX="2.0" layoutY="230.0" prefHeight="72.0" prefWidth="417.0" text="description" />
+            <Label fx:id="locationLabel" layoutX="5.0" layoutY="302.0" text="Locations avialable" />
+            <Label fx:id="fiberLabel" layoutX="19.0" layoutY="104.0" text="Fiber" />
+            <Label fx:id="notSelected" layoutX="330.0" layoutY="355.0" text="notSelected" textFill="RED" />
+         </children></AnchorPane>
+  </items>
+</SplitPane>

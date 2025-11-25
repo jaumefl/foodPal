@@ -58,7 +58,7 @@ public class LoginDataController {
     /**
      * Deletes user from database.
      * @param username
-     * @return
+     * @return weather its deleted.
      */
     @DeleteMapping("/delete/{username}")
     public ResponseEntity<Void> deleteUser(@PathVariable String username) {

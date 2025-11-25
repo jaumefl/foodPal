@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import commons.Ingredient;
 import commons.Recipe;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
@@ -20,6 +21,9 @@ public class AddRecipeCtrl {
 
     @FXML
     private TextArea stepsField;
+
+    @FXML
+    private Label ingredients;
 
     @Inject
     public AddRecipeCtrl(PrimaryCtrl primaryCtrl,ServerUtils server) {
@@ -42,7 +46,7 @@ public class AddRecipeCtrl {
             return;
         }
         List<Ingredient> ingredients = new ArrayList<>(); //TODO: handle ingredients. Empty List for now.
-        Recipe recipe =new Recipe(name, new ArrayList<>(),ingredients,List.of(steps)); //TODO: haven't discussed with team how to implement cooking utensils.
+        Recipe recipe =new Recipe(name, new ArrayList<>(),ingredients,List.of(steps),primaryCtrl.loggedInUser); //TODO: haven't discussed with team how to implement cooking utensils. Add as anonymous?
         try {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
@@ -51,6 +55,7 @@ public class AddRecipeCtrl {
             System.out.println("Error saving recipe: " + e.getMessage());
         }
     }
+
     /**
      * opens recipie FXML for the purpose of adding one.
      */
@@ -58,6 +63,11 @@ public class AddRecipeCtrl {
     public void GoToMain(){
         System.out.println("go to main");
         primaryCtrl.showMainMenu();
+    }
+    @FXML
+    public void AddIngredient(){
+        System.out.println("add ingredients");
+        primaryCtrl.showIngredientManager();
     }
 
 }

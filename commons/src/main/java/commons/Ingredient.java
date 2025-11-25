@@ -1,11 +1,9 @@
 package commons;
 
-import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
-import java.util.List;
 
 @Entity
 public class Ingredient {
@@ -23,22 +21,37 @@ public class Ingredient {
     public int fiber;
     public int fat;
     public int calories;
+    public String description;
+    public String locations;
 
 
-    @ElementCollection
-    public List<String> minerals; // could have 2D array or second array with quantity later
+
+
 
     public Ingredient() {
     }
 
-    public Ingredient(boolean allergen, int fat, int fiber, List<String> minerals, String name, int protein, boolean vegan, boolean vegetarian) {
+    public Ingredient(boolean allergen, int fat, int fiber, String name, int protein, boolean vegan, boolean vegetarian,int calories, String description,String locations) {
         this.allergen = allergen;
         this.fat = fat;
         this.fiber = fiber;
-        this.minerals = minerals;
         this.name = name;
         this.protein = protein;
         this.vegan = vegan;
         this.vegetarian = vegetarian;
+        this.calories=calories;
+        this.description=description;
+        this.locations=locations;
     }
+    // after mush confusion you need this so the list view just shows the name.
+
+    /**
+     * Important for list view to show just the name and not ingreditent@tandomNumbers.
+     * @return a string representation of the ingredient.
+     */
+    @Override
+    public String toString() {
+        return name;
+    }
+
 }
