@@ -43,4 +43,10 @@ public class Ingredient {
         this.description=description;
         this.locations=locations;
     }
+    // after mush confusion you need this so the list view just shows the name.
+    @Override
+    public String toString() {
+        return name;
+    }
+
 }

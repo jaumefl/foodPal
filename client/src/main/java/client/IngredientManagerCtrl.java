@@ -5,6 +5,8 @@ import com.google.inject.Inject;
 import commons.Ingredient;
 import commons.Recipe;
 import javafx.fxml.FXML;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 
 import java.util.List;
@@ -14,7 +16,18 @@ public class IngredientManagerCtrl {
     private final ServerUtils server;
 
     @FXML
-    private ListView<String> ingredientList;
+    private ListView<Ingredient> ingredientList; // changed this, could be too long? I have no idea.
+
+
+    @FXML private Label nameLabel;
+    @FXML private Label proteinLabel;
+    @FXML private Label fatLabel;
+    @FXML private Label fiberLabel;
+    @FXML private Label caloriesLabel;
+
+    @FXML private CheckBox veganCheck;
+    @FXML private CheckBox vegetarianCheck;
+    @FXML private CheckBox allergenCheck;
 
     @Inject
     public IngredientManagerCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
@@ -47,20 +60,25 @@ public class IngredientManagerCtrl {
     public void initialize() {
         System.out.println("ingredient manager initialized!");
         refreshIngredients();
+
+        ingredientList.setOnMouseClicked(e -> {
+            Ingredient selected = ingredientList.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                System.out.println(selected.name);
+            }
+        });
     }
 
-    /**
-     * Refreshes list view.
-     */
-    public void refreshIngredients() {
-        // loads recipe names.
-        System.out.println("Refreshing recipes...");
-        List<Ingredient> ingredients = server.getAllIngredients();
+    private List<Ingredient> ingredients;
 
-        ingredientList.getItems().clear();
-        for (Ingredient r : ingredients) {
-            ingredientList.getItems().add(r.name);
-        }
+    /**
+     * Refreshes list view and makes ingredient pairs.
+     */
+
+    public void refreshIngredients() {
+        List<Ingredient> ingredients = server.getAllIngredients();
+        ingredientList.getItems().setAll(ingredients);
+
     }
 
 }
