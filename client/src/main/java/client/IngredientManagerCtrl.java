@@ -22,6 +22,8 @@ public class IngredientManagerCtrl {
     @FXML private Label nameLabel;
     @FXML private Label proteinLabel;
     @FXML private Label fatLabel;
+    @FXML private Label descriptionLabel;
+    @FXML private Label locationLabel;
     @FXML private Label fiberLabel;
     @FXML private Label caloriesLabel;
 
@@ -54,7 +56,7 @@ public class IngredientManagerCtrl {
     }
 
     /**
-     * initializes list view with ingredients.
+     * initializes list view with ingredients and when you click on the list view it changes the labels. Very nice.
      */
     @FXML
     public void initialize() {
@@ -65,11 +67,23 @@ public class IngredientManagerCtrl {
             Ingredient selected = ingredientList.getSelectionModel().getSelectedItem();
             if (selected != null) {
                 System.out.println(selected.name);
+                nameLabel.setText("Name: "+selected.name);
+                fiberLabel.setText("Fiber per 100g: "+String.valueOf(selected.fiber));
+                proteinLabel.setText("Protein per 100g: "+String.valueOf(selected.protein));
+                fatLabel.setText("Fat per 100g: "+String.valueOf(selected.fat));
+                caloriesLabel.setText("Calories per 100g: "+String.valueOf(selected.calories));
+
+                veganCheck.setSelected(selected.vegan);
+                vegetarianCheck.setSelected(selected.vegetarian);
+                allergenCheck.setSelected(selected.allergen);
+
+                descriptionLabel.setText("Description: "+selected.description);
+                locationLabel.setText("Locations available: "+selected.locations);
             }
         });
     }
 
-    private List<Ingredient> ingredients;
+
 
     /**
      * Refreshes list view and makes ingredient pairs.
