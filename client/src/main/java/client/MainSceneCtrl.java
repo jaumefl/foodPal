@@ -6,6 +6,7 @@ import commons.Recipe;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class MainSceneCtrl {
@@ -74,6 +75,8 @@ public class MainSceneCtrl {
     @FXML
     public void AddRecipe(){
         System.out.println("adding recipe");
+        primaryCtrl.currentRecipeToEdit=new Recipe("", new ArrayList<>(),new ArrayList<>(),new ArrayList<>(), primaryCtrl.loggedInUser);
+        //could have a set method. This will need to be changed once you want to save the current added recipe.
         primaryCtrl.showAddRecipe();
     }
 

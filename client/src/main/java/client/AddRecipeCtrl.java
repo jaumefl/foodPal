@@ -4,8 +4,10 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Ingredient;
 import commons.Recipe;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
@@ -23,7 +25,7 @@ public class AddRecipeCtrl {
     private TextArea stepsField;
 
     @FXML
-    private Label ingredients;
+    private ListView<Ingredient> ingredientsList;
 
     @Inject
     public AddRecipeCtrl(PrimaryCtrl primaryCtrl,ServerUtils server) {
@@ -51,9 +53,11 @@ public class AddRecipeCtrl {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
             primaryCtrl.mainSceneCtrl.refreshRecipes();
+            // I don't think a reset is needed.
         } catch (Exception e) {
             System.out.println("Error saving recipe: " + e.getMessage());
         }
+
     }
 
     /**
@@ -68,6 +72,16 @@ public class AddRecipeCtrl {
     public void AddIngredient(){
         System.out.println("add ingredients");
         primaryCtrl.showIngredientManager();
+    }
+
+
+    @FXML
+    public void initialize() {
+        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToEdit.ingredients);
+    }
+
+    public void refreshIngredientsList() {
+        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToEdit.ingredients);
     }
 
 }

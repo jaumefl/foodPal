@@ -1,9 +1,13 @@
 package client;
 import commons.LoginData;
+import commons.Recipe;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.util.Pair;
+
+import java.util.ArrayList;
+
 public class PrimaryCtrl {
 
     private Stage stage;
@@ -18,6 +22,8 @@ public class PrimaryCtrl {
     public IngredientManagerCtrl ingredientManagerCtrl;
     public Scene ingredientManagerScene;
     public Scene addIngredientScene;
+    public Recipe currentRecipeToEdit = new Recipe("", new ArrayList<>(),new ArrayList<>(),new ArrayList<>(), null); //I need this to not get comilation erros
+    public AddRecipeCtrl addRecipeCtrl;
 
     /**
      * initializes the primary control for injecetions
@@ -45,13 +51,13 @@ public class PrimaryCtrl {
         this.mainScene = new Scene(main.getValue());
         this.mainSceneCtrl=main.getKey();
         this.ingredientManagerCtrl=ingredientManager.getKey();
+        this.addRecipeCtrl=addRecipe.getKey();
         this.signUpScene=new Scene(signUp.getValue());
         this.userMangerScene=new Scene(userManger.getValue());
         this.recipePopupScene=new Scene(recipePopup.getValue());
         this.addRecipeScene=new Scene(addRecipe.getValue());
         this.ingredientManagerScene=new Scene(ingredientManager.getValue());
         this.addIngredientScene=new Scene(addIngredient.getValue());
-
 
         showLogin();
         stage.show();
@@ -97,10 +103,11 @@ public class PrimaryCtrl {
     }
 
     /**
-     * Shows Add recipe
+     * Shows Add recipe. Also refreshes the ingredient list. 
      */
     public void showAddRecipe() {
         stage.setTitle("Adding recipe");
+        addRecipeCtrl.refreshIngredientsList();
         stage.setScene(addRecipeScene);
     }
     /**
