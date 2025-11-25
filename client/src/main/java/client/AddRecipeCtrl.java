@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import commons.Ingredient;
 import commons.Recipe;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
@@ -20,6 +21,9 @@ public class AddRecipeCtrl {
 
     @FXML
     private TextArea stepsField;
+
+    @FXML
+    private Label ingredients;
 
     @Inject
     public AddRecipeCtrl(PrimaryCtrl primaryCtrl,ServerUtils server) {

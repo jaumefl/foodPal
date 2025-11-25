@@ -30,11 +30,12 @@
             <CheckBox fx:id="allergenCheck" layoutX="23.0" layoutY="128.0" mnemonicParsing="false" text="Is a commen allergen(eg. peanuts)" />
             <CheckBox fx:id="vegetarianCheck" layoutX="22.0" layoutY="156.0" mnemonicParsing="false" text="Vegeterian" />
             <CheckBox fx:id="veganCheck" layoutX="22.0" layoutY="182.0" mnemonicParsing="false" text="Vegan" />
-            <Button layoutX="330.0" layoutY="372.0" mnemonicParsing="false" text="add to recipe" />
+            <Button layoutX="330.0" layoutY="372.0" mnemonicParsing="false" onAction="#addToRecipe" text="add to recipe" />
             <Button layoutX="270.0" layoutY="372.0" mnemonicParsing="false" onAction="#goBack" text="Go Back" />
             <Label fx:id="descriptionLabel" layoutX="2.0" layoutY="230.0" prefHeight="72.0" prefWidth="417.0" text="description" />
             <Label fx:id="locationLabel" layoutX="5.0" layoutY="302.0" text="Locations avialable" />
             <Label fx:id="fiberLabel" layoutX="19.0" layoutY="104.0" text="Fiber" />
+            <Label fx:id="notSelected" layoutX="330.0" layoutY="355.0" text="notSelected" textFill="RED" />
          </children></AnchorPane>
   </items>
 </SplitPane>

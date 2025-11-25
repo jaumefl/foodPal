@@ -26,6 +26,7 @@ public class IngredientManagerCtrl {
     @FXML private Label locationLabel;
     @FXML private Label fiberLabel;
     @FXML private Label caloriesLabel;
+    @FXML private Label notSelected;
 
     @FXML private CheckBox veganCheck;
     @FXML private CheckBox vegetarianCheck;
@@ -93,6 +94,23 @@ public class IngredientManagerCtrl {
         List<Ingredient> ingredients = server.getAllIngredients();
         ingredientList.getItems().setAll(ingredients);
 
+    }
+
+
+    /**
+     * If ingredient is selected lets you click on button and eventually will let you add it to recipe. COULD MAKE DISAPPEARING BUTTON but
+     * I tried to but couldn't figure it out.
+     */
+    @FXML
+    public void addToRecipe() {
+        Ingredient selected = ingredientList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            notSelected.setText("Please select an ingredient first!");
+            return;
+        }
+
+        notSelected.setText(""); // clear error
+        // Logic for adding ingredient
     }
 
 }
