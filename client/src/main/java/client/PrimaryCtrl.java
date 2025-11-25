@@ -103,7 +103,7 @@ public class PrimaryCtrl {
     }
 
     /**
-     * Shows Add recipe. Also refreshes the ingredient list. 
+     * Shows Add recipe. Also refreshes the ingredient list.
      */
     public void showAddRecipe() {
         stage.setTitle("Adding recipe");
