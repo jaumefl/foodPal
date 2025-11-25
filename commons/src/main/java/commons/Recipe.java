@@ -38,4 +38,12 @@ public class Recipe {
         this.steps = steps;
         this.createdBy=createdBy;
     }
+
+    @Override
+    public String toString() {
+        String s=name+" (created by ";
+        s+=createdBy==null ? "anonymouse" : createdBy.username;
+        s+=")";
+        return s;
+    }
 }

@@ -2,6 +2,7 @@ package client;
 
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
+import commons.Ingredient;
 import commons.Recipe;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
@@ -32,7 +33,7 @@ public class MainSceneCtrl {
      * Initializes list for recipes.
      */
     @FXML
-    private ListView<String> recipeList;
+    private ListView<Recipe> recipeList;
 
 
     /**
@@ -44,10 +45,11 @@ public class MainSceneCtrl {
         refreshRecipes();
         // Open popup when selecting a recipe
         recipeList.setOnMouseClicked(e -> {
-            String selected = recipeList.getSelectionModel().getSelectedItem();
+            Recipe selected = recipeList.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                System.out.println("Clicked recipe: " + selected);
-                // TODO: open popup
+                System.out.println("Clicked recipe: " + selected.name);
+                primaryCtrl.recipePopupCtrl.recipe=selected;
+                primaryCtrl.showRecipePopup();
             }
         });
     }
@@ -59,12 +61,8 @@ public class MainSceneCtrl {
         // loads recipe names.
         System.out.println("Refreshing recipes...");
         List<Recipe> recipes = server.getAllRecipes();
+        recipeList.getItems().setAll(recipes);
 
-        recipeList.getItems().clear();
-        for (Recipe r : recipes) {
-            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
-            recipeList.getItems().add(r.name + "  (by " + creator + ")");
-        }
     }
 
 

@@ -24,6 +24,7 @@ public class PrimaryCtrl {
     public Scene addIngredientScene;
     public Recipe currentRecipeToEdit = new Recipe("", new ArrayList<>(),new ArrayList<>(),new ArrayList<>(), null); //I need this to not get comilation erros
     public AddRecipeCtrl addRecipeCtrl;
+    public RecipePopupCtrl recipePopupCtrl;
 
     /**
      * initializes the primary control for injecetions
@@ -58,6 +59,7 @@ public class PrimaryCtrl {
         this.addRecipeScene=new Scene(addRecipe.getValue());
         this.ingredientManagerScene=new Scene(ingredientManager.getValue());
         this.addIngredientScene=new Scene(addIngredient.getValue());
+        this.recipePopupCtrl=recipePopup.getKey();
 
         showLogin();
         stage.show();
