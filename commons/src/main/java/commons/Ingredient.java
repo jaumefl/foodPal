@@ -1,20 +1,20 @@
 package commons;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Ingredient {
+
     @Id
     @GeneratedValue
     public long id;
 
-
-
     public String name;
-    public int protein; // optionals don't work. May be null
+    public int protein;
     public boolean allergen;
     public boolean vegetarian;
     public boolean vegan;
@@ -24,14 +24,17 @@ public class Ingredient {
     public String description;
     public String locations;
 
-
-
-
+    //many ingredients one recipe.
+    @ManyToMany(mappedBy = "ingredients")
+    @JsonIgnore        // to prevent somin about recursion
+    public List<Recipe> recipes = new ArrayList<>();
 
     public Ingredient() {
     }
 
-    public Ingredient(boolean allergen, int fat, int fiber, String name, int protein, boolean vegan, boolean vegetarian,int calories, String description,String locations) {
+    public Ingredient(boolean allergen, int fat, int fiber, String name,
+                      int protein, boolean vegan, boolean vegetarian,
+                      int calories, String description, String locations) {
         this.allergen = allergen;
         this.fat = fat;
         this.fiber = fiber;
@@ -39,19 +42,13 @@ public class Ingredient {
         this.protein = protein;
         this.vegan = vegan;
         this.vegetarian = vegetarian;
-        this.calories=calories;
-        this.description=description;
-        this.locations=locations;
+        this.calories = calories;
+        this.description = description;
+        this.locations = locations;
     }
-    // after mush confusion you need this so the list view just shows the name.
 
-    /**
-     * Important for list view to show just the name and not ingreditent@tandomNumbers.
-     * @return a string representation of the ingredient.
-     */
     @Override
     public String toString() {
         return name;
     }
-
 }

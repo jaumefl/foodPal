@@ -34,29 +34,45 @@ public class AddRecipeCtrl {
     @FXML
     public void Save() {
         String name = nameField.getText();
-        String steps=stepsField.getText();
-        if(steps.isBlank()){
-            System.out.println("Step field is blank! Can this be possible? Who knows.");
-            return;//Is it possible to have an empty method?
-        }
+        String steps = stepsField.getText();
 
-
-        if (name.isBlank()) {
-            System.out.println("Recipe has no name. ");
+        if (steps.isBlank()) {
+            System.out.println("Step field is blank!");
             return;
         }
-        List<Ingredient> ingredients = new ArrayList<>(); //TODO: handle ingredients. Empty List for now.
-        Recipe recipe =new Recipe(name, new ArrayList<>(),ingredients,List.of(steps),primaryCtrl.loggedInUser); //TODO: haven't discussed with team how to implement cooking utensils. Add as anonymous?
+
+        if (name.isBlank()) {
+            System.out.println("Recipe has no name.");
+            return;
+        }
+
+        List<Ingredient> ingredients = primaryCtrl.currentRecipeToEdit.ingredients;
+
+        Recipe recipe = new Recipe(
+                name,
+                new ArrayList<>(),       // cooking tools empty for now
+                ingredients,
+                new ArrayList<>(List.of(steps)),
+                primaryCtrl.loggedInUser
+        );
+
+        // Maintain both sides of ManyToMany
+        for (Ingredient ing : ingredients) {
+            if (!ing.recipes.contains(recipe)) {
+                ing.recipes.add(recipe);
+            }
+        }
+
         try {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
             primaryCtrl.mainSceneCtrl.refreshRecipes();
-            // I don't think a reset is needed.
         } catch (Exception e) {
             System.out.println("Error saving recipe: " + e.getMessage());
         }
-
     }
+
+
 
     /**
      * opens recipie FXML for the purpose of adding one.

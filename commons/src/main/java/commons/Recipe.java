@@ -1,6 +1,8 @@
 package commons;
 
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -12,18 +14,23 @@ public class Recipe {
 
     public String name;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "recipe_id")
-    public List<Ingredient> ingredients;
+    @ManyToMany
+    @JoinTable(
+            name = "recipe_ingredients",
+            joinColumns = @JoinColumn(name = "recipe_id"),
+            inverseJoinColumns = @JoinColumn(name = "ingredient_id")
+    )
+
+    public List<Ingredient> ingredients = new ArrayList<>();
 
     @ManyToOne
-    public LoginData createdBy; //do I have to add this to LoginData later?
+    public LoginData createdBy;
 
     @ElementCollection
-    public List<String> cookingTools;
+    public List<String> cookingTools = new ArrayList<>();
 
     @ElementCollection
-    public List<String> steps;
+    public List<String> steps = new ArrayList<>();
 
     public Recipe() {}
 
@@ -33,17 +40,17 @@ public class Recipe {
                   List<String> steps,
                   LoginData createdBy) {
         this.name = name;
-        this.cookingTools = cookingTools;
-        this.ingredients = ingredients;
-        this.steps = steps;
-        this.createdBy=createdBy;
+        if (cookingTools != null) this.cookingTools = cookingTools;
+        if (ingredients != null) this.ingredients = ingredients;
+        if (steps != null) this.steps = steps;
+        this.createdBy = createdBy;
     }
 
     @Override
     public String toString() {
-        String s=name+" (created by ";
-        s+=createdBy==null ? "anonymouse" : createdBy.username;
-        s+=")";
+        String s = name + " (created by ";
+        s += createdBy == null ? "anonymous" : createdBy.username;
+        s += ")";
         return s;
     }
 }

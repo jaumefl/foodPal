@@ -49,6 +49,7 @@ public class MainSceneCtrl {
             if (selected != null) {
                 System.out.println("Clicked recipe: " + selected.name);
                 primaryCtrl.recipePopupCtrl.recipe=selected;
+                primaryCtrl.recipePopupCtrl.setRecipe(selected);
                 primaryCtrl.showRecipePopup();
             }
         });
@@ -62,7 +63,6 @@ public class MainSceneCtrl {
         System.out.println("Refreshing recipes...");
         List<Recipe> recipes = server.getAllRecipes();
         recipeList.getItems().setAll(recipes);
-
     }
 
 

@@ -15,7 +15,7 @@
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
          <children>
             <Label fx:id="name" layoutY="6.0" text="Name" />
-            <Label fx:id="ingredients" layoutX="2.0" layoutY="48.0" text="Ingredients" />
+            <Label fx:id="ingredients" layoutX="2.0" layoutY="48.0" prefHeight="17.0" prefWidth="186.0" text="Ingredients" />
             <Label fx:id="steps" layoutX="2.0" layoutY="86.0" prefHeight="118.0" prefWidth="360.0" text="Steps" />
             <Button layoutX="320.0" layoutY="2.0" mnemonicParsing="false" onAction="#seeNutrionalValues" text="Nutrional value" />
             <Button layoutX="348.0" layoutY="372.0" mnemonicParsing="false" onAction="#goBack" text="Quit/back" />
