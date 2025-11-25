@@ -70,4 +70,5 @@ public class AddRecipeCtrl {
         primaryCtrl.showIngredientManager();
     }
 
+
 }
