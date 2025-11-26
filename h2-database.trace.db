@@ -1,0 +1,9 @@
+2025-11-26 15:17:16.177515+01:00 jdbc[34]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SELECT * FROM LOGIN_DATA INGREDIENT [*]INGREDIENT"; SQL statement:
+SELECT * FROM LOGIN_DATA INGREDIENT INGREDIENT [42000-232]
+2025-11-26 15:17:16.334607+01:00 jdbc[34]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SELECT * FROM LOGIN_DATA INGREDIENT [*]INGREDIENT"; SQL statement:
+SELECT * FROM LOGIN_DATA INGREDIENT INGREDIENT [42000-232]
+2025-11-26 15:17:16.528191+01:00 jdbc[34]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SELECT * FROM LOGIN_DATA INGREDIENT [*]INGREDIENT"; SQL statement:
+SELECT * FROM LOGIN_DATA INGREDIENT INGREDIENT [42000-232]
