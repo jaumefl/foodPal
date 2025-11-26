@@ -86,7 +86,7 @@ public class ServerUtils {
 
     /**
      * Contacts server and asks for list of recipes.
-     * @return
+     * @return - returns a list of all the recipes inside the database.
      */
 
     public List<Recipe> getAllRecipes() {

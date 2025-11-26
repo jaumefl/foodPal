@@ -1,4 +1,4 @@
-
+ 
 Assuming that you have [Maven](https://maven.apache.org/install.html) installed, you can run the project out-of-the-box from your terminal via
 
 	mvn -pl client -am javafx:run
