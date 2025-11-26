@@ -22,8 +22,6 @@ public class AddIngredientCtrl {
     @FXML
     private TextField fatField;
     @FXML
-    private TextField fiberField;
-    @FXML
     private TextField carbsField;
     @FXML
     private TextField locationField;
@@ -43,7 +41,7 @@ public class AddIngredientCtrl {
     @FXML
     private Label fatError;
     @FXML
-    private Label fiberError;
+    private Label carbsError;
     @FXML
     private Label calorieError;
     @FXML
@@ -79,18 +77,17 @@ public class AddIngredientCtrl {
         }
 
         Integer protein = toInteger(proteinField, "Protein", proteinError);
-        Integer carbohydrate = toInteger(carbsField, "Carbohydrate" , carbohydrateError);
+        Integer carbs = toInteger(carbsField, "Carbohydrate" , carbsError);
         Integer fat = toInteger(fatField, "Fat", fatError);
-        Integer fiber = toInteger(fiberField, "Fiber", fiberError);
 
-        if(protein == null || carbohydrate == null || fat == null || fiber==null){
+        if(protein == null || carbs == null || fat == null){
             return;
         }
 
 
         String caloriesText = calorieField.getText();
 
-        Integer calorie=Ingredient.calculateCalories(protein,carbohydrate,fat,fiber);
+        Integer calorie=Ingredient.calculateCalories(protein,carbs,fat);
 
 
         if(caloriesText.isBlank()) {
@@ -106,7 +103,7 @@ public class AddIngredientCtrl {
         }
         String locations = locationField.getText();
         String description = descriptionField.getText();
-        Ingredient ingredient=new Ingredient(protein,carbohydrate,fat,fiber,hasAllergen,isVegan,isVegetarian,name,description,locations); // due to null checks no int will be null.
+        Ingredient ingredient=new Ingredient(protein,carbs,fat,hasAllergen,isVegan,isVegetarian,name,description,locations); // due to null checks no int will be null.
         try {
             server.addIngredient(ingredient);
             System.out.println("Ingredient saved!");

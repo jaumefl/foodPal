@@ -14,14 +14,13 @@ public class Ingredient {
 
 
     public String name;
-    public int protein; // optionals don't work. May be null
+    public Integer protein; // optionals don't work. May be null
     public boolean allergen;
     public boolean vegetarian;
     public boolean vegan;
-    public int fiber;
-    public int fat;
-    public int calories;
-    public int carbs;
+    public Integer fat;
+    public Integer calories;
+    public Integer carbs;
     public String description;
     public String locations;
 
@@ -37,31 +36,29 @@ public class Ingredient {
      *      * calories = protein * 4
      *      *          + carbs   * 4
      *      *          + fat     * 9
-     *      *          + fiber   * 2
      * @param protein
      * @param carbs
      * @param fat
-     * @param fiber
      * @return - returns the amount of calories inside an ingredient.
      */
-    public static Integer calculateCalories(Integer protein, Integer carbs, Integer fat, Integer fiber) {
-        return protein * 4 + carbs * 4 + fat * 9 + fiber * 2;
+    public static Integer calculateCalories(Integer protein, Integer carbs, Integer fat) {
+        return protein * 4 + carbs * 4 + fat * 9;
     }
 
 
-    public Ingredient(Integer Protein, Integer carbs, Integer fat, Integer fiber,
+    public Ingredient(Integer Protein, Integer carbs, Integer fat,
                       boolean allergen, boolean vegan, boolean vegetarian,
                       String name, String description,String locations) {
         this.allergen = allergen;
         this.fat = fat;
-        this.fiber = fiber;
+        this.carbs = carbs;
         this.name = name;
         this.protein = protein;
         this.vegan = vegan;
         this.vegetarian = vegetarian;
         this.description=description;
         this.locations=locations;
-        this.calories=Ingredient.calculateCalories(protein,carbs,fat,fiber);
+        this.calories=Ingredient.calculateCalories(protein,carbs,fat);
     }
     // after mush confusion you need this so the list view just shows the name.
 
