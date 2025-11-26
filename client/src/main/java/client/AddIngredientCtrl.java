@@ -22,7 +22,7 @@ public class AddIngredientCtrl {
     @FXML
     private TextField fatField;
     @FXML
-    private TextField fiberField;
+    private TextField carbsField;
     @FXML
     private TextField locationField;
     @FXML
@@ -41,9 +41,11 @@ public class AddIngredientCtrl {
     @FXML
     private Label fatError;
     @FXML
-    private Label fiberError;
+    private Label carbsError;
     @FXML
     private Label calorieError;
+    @FXML
+    private Label carbohydrateError;
 
 
     @Inject
@@ -56,32 +58,38 @@ public class AddIngredientCtrl {
 
     /**
      * Adds ingredient if all criteria are met.
+     * // Can implement this method later to add a ingredient without going through the recipe scene
      */
     @FXML
-    public void addIngredient(){ // Can implement this method later to add a ingredient without going through the recipe scene
+    public void addIngredient(){
+
+        //Get Diet Type.
         boolean isVegan = veganCheck.isSelected();
         boolean isVegetarian = vegetarianCheck.isSelected();
         boolean hasAllergen = allergenCheck.isSelected();
 
-        String name = nameField.getText();
+        //Get nameType.
+        String name = nameField.getText().trim();
 
-        Integer protein = toInteger(proteinField, "Protein", proteinError); // Integer as what if 0? could have done -1 to be fair...
-        if(protein==null){
+        if(name.isEmpty()){
+            System.out.println("Name is blank, retry.");
             return;
         }
 
-        Integer fiber = toInteger(fiberField, "Fiber", fiberError);
-        if(fiber==null){
-            return;
-        }
-
+        Integer protein = toInteger(proteinField, "Protein", proteinError);
+        Integer carbs = toInteger(carbsField, "Carbohydrate" , carbsError);
         Integer fat = toInteger(fatField, "Fat", fatError);
-        if(fat==null){
+
+        if(protein == null || carbs == null || fat == null){
             return;
         }
+
 
         String caloriesText = calorieField.getText();
-        int calorie;
+
+        Integer calorie=Ingredient.calculateCalories(protein,carbs,fat);
+
+
         if(caloriesText.isBlank()) {
             calorie=0; // later will substitute an equation as mentioned in backlog
         }
@@ -95,7 +103,7 @@ public class AddIngredientCtrl {
         }
         String locations = locationField.getText();
         String description = descriptionField.getText();
-        Ingredient ingredient=new Ingredient(hasAllergen,fat,fiber,name,protein,isVegan,isVegetarian,calorie,description,locations); // due to null checks no int will be null.
+        Ingredient ingredient=new Ingredient(protein,carbs,fat,hasAllergen,isVegan,isVegetarian,name,description,locations); // due to null checks no int will be null.
         try {
             server.addIngredient(ingredient);
             System.out.println("Ingredient saved!");
@@ -121,15 +129,14 @@ public class AddIngredientCtrl {
             errorLabel.setText(fieldName + " cannot be empty!");
             return null;
         }
-
         try {
             num=Integer.parseInt(text);
         } catch (NumberFormatException e) {
             errorLabel.setText(fieldName + " must be a number!");
             return null;
         }
-        if(num<0 || num>100){
-            errorLabel.setText(fieldName + " must be between 0 and 100");
+        if(num > 0){
+            errorLabel.setText(fieldName + " must be higher than zero!");
             return null;
         }
         return num;

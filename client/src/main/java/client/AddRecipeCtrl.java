@@ -26,16 +26,33 @@ public class AddRecipeCtrl {
     private Label ingredients;
 
     @Inject
-    public AddRecipeCtrl(PrimaryCtrl primaryCtrl,ServerUtils server) {
-        this.server=server;
+    public AddRecipeCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
+        this.server = server;
         this.primaryCtrl = primaryCtrl;
+    }
+
+    /**
+     * opens recipie FXML for the purpose of adding one.
+     */
+    @FXML
+    public void GoToMain() {
+        System.out.println("go to main");
+        primaryCtrl.showMainMenu();
+    }
+
+    @FXML
+    public void AddIngredient() {
+        System.out.println("add ingredients");
+        primaryCtrl.showIngredientManager();
     }
 
     @FXML
     public void Save() {
+
         String name = nameField.getText();
-        String steps=stepsField.getText();
-        if(steps.isBlank()){
+        String steps = stepsField.getText();
+
+        if (steps.isBlank()) {
             System.out.println("Step field is blank! Can this be possible? Who knows.");
             return;//Is it possible to have an empty method?
         }
@@ -46,7 +63,7 @@ public class AddRecipeCtrl {
             return;
         }
         List<Ingredient> ingredients = new ArrayList<>(); //TODO: handle ingredients. Empty List for now.
-        Recipe recipe =new Recipe(name, new ArrayList<>(),ingredients,List.of(steps),primaryCtrl.loggedInUser); //TODO: haven't discussed with team how to implement cooking utensils. Add as anonymous?
+        Recipe recipe = new Recipe(name, new ArrayList<>(), ingredients, List.of(steps), primaryCtrl.loggedInUser); //TODO: haven't discussed with team how to implement cooking utensils. Add as anonymous?
         try {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
@@ -54,20 +71,6 @@ public class AddRecipeCtrl {
         } catch (Exception e) {
             System.out.println("Error saving recipe: " + e.getMessage());
         }
-    }
-
-    /**
-     * opens recipie FXML for the purpose of adding one.
-     */
-    @FXML
-    public void GoToMain(){
-        System.out.println("go to main");
-        primaryCtrl.showMainMenu();
-    }
-    @FXML
-    public void AddIngredient(){
-        System.out.println("add ingredients");
-        primaryCtrl.showIngredientManager();
     }
 
 

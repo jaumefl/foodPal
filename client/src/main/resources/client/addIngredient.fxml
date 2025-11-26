@@ -28,7 +28,7 @@
             <Text layoutX="41.0" layoutY="99.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Protein content (num)" />
             <Text layoutX="278.0" layoutY="99.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Per 100g" wrappingWidth="46.927734375" />
             <Text layoutX="41.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Fat content(num)" />
-            <Text layoutX="46.0" layoutY="212.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Fiber content (num)" />
+            <Text layoutX="46.0" layoutY="212.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Carbs content (num)" />
             <CheckBox fx:id="veganCheck" layoutX="43.0" layoutY="287.0" mnemonicParsing="false" text="Vegan" />
             <CheckBox fx:id="vegetarianCheck" layoutX="34.0" layoutY="256.0" mnemonicParsing="false" text="vegaterain" />
             <Text layoutX="148.0" layoutY="300.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Can make this pop up if its vegeterian" />
@@ -36,11 +36,11 @@
             <TextField fx:id="nameField" layoutX="27.0" layoutY="49.0" />
             <TextField fx:id="proteinField" layoutX="37.0" layoutY="108.0" />
             <TextField fx:id="fatField" layoutX="37.0" layoutY="150.0" />
-            <TextField fx:id="fiberField" layoutX="37.0" layoutY="223.0" />
+            <TextField fx:id="carbsField" layoutX="37.0" layoutY="223.0" />
             <Button layoutX="293.0" layoutY="359.0" mnemonicParsing="false" onAction="#addIngredient" text="Add ingredient" />
             <Label fx:id="proteinError" layoutX="195.0" layoutY="112.0" text="Label" textFill="RED" />
             <Label fx:id="fatError" layoutX="195.0" layoutY="154.0" text="Label" textFill="RED" />
-            <Label fx:id="fiberError" layoutX="195.0" layoutY="227.0" text="Label" textFill="RED" />
+            <Label fx:id="carbsError" layoutX="195.0" layoutY="227.0" text="Label" textFill="RED" />
             <Button layoutX="222.0" layoutY="359.0" mnemonicParsing="false" onAction="#goBack" text="Go back" />
          </children></AnchorPane>
   </items>
