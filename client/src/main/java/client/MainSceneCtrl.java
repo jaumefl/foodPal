@@ -64,19 +64,17 @@ public class MainSceneCtrl {
 
     /**
      * Refreshes recipes each time a new one is added.
-     * @param query filters list by words
+     * @param query filters list by terms (each term is separated by space)
      */
     public void refreshRecipes(String query) {
         // loads recipe names.
         System.out.println("Refreshing recipes with query: " + query);
-        List<Recipe> recipes = server.getAllRecipes();
+        List<Recipe> recipes = server.getAllRecipes(query);
 
         recipeList.getItems().clear();
         for (Recipe r : recipes) {
-            if(r.name.contains(query)) {
-                String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
-                recipeList.getItems().add(r.name + "  (by " + creator + ")");
-            }
+            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
+            recipeList.getItems().add(r.name + "  (by " + creator + ")");
         }
     }
 

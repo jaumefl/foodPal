@@ -10,6 +10,10 @@ import java.util.List;
 public class SearchRecipeService {
     private final RecipeRepository repo;
 
+    /**
+     * Injects the recipe repository.
+     * @param recipeRepo recipe repository
+     */
     public SearchRecipeService(RecipeRepository recipeRepo) {
         this.repo = recipeRepo;
     }
@@ -29,14 +33,21 @@ public class SearchRecipeService {
      *     ingredients
      *     instructions
      * </ul>
-     * @param query the text in the search bar
+     * @param query the terms entered
      * @return the list of recipes filtered
      */
     public List<Recipe> searchByQuery(String query){
-        String finalQuery = query.toLowerCase();
+        String[] finalQuery = query.toLowerCase().split(" ");
+        List<Recipe> filteredRepo = repo.findAll();
 
-        return repo.findAll().stream()
-                .filter(r -> r.name.toLowerCase().contains(finalQuery))
-                .toList();
+        for(String term : finalQuery){
+            filteredRepo = filteredRepo.stream()
+                    .filter(r -> r.name.toLowerCase().contains(term) ||
+                            r.ingredients.stream().anyMatch(i -> i.name
+                                    .toLowerCase().contains(term)) ||
+                            r.steps.stream().anyMatch(s -> s.toLowerCase().contains(term)))
+                    .toList();
+        }
+        return filteredRepo;
     }
 }
