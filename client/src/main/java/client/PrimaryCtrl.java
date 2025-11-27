@@ -1,6 +1,9 @@
 package client;
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import commons.LoginData;
 import commons.Recipe;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -22,9 +25,18 @@ public class PrimaryCtrl {
     public IngredientManagerCtrl ingredientManagerCtrl;
     public Scene ingredientManagerScene;
     public Scene addIngredientScene;
+    public Scene EditPopUp;
     public Recipe currentRecipeToEdit = new Recipe("", new ArrayList<>(),new ArrayList<>(),new ArrayList<>(), null); //I need this to not get comilation erros
     public AddRecipeCtrl addRecipeCtrl;
     public RecipePopupCtrl recipePopupCtrl;
+    public EditPopUpCtrl EditPopUpCtrl;
+
+
+    private final ServerUtils server;
+    @Inject
+    public PrimaryCtrl(ServerUtils server) {
+        this.server = server;
+    }
 
     /**
      * initializes the primary control for injecetions
@@ -46,9 +58,12 @@ public class PrimaryCtrl {
                      Pair<RecipePopupCtrl, Parent> recipePopup,
                      Pair<AddRecipeCtrl, Parent> addRecipe,
                      Pair<IngredientManagerCtrl, Parent> ingredientManager,
-                     Pair<AddIngredientCtrl, Parent> addIngredient) {
+                     Pair<AddIngredientCtrl, Parent> addIngredient,
+                     Pair<EditPopUpCtrl, Parent> EditPopUp) {
         this.stage = stage;
         this.loginScene = new Scene(login.getValue());
+        this.EditPopUp = new Scene(EditPopUp.getValue());
+        this.EditPopUpCtrl=EditPopUp.getKey();
         this.mainScene = new Scene(main.getValue());
         this.mainSceneCtrl=main.getKey();
         this.ingredientManagerCtrl=ingredientManager.getKey();
@@ -60,6 +75,7 @@ public class PrimaryCtrl {
         this.ingredientManagerScene=new Scene(ingredientManager.getValue());
         this.addIngredientScene=new Scene(addIngredient.getValue());
         this.recipePopupCtrl=recipePopup.getKey();
+
 
         showLogin();
         stage.show();
@@ -126,4 +142,29 @@ public class PrimaryCtrl {
         stage.setTitle("Adding ingredient");
         stage.setScene(addIngredientScene);
     }
+
+    public void openEditPopup(Recipe recipe) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/client/EditPopUp.fxml")
+            );
+
+            loader.setControllerFactory(c -> new EditPopUpCtrl(this, server));
+
+            Parent root = loader.load();
+            EditPopUpCtrl ctrl = loader.getController();
+            ctrl.loadRecipe(recipe);
+            ctrl.setStage(new Stage());  // set popupStage so ctrl can close it
+
+            Stage popupStage = ctrl.getStage();
+            popupStage.setTitle("Edit Recipe");
+            popupStage.setScene(new Scene(root));
+            popupStage.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
 }

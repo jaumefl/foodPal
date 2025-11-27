@@ -73,9 +73,12 @@ public class RecipePopupCtrl {
         ingredients.setText("Ingredients: " + ing);
     }
 
+
     @FXML
-    public void saveAndEdit(){
-        //enable pencil label.
+    public void Edit() {
+        primaryCtrl.openEditPopup(recipe);
+
     }
+
 
 }

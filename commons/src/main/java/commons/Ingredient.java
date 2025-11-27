@@ -1,11 +1,14 @@
 package commons;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 @Entity
 public class Ingredient {
 
@@ -25,7 +28,8 @@ public class Ingredient {
     public String locations;
 
     //many ingredients one recipe.
-    
+    @ManyToMany(mappedBy = "ingredients")
+    @JsonBackReference
     public List<Recipe> recipes = new ArrayList<>();
 
     public Ingredient() {

@@ -137,4 +137,15 @@ public class ServerUtils {
         return Arrays.asList(array);
     }
 
+
+    public Recipe updateRecipe(long id, Recipe updated) {
+        return ClientBuilder.newClient()
+                .target("http://localhost:8080/api/recipes/" + id)
+                .request(MediaType.APPLICATION_JSON)
+                .put(Entity.json(updated))
+                .readEntity(Recipe.class);
+    }
+
+
+
 }
