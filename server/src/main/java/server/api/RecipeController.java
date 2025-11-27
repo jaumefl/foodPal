@@ -43,7 +43,7 @@ public class RecipeController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     public Recipe update(@PathVariable("id") long id, @RequestBody Recipe updated) {
-        
+
         Recipe existing = recipeRepo.findById(id).orElseThrow(() -> new NotFoundException("Recipe not found"));
 
         existing.name = updated.name;
