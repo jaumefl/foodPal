@@ -1,17 +1,17 @@
 # Week 03 – Team 19 Meeting Agenda
 ## Meeting Information
-| **Item**        | **Details**                                                                                                                            |
-|-----------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| **Chair**       | Ferrer, Jaume                                                                                                                          |
-| **Minute taker**| Mitu, Dragos-Andrei                                                                                                                    
+| **Item**         | **Details**                                                                                                                                                |
+|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Chair**        | Ferrer, Jaume                                                                                                                                              |
+| **Minute taker** | Mitu, Dragos-Andrei                                                                                                                                        |
 |
-| **Date**        | 28-11-2025                                                                                                                             |
-| **Time**        | 13:45 – 14:30                                                                                                                          |
-| **Location**    | DW Hall 2                                                                                                                              |
-| **Attendees**   | De Castro González, Mateo<br/>Naci Özten, Mert<br/> Munteanu, David-Ioan <br/>van Delft, Bas<br/>Mitu, Dragos-Andrei<br/>Ferrer, Jaume | 
+| **Date**         | 28-11-2025                                                                                                                                                 |
+| **Time**         | 13:45 – 14:30                                                                                                                                              |
+| **Location**     | DW Hall 2                                                                                                                                                  |
+| **Attendees**    | De Castro González, Mateo<br/>Naci Özten, Mert<br/> Munteanu, David-Ioan <br/>van Delft, Bas<br/>Mitu, Dragos-Andrei<br/>Ferrer, Jaume<br/>Etezadi, Behdad | 
 
 ---
-## 1. Opening by Chair (1 minutes)
+## 1. Opening by Chair (1 minute)
 
 
 ## 2. Approval of Agenda (2 minutes)
