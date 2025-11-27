@@ -1,7 +1,7 @@
 package server.api;
 
 import commons.Recipe;
-import commons.Recipe;
+
 import org.springframework.web.bind.annotation.*;
 import server.database.RecipeRepository;
 

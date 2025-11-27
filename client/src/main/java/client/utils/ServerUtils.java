@@ -72,7 +72,6 @@ public class ServerUtils {
         if (response.getStatus() == 200) {
             return response.readEntity(LoginData.class);
         }
-
         // convert error status into exceptions
         throw new RuntimeException("Login failed: " + response.getStatus());
     }

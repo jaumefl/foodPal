@@ -52,7 +52,7 @@ public class RecipePopupCtrl {
 
         name.setText("Name: " + recipe.name);
 
-        String builder = "";
+        String builder = ""; // this doesn't work as intended
         int idx = 1;
         for (String step : recipe.steps) {
             builder += idx + ". " + step + "\n";
@@ -62,18 +62,20 @@ public class RecipePopupCtrl {
 
         String ing = "";
         for (Ingredient i : recipe.ingredients) {
-            System.out.println("thing"); // to test
+
             ing += i.name + ", ";
         }
         if (!ing.isEmpty()) {
-            System.out.println("Empty?");//delete later
+
             ing = ing.substring(0, ing.length() - 2); // remove last comma
         }
-        System.out.println(":"+ing + ":"); //delete
+
         ingredients.setText("Ingredients: " + ing);
     }
 
-
-
+    @FXML
+    public void saveAndEdit(){
+        //enable pencil label.
+    }
 
 }
