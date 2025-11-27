@@ -1,0 +1,42 @@
+package server;
+
+import commons.Recipe;
+import org.springframework.stereotype.Service;
+import server.database.RecipeRepository;
+
+import java.util.List;
+
+@Service
+public class SearchRecipeService {
+    private final RecipeRepository repo;
+
+    public SearchRecipeService(RecipeRepository recipeRepo) {
+        this.repo = recipeRepo;
+    }
+
+    /**
+     * Used as an intermediary between controller and repository.
+     * @return List<Recipe> recipes
+     */
+    public List<Recipe> findAll(){
+        return repo.findAll();
+    }
+
+    /**
+     * Searches the recipes in the full list by either
+     * <ul>
+     *     name
+     *     ingredients
+     *     instructions
+     * </ul>
+     * @param query the text in the search bar
+     * @return the list of recipes filtered
+     */
+    public List<Recipe> searchByQuery(String query){
+        String finalQuery = query.toLowerCase();
+
+        return repo.findAll().stream()
+                .filter(r -> r.name.toLowerCase().contains(finalQuery))
+                .toList();
+    }
+}
