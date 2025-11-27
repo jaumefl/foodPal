@@ -25,8 +25,7 @@ public class Ingredient {
     public String locations;
 
     //many ingredients one recipe.
-    @ManyToMany(mappedBy = "ingredients")
-    @JsonIgnore        // to prevent somin about recursion
+    
     public List<Recipe> recipes = new ArrayList<>();
 
     public Ingredient() {
