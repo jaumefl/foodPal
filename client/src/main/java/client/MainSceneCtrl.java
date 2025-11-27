@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import commons.Recipe;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 
 import java.util.List;
 
@@ -12,6 +13,11 @@ public class MainSceneCtrl {
 
     private final PrimaryCtrl primaryCtrl;
     private final ServerUtils server;
+
+    //Field for recipe search
+    @FXML
+    private TextField searchField;
+
     @Inject
     public MainSceneCtrl(PrimaryCtrl primaryCtrl,ServerUtils server) {
         this.server=server;
@@ -40,7 +46,12 @@ public class MainSceneCtrl {
     @FXML
     public void initialize() {
         System.out.println("MainSceneCtrl initialized!");
-        refreshRecipes();
+
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            refreshRecipes(newValue);
+        });
+
+        refreshRecipes("");
         // Open popup when selecting a recipe
         recipeList.setOnMouseClicked(e -> {
             String selected = recipeList.getSelectionModel().getSelectedItem();
@@ -53,16 +64,19 @@ public class MainSceneCtrl {
 
     /**
      * Refreshes recipes each time a new one is added.
+     * @param query filters list by words
      */
-    public void refreshRecipes() {
+    public void refreshRecipes(String query) {
         // loads recipe names.
-        System.out.println("Refreshing recipes...");
+        System.out.println("Refreshing recipes with query: " + query);
         List<Recipe> recipes = server.getAllRecipes();
 
         recipeList.getItems().clear();
         for (Recipe r : recipes) {
-            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
-            recipeList.getItems().add(r.name + "  (by " + creator + ")");
+            if(r.name.contains(query)) {
+                String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
+                recipeList.getItems().add(r.name + "  (by " + creator + ")");
+            }
         }
     }
 
