@@ -18,22 +18,18 @@ public class PrimaryCtrl {
     public IngredientManagerCtrl ingredientManagerCtrl;
     public Scene ingredientManagerScene;
     public Scene addIngredientScene;
-    private Scene shoppingListScene;
-    private ShoppingListCtrl shoppingListCtrl;
 
     /**
      * initializes the primary control for injecetions
-     *
      * @param stage
-     * @param login             the login
-     * @param main              the main scene
-     * @param signUp            the signup
-     * @param userManger        the user manager
-     * @param recipePopup       the pop up for the recipie
-     * @param addRecipe         the place to add a recipe
+     * @param login the login
+     * @param main the main scene
+     * @param signUp the signup
+     * @param userManger the user manager
+     * @param recipePopup the pop up for the recipie
+     * @param addRecipe the place to add a recipe
      * @param ingredientManager the ingredient manager
-     * @param addIngredient     the place to add ingredients.
-     * @param shoppingList      the shopping list scene and controller
+     * @param addIngredient the place to add ingredients.
      */
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,
@@ -43,27 +39,23 @@ public class PrimaryCtrl {
                      Pair<RecipePopupCtrl, Parent> recipePopup,
                      Pair<AddRecipeCtrl, Parent> addRecipe,
                      Pair<IngredientManagerCtrl, Parent> ingredientManager,
-                     Pair<AddIngredientCtrl, Parent> addIngredient,
-                     Pair<ShoppingListCtrl, Parent> shoppingList) {
+                     Pair<AddIngredientCtrl, Parent> addIngredient) {
         this.stage = stage;
         this.loginScene = new Scene(login.getValue());
         this.mainScene = new Scene(main.getValue());
-        this.mainSceneCtrl = main.getKey();
-        this.ingredientManagerCtrl = ingredientManager.getKey();
-        this.signUpScene = new Scene(signUp.getValue());
-        this.userMangerScene = new Scene(userManger.getValue());
-        this.recipePopupScene = new Scene(recipePopup.getValue());
-        this.addRecipeScene = new Scene(addRecipe.getValue());
-        this.ingredientManagerScene = new Scene(ingredientManager.getValue());
-        this.addIngredientScene = new Scene(addIngredient.getValue());
-        this.shoppingListScene = new Scene(shoppingList.getValue());
-        this.shoppingListCtrl = shoppingList.getKey();
+        this.mainSceneCtrl=main.getKey();
+        this.ingredientManagerCtrl=ingredientManager.getKey();
+        this.signUpScene=new Scene(signUp.getValue());
+        this.userMangerScene=new Scene(userManger.getValue());
+        this.recipePopupScene=new Scene(recipePopup.getValue());
+        this.addRecipeScene=new Scene(addRecipe.getValue());
+        this.ingredientManagerScene=new Scene(ingredientManager.getValue());
+        this.addIngredientScene=new Scene(addIngredient.getValue());
 
 
         showLogin();
         stage.show();
     }
-
     /**
      * Shows login
      */
@@ -111,7 +103,6 @@ public class PrimaryCtrl {
         stage.setTitle("Adding recipe");
         stage.setScene(addRecipeScene);
     }
-
     /**
      * Shows ingredients overview
      */
@@ -119,22 +110,11 @@ public class PrimaryCtrl {
         stage.setTitle("Looking at ingredient overview");
         stage.setScene(ingredientManagerScene);
     }
-
     /**
      * Shows ingredients to add
      */
     public void showAddIngredient() {
         stage.setTitle("Adding ingredient");
         stage.setScene(addIngredientScene);
-    }
-
-    public void showShoppingList() {
-        stage.setScene(shoppingListScene);
-    }
-
-    public void addIngredientToShoppingList(String ingredientDescription) {
-        if (shoppingListCtrl != null) {
-            shoppingListCtrl.addItemFromRecipe(ingredientDescription);
-        }
     }
 }
