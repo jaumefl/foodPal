@@ -34,7 +34,7 @@
             <Button layoutX="270.0" layoutY="372.0" mnemonicParsing="false" onAction="#goBack" text="Go Back" />
             <Label fx:id="descriptionLabel" layoutX="2.0" layoutY="230.0" prefHeight="72.0" prefWidth="417.0" text="description" />
             <Label fx:id="locationLabel" layoutX="5.0" layoutY="302.0" text="Locations avialable" />
-            <Label fx:id="fiberLabel" layoutX="19.0" layoutY="104.0" text="Fiber" />
+            <Label fx:id="carbsLabel" layoutX="19.0" layoutY="104.0" text="carbs" />
             <Label fx:id="notSelected" layoutX="330.0" layoutY="355.0" text="notSelected" textFill="RED" />
          </children></AnchorPane>
   </items>

@@ -5,6 +5,7 @@ import commons.Recipe;
 import jakarta.ws.rs.*;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+import server.SearchRecipeService;
 import server.database.RecipeRepository;
 
 import java.util.List;
@@ -14,18 +15,24 @@ import java.util.List;
 public class RecipeController {
 
     private final RecipeRepository recipeRepo;
+    private final SearchRecipeService searchService;
 
-    public RecipeController(RecipeRepository repo) {
+    public RecipeController(RecipeRepository repo, SearchRecipeService searchService) {
         this.recipeRepo = repo;
+        this.searchService = searchService;
     }
 
     /**
      * Sends a get request to server which is then processed in server utils.
+     * @param query terms used for searching
      * @return list of recipes in server.
      */
     @GetMapping("/")
-    public List<Recipe> getAllRecipes() {
-        return recipeRepo.findAll();
+    public List<Recipe> getAllRecipes(@RequestParam(name = "query", required = false) String query) {
+        if(query == null || query.isBlank()) {
+            return recipeRepo.findAll();
+        }
+        return searchService.searchByQuery(query);
     }
 
     @PostMapping("/")

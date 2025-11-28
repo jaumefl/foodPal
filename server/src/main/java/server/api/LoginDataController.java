@@ -17,8 +17,9 @@ public class LoginDataController {
 
     /**
      * Adds a new user to the database
-     * @param user
-     * @return
+     * NOT DONE PROPERLY
+     * @param user - gets the user's data
+     * @return - returns a response to the user's login data
      */
     @PostMapping("/signup")
     public ResponseEntity<LoginData> signup(@RequestBody LoginData user) {
@@ -34,7 +35,7 @@ public class LoginDataController {
     /**
      * Verifies user is in the database
      * @param user
-     * @return
+     * @return - returns
      */
     @PostMapping("/login")
     public ResponseEntity<LoginData> login(@RequestBody LoginData user) {

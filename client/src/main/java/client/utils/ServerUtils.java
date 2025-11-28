@@ -85,12 +85,14 @@ public class ServerUtils {
 
     /**
      * Contacts server and asks for list of recipes.
-     * @return
+     * @param query the terms used for searching
+     * @return - returns a list of all the recipes inside the database.
      */
 
-    public List<Recipe> getAllRecipes() {
+    public List<Recipe> getAllRecipes(String query) {
         Recipe[] array = ClientBuilder.newClient()
                 .target("http://localhost:8080/api/recipes/")
+                .queryParam("query", query)
                 .request(MediaType.APPLICATION_JSON)
                 .get(Recipe[].class);
 
