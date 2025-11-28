@@ -6,7 +6,6 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.LoginCtrl">
    <children>
       <Label layoutX="243.0" layoutY="72.0" text="Login user then pass" />
@@ -15,5 +14,11 @@
       <Button fx:id="signUp" layoutX="227.0" layoutY="302.0" mnemonicParsing="false" onAction="#showSignUp" text="Haven't logged in? Sign up!" />
       <PasswordField fx:id="passwordField" layoutX="229.0" layoutY="200.0" />
       <Button layoutX="234.0" layoutY="356.0" mnemonicParsing="false" text="Forgot password? TODO" />
+      <AnchorPane layoutX="380.0" layoutY="14.0" prefHeight="42.0" prefWidth="200.0">
+         <children>
+            <Label fx:id="invalidServerField" layoutX="9.0" layoutY="5.0" text="Please input a valid server address" textFill="RED" visible="false" />
+            <TextField fx:id="serverAddressField" layoutX="25.0" layoutY="23.0" onAction="#updateServerAddress" promptText="Please input a Server address" text="http://localhost:8080/" />
+         </children>
+      </AnchorPane>
    </children>
 </AnchorPane>
