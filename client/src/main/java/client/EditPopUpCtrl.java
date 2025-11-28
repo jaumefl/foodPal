@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import commons.Recipe;
 import commons.Ingredient;
 import javafx.fxml.FXML;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -94,4 +95,41 @@ public class EditPopUpCtrl {
     }
 
 
+    @FXML
+    public void initialize() {
+        ingredientsList.setCellFactory(list -> new IngredientCell());
+    }
+
+
+
+    // don't know if when we need it later
+    private class IngredientCell extends ListCell<Ingredient> {
+
+        private final javafx.scene.control.Button deleteBtn = new javafx.scene.control.Button("-");
+        private final javafx.scene.layout.HBox layout = new javafx.scene.layout.HBox(10);
+
+        public IngredientCell() {
+            deleteBtn.setOnAction(e -> {
+                Ingredient ing = getItem();
+                if (ing != null) {
+                    ingredientsList.getItems().remove(ing);
+                }
+            });
+
+            layout.getChildren().addAll(deleteBtn);
+        }
+
+        @Override
+        protected void updateItem(Ingredient ing, boolean empty) {
+            super.updateItem(ing, empty);
+
+            if (empty || ing == null) {
+                setGraphic(null);
+                setText(null);
+            } else {
+                setText(ing.name);
+                setGraphic(layout);
+            }
+        }
+    }
 }
