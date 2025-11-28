@@ -1,10 +1,13 @@
 package commons;
 
 import jakarta.persistence.*;
+
+import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 @Entity
-public class Recipe {
+public class Recipe implements Comparable<Recipe> {
 
     @Id
     @GeneratedValue
@@ -27,6 +30,8 @@ public class Recipe {
 
     public Recipe() {}
 
+
+
     public Recipe(String name,
                   List<String> cookingTools,
                   List<Ingredient> ingredients,
@@ -38,4 +43,55 @@ public class Recipe {
         this.steps = steps;
         this.createdBy=createdBy;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Recipe recipe = (Recipe) o;
+        return Objects.equals(name, recipe.name) && Objects.equals(ingredients, recipe.ingredients) && Objects.equals(cookingTools, recipe.cookingTools) && Objects.equals(steps, recipe.steps);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, ingredients, cookingTools, steps);
+    }
+
+    //Sort by name.
+    @Override
+    public int compareTo(Recipe o) {
+        return this.name.compareTo(o.name);
+    }
+
+    public int getCalories() {
+        int calories = 0;
+        for(Ingredient ingredient : ingredients){
+            calories += ingredient.calories;
+        }
+        return calories;
+    }
+
+
+    public String getName() {
+        return name;
+    }
+
+    public List<Ingredient> getIngredients() {
+        return ingredients;
+    }
+
+    public int getIngredientCount() {
+        return this.ingredients.size();
+    }
+//Alternative sortings.
+
+    public static final Comparator<Recipe> BY_CALORIES =
+            Comparator.comparingInt(Recipe::getCalories);
+
+    public static final Comparator<Recipe> BY_INGREDIENT_COUNT =
+            Comparator.comparingInt(Recipe::getIngredientCount);
+    
+
+
+
+
 }

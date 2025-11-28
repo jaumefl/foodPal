@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 
+import java.util.Collections;
 import java.util.List;
 
 public class MainSceneCtrl {
@@ -79,6 +80,47 @@ public class MainSceneCtrl {
     }
 
 
+    /**
+     * Sort the lists by what the user chooses
+     * @param query - user's option to sort.
+     */
+    public void refreshAfterSorting(String query) {
+        List<Recipe> recipes = server.getAllRecipes(query);
+        //Ask the user how he wants the list sorted.
+        String option = null;
+        switch(option) {
+            case "name":
+                Collections.sort(recipes);
+                break;
+            case "calories":
+                Collections.sort(recipes, Recipe.BY_CALORIES);
+                break;
+            case "ingredient count":
+                Collections.sort(recipes, Recipe.BY_INGREDIENT_COUNT);
+                break;
+            default:
+                //fix this
+                System.out.println("Invalid option");
+        }
+
+        recipeList.getItems().clear();
+        for (Recipe r : recipes) {
+            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
+            recipeList.getItems().add(r.name + "  (by " + creator + ")");
+        }
+    }
+
+    public void refreshAfterSortingByCalories(String query) {
+        List<Recipe> recipes = server.getAllRecipes(query);
+        Collections.sort(recipes);
+
+        recipeList.getItems().clear();
+        for (Recipe r : recipes) {
+            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
+            recipeList.getItems().add(r.name + "  (by " + creator + ")");
+        }
+    }
+
 
     /**
      * opens recipe FXML for the purpose of adding one.
@@ -88,7 +130,6 @@ public class MainSceneCtrl {
         System.out.println("adding recipe");
         primaryCtrl.showAddRecipe();
     }
-
 
 
 }

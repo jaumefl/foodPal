@@ -41,7 +41,7 @@ public class AddRecipeCtrl {
     }
 
     @FXML
-    public void AddIngredient() {
+    public void addIngredient() {
         System.out.println("add ingredients");
         primaryCtrl.showIngredientManager();
     }
