@@ -64,7 +64,7 @@ public class Ingredient {
     }
 
 
-    public Ingredient(Integer Protein, Integer carbs, Integer fat,
+    public Ingredient(Integer protein, Integer carbs, Integer fat,
                       boolean allergen, boolean vegan, boolean vegetarian,
                       String name, String description,String locations) {
         this.allergen = allergen;
