@@ -2,7 +2,6 @@ package server.api;
 
 import commons.Recipe;
 
-import jakarta.websocket.server.PathParam;
 import jakarta.ws.rs.*;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
