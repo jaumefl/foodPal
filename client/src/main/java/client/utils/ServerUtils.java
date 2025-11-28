@@ -128,7 +128,6 @@ public class ServerUtils {
                 .post(Entity.json(ingredient))
                 .readEntity(Ingredient.class);
 
-        System.out.println("CLIENT: Saved ingredient → ID=" + saved.id + ", name=" + saved.name);
 
         return saved;
     }
