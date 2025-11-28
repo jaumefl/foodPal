@@ -26,8 +26,20 @@ public class PrimaryCtrl {
     private ShoppingListCtrl shoppingListCtrl;
 
     /**
-     * initializes the primary control for injections
+     * Initializes the primary controller with all scenes.
+     *
+     * @param stage the main application stage
+     * @param login the login scene/controller pair
+     * @param main the main scene/controller pair
+     * @param signUp the sign-up scene/controller pair
+     * @param userManger the user management scene/controller pair
+     * @param recipePopup the recipe popup scene/controller pair
+     * @param addRecipe the add-recipe scene/controller pair
+     * @param ingredientManager the ingredient manager scene/controller pair
+     * @param addIngredient the add-ingredient scene/controller pair
+     * @param shoppingList the shopping list scene/controller pair
      */
+
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,
                      Pair<MainSceneCtrl, Parent> main,
@@ -104,4 +116,15 @@ public class PrimaryCtrl {
         stage.setTitle("Shopping List");
         stage.setScene(shoppingListScene);
     }
+    /**
+     * Adds an ingredient description to the shopping list scene.
+     *
+     * @param ingredientDescription the description of the ingredient to add
+     */
+    public void addIngredientToShoppingList(String ingredientDescription) {
+        if (shoppingListCtrl != null) {
+            shoppingListCtrl.addItemFromRecipe(ingredientDescription);
+        }
+    }
+
 }
