@@ -36,7 +36,23 @@ import jakarta.ws.rs.client.Entity;
 
 public class ServerUtils {
 
-	private static final String SERVER = "http://localhost:8080/";
+	private static String SERVER = "http://localhost:8080/";
+
+    /**
+     * Method that sets the server IP address to a given server IP.
+     * @param serverIP The IP address of the server that should be connected to, in String format.
+     * @return whether the given server IP address was a valid server.
+     * */
+    public boolean setServerAddress(String serverIP){
+        String tempServer = ServerUtils.SERVER;
+        ServerUtils.SERVER = serverIP;
+        if(isServerAvailable()){    //Checks if the address that was put in is valid
+            return true;
+        }
+        SERVER = tempServer;        //Returns serverIP to original address
+        return false;
+    }
+
 	public boolean isServerAvailable() {
 		try {
 			ClientBuilder.newClient(new ClientConfig()) //
@@ -52,7 +68,7 @@ public class ServerUtils {
     }
     public LoginData signup(LoginData data) {
         var response = ClientBuilder.newClient()
-                .target("http://localhost:8080/api/users/signup")
+                .target(SERVER + "/api/users/signup")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(data));
 
@@ -65,7 +81,7 @@ public class ServerUtils {
 
     public LoginData login(LoginData data) {
         var response = ClientBuilder.newClient()
-                .target("http://localhost:8080/api/users/login")
+                .target(SERVER + "api/users/login")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(data));
 
@@ -77,8 +93,8 @@ public class ServerUtils {
     }
 
     public void deleteUser(String username) {
-        var response=ClientBuilder.newClient()
-                .target("http://localhost:8080/api/users/delete/" + username)
+        ClientBuilder.newClient()
+                .target(SERVER + "api/users/delete/" + username)
                 .request()
                 .delete();
         if (response.getStatus() != 200) {
@@ -95,7 +111,7 @@ public class ServerUtils {
 
     public List<Recipe> getAllRecipes(String query) {
         Recipe[] array = ClientBuilder.newClient()
-                .target("http://localhost:8080/api/recipes/")
+                .target(SERVER + "api/recipes/")
                 .queryParam("query", query)
                 .request(MediaType.APPLICATION_JSON)
                 .get(Recipe[].class);
@@ -110,7 +126,7 @@ public class ServerUtils {
      */
     public Recipe addRecipe(Recipe recipe) {
         return ClientBuilder.newClient()
-                .target("http://localhost:8080/api/recipes/")
+                .target(SERVER + "api/recipes/")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(recipe))
                 .readEntity(Recipe.class);
@@ -122,8 +138,8 @@ public class ServerUtils {
      * @return sends a post request that adds recipie to /api/ingredients
      */
     public Ingredient addIngredient(Ingredient ingredient) {
-        Ingredient saved = ClientBuilder.newClient()
-                .target("http://localhost:8080/api/ingredients/")
+        return ClientBuilder.newClient()
+                .target(SERVER + "api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(ingredient))
                 .readEntity(Ingredient.class);
@@ -139,7 +155,7 @@ public class ServerUtils {
 
     public List<Ingredient> getAllIngredients() {
         Ingredient[] array = ClientBuilder.newClient()
-                .target("http://localhost:8080/api/ingredients/")
+                .target(SERVER + "api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
                 .get(Ingredient[].class);
 
