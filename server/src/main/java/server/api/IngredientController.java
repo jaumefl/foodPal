@@ -23,8 +23,14 @@ public class IngredientController {
      */
     @PostMapping("/")
     public Ingredient addIngredient(@RequestBody Ingredient ingredient) {
-        return ingredientRepo.save(ingredient);
+        System.out.println("SERVER RECEIVED → " + ingredient.name + ", protein=" + ingredient.protein);
+        Ingredient saved = ingredientRepo.save(ingredient);
+        System.out.println("SERVER SAVED → id=" + saved.id);
+        return saved;
     }
+
+
+
 
     /**
      * Gets list of ingredients from database

@@ -122,11 +122,15 @@ public class ServerUtils {
      * @return sends a post request that adds recipie to /api/ingredients
      */
     public Ingredient addIngredient(Ingredient ingredient) {
-        return ClientBuilder.newClient()
+        Ingredient saved = ClientBuilder.newClient()
                 .target("http://localhost:8080/api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(ingredient))
                 .readEntity(Ingredient.class);
+
+        System.out.println("CLIENT: Saved ingredient → ID=" + saved.id + ", name=" + saved.name);
+
+        return saved;
     }
 
     /**

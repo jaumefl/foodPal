@@ -35,6 +35,7 @@
             <Label fx:id="descriptionLabel" layoutX="2.0" layoutY="230.0" prefHeight="72.0" prefWidth="417.0" text="description" />
             <Label fx:id="locationLabel" layoutX="5.0" layoutY="302.0" text="Locations avialable" />
             <Label fx:id="notSelected" layoutX="330.0" layoutY="355.0" text="notSelected" textFill="RED" />
+            <Label fx:id="carbsLabel" layoutX="12.0" layoutY="96.0" text="Carbs" />
          </children></AnchorPane>
   </items>
 </SplitPane>

@@ -50,7 +50,7 @@ public class Ingredient {
     }
 
 
-    public Ingredient(Integer Protein, Integer carbs, Integer fat,
+    public Ingredient(Integer protein, Integer carbs, Integer fat,
                       boolean allergen, boolean vegan, boolean vegetarian,
                       String name, String description,String locations) {
         this.allergen = allergen;
@@ -62,8 +62,17 @@ public class Ingredient {
         this.vegetarian = vegetarian;
         this.description=description;
         this.locations=locations;
-        this.calories=Ingredient.calculateCalories(protein,carbs,fat);
+
     }
+    @PostLoad
+    @PostPersist
+    @PostUpdate
+    public void computeCalories() {
+        if (protein != null && carbs != null && fat != null) {
+            this.calories = calculateCalories(protein, carbs, fat);
+        }
+    }
+
 
     @Override
     public String toString() {
