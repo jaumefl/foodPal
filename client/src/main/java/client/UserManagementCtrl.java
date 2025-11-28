@@ -58,4 +58,13 @@ public class UserManagementCtrl {
         }
 
     }
+    /**
+     * Goes to the shopping list screen.
+     */
+    @FXML
+    public void goToShoppingList() {
+        System.out.println("Going to shopping list");
+        primaryCtrl.showShoppingList();
+    }
+
 }
