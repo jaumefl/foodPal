@@ -43,8 +43,11 @@ public class EditPopUpCtrl {
         return this.popupStage;
     }
 
-
-    /** Load recipe data into fields */
+    /**
+     * Loads the recipe into the edit window.
+     *
+     * @param r the recipe to edit
+     */
     public void loadRecipe(Recipe r) {
         this.recipe = r;
 
@@ -71,7 +74,7 @@ public class EditPopUpCtrl {
             System.out.println("Recipe updated!");
 
             // refresh main recipe list
-            primary.mainSceneCtrl.refreshRecipes();
+            primary.mainSceneCtrl.refreshRecipes("");
             primary.recipePopupCtrl.setRecipe(recipe);
 
 

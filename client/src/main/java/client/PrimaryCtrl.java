@@ -40,16 +40,18 @@ public class PrimaryCtrl {
     }
 
     /**
-     * initializes the primary control for injecetions
-     * @param stage
-     * @param login the login
-     * @param main the main scene
-     * @param signUp the signup
-     * @param userManger the user manager
-     * @param recipePopup the pop up for the recipie
-     * @param addRecipe the place to add a recipe
-     * @param ingredientManager the ingredient manager
-     * @param addIngredient the place to add ingredients.
+     * Initializes some controllers and some scenes so it is the bridge between all scenes intereacting
+     * @param stage a bean
+     * @param login Login scene
+     * @param main main scene
+     * @param signUp sign up scene
+     * @param userManger user manager scene
+     * @param recipePopup recipe scene
+     * @param addRecipe add recipe scene
+     * @param ingredientManager ingredient manager scene
+     * @param addIngredient add ingredient scene
+     * @param EditPopUp edit popup scene
+     * @param IngredientManagerEdit ingredient manager edit scene
      */
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,

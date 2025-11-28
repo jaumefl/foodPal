@@ -1,18 +1,22 @@
 package server.api;
 
 import commons.LoginData;
+import commons.Recipe;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import server.database.LoginDataRepository;
+import server.database.RecipeRepository;
 
 @RestController
 @RequestMapping("/api/users")
 public class LoginDataController {
 
     private final LoginDataRepository users;
+    private final RecipeRepository recipes;
 
-    public LoginDataController(LoginDataRepository users) {
+    public LoginDataController(LoginDataRepository users, RecipeRepository recipes) {
         this.users = users;
+        this.recipes = recipes;
     }
 
     /**
@@ -65,12 +69,21 @@ public class LoginDataController {
     public ResponseEntity<Void> deleteUser(@PathVariable String username) {
 
         var existing = users.findByUsername(username);
-
         if (existing == null) {
             return ResponseEntity.notFound().build();
         }
 
+        // Remove user from all recipes
+        for (Recipe r : recipes.findAll()) {
+            if (r.createdBy != null && r.createdBy.id == existing.id) {
+                r.createdBy = null;
+                recipes.save(r);
+            }
+        }
+
+        // Delete the user
         users.delete(existing);
+
         return ResponseEntity.ok().build();
     }
 

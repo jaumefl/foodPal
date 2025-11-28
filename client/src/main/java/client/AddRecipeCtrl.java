@@ -93,16 +93,8 @@ public class AddRecipeCtrl {
     /**
      * opens recipie FXML for the purpose of adding one.
      */
-    @FXML
-    public void GoToMain(){
-        System.out.println("go to main");
-        primaryCtrl.showMainMenu();
-    }
-    @FXML
-    public void AddIngredient(){
-        System.out.println("add ingredients");
-        primaryCtrl.showIngredientManager();
-    }
+
+
 
 
     @FXML

@@ -77,10 +77,14 @@ public class ServerUtils {
     }
 
     public void deleteUser(String username) {
-        ClientBuilder.newClient()
+        var response=ClientBuilder.newClient()
                 .target("http://localhost:8080/api/users/delete/" + username)
                 .request()
                 .delete();
+        if (response.getStatus() != 200) {
+            throw new RuntimeException("Delete failed: HTTP " + response.getStatus());
+        }
+
     }
 
     /**

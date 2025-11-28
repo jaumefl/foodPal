@@ -28,7 +28,7 @@ public class IngredientManagerEditCtrl {
     @FXML private Label fatLabel;
     @FXML private Label descriptionLabel;
     @FXML private Label locationLabel;
-    @FXML private Label fiberLabel;
+    @FXML private Label carbsLabel;
     @FXML private Label caloriesLabel;
     @FXML private Label notSelected;
 
@@ -75,7 +75,7 @@ public class IngredientManagerEditCtrl {
             if (selected != null) {
                 System.out.println(selected.name);
                 nameLabel.setText("Name: "+selected.name);
-                fiberLabel.setText("Fiber per 100g: "+String.valueOf(selected.fiber));
+                carbsLabel.setText("Carbs per 100g: "+String.valueOf(selected.carbs));
                 proteinLabel.setText("Protein per 100g: "+String.valueOf(selected.protein));
                 fatLabel.setText("Fat per 100g: "+String.valueOf(selected.fat));
                 caloriesLabel.setText("Calories per 100g: "+String.valueOf(selected.calories));

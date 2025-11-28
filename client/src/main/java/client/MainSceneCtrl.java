@@ -74,12 +74,12 @@ public class MainSceneCtrl {
         // loads recipe names.
         System.out.println("Refreshing recipes with query: " + query);
         List<Recipe> recipes = server.getAllRecipes(query);
-
-        recipeList.getItems().clear();
-        for (Recipe r : recipes) {
-            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
-            recipeList.getItems().add(r.name + "  (by " + creator + ")");
-        }
+        recipeList.getItems().setAll(recipes);
+//        recipeList.getItems().clear();
+//        for (Recipe r : recipes) {
+//            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
+//            recipeList.getItems().add(r.name + "  (by " + creator + ")");
+//        }
     }
 
 
