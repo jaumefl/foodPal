@@ -93,6 +93,10 @@ public class EditPopUpCtrl {
     public void SaveAndAdd() {
         popupStage.close();
     }
+    @FXML
+    public void AddIngredients() {
+        primary.openIngredientEditorForRecipe(recipe);
+    }
 
 
     @FXML

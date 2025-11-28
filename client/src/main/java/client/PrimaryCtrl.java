@@ -17,6 +17,7 @@ public class PrimaryCtrl {
     private Scene loginScene;
     private Scene mainScene;
     private Scene signUpScene;
+    private Scene IngredientManagerEdit;
     private Scene userMangerScene;
     public LoginData loggedInUser; //Current user logged in.
     public Scene recipePopupScene;
@@ -59,7 +60,8 @@ public class PrimaryCtrl {
                      Pair<AddRecipeCtrl, Parent> addRecipe,
                      Pair<IngredientManagerCtrl, Parent> ingredientManager,
                      Pair<AddIngredientCtrl, Parent> addIngredient,
-                     Pair<EditPopUpCtrl, Parent> EditPopUp) {
+                     Pair<EditPopUpCtrl, Parent> EditPopUp,
+                     Pair<IngredientManagerEditCtrl, Parent> IngredientManagerEdit) {
         this.stage = stage;
         this.loginScene = new Scene(login.getValue());
         this.EditPopUp = new Scene(EditPopUp.getValue());
@@ -75,7 +77,7 @@ public class PrimaryCtrl {
         this.ingredientManagerScene=new Scene(ingredientManager.getValue());
         this.addIngredientScene=new Scene(addIngredient.getValue());
         this.recipePopupCtrl=recipePopup.getKey();
-
+        this.IngredientManagerEdit=new Scene(IngredientManagerEdit.getValue());
 
         showLogin();
         stage.show();
@@ -165,6 +167,34 @@ public class PrimaryCtrl {
             e.printStackTrace();
         }
     }
+    public void openIngredientEditorForRecipe(Recipe recipe) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/client/IngredientManagerEdit.fxml")
+            );
+
+            // Inject controller with PrimaryCtrl + ServerUtils
+            loader.setControllerFactory(c ->
+                    new IngredientManagerEditCtrl(this, server, recipe)
+            );
+
+            Parent root = loader.load();
+            IngredientManagerEditCtrl ctrl = loader.getController();
+
+            Stage popup = new Stage();
+            popup.setTitle("Select Ingredients");
+            popup.setScene(new Scene(root));
+            popup.setResizable(false);
+
+            ctrl.setStage(popup);  // so controller can close it later
+            popup.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
 
 
 }
