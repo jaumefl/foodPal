@@ -20,7 +20,7 @@
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="598.0">
                <children>
-                  <Button layoutX="212.0" layoutY="2.0" mnemonicParsing="false" onAction="#AddIngredient" text="Add/choose Ingredient" />
+                  <Button layoutX="212.0" layoutY="2.0" mnemonicParsing="false" onAction="#addIngredient" text="Add/choose Ingredient" />
                   <Label fx:id="ingredients" layoutX="235.0" layoutY="40.0" text="Ingredients so far" />
                </children>
             </AnchorPane>

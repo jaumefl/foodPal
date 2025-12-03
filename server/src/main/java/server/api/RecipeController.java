@@ -27,7 +27,7 @@ public class RecipeController {
      */
     @GetMapping("/")
     public List<Recipe> getAllRecipes(@RequestParam(name = "query", required = false) String query) {
-        if(query == null || query.isBlank()) {
+        if(query == null || query.equals("")) {
             return recipeRepo.findAll();
         }
         return searchService.searchByQuery(query);

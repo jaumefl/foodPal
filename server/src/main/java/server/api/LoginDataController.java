@@ -23,12 +23,12 @@ public class LoginDataController {
      */
     @PostMapping("/signup")
     public ResponseEntity<LoginData> signup(@RequestBody LoginData user) {
-        var existing = users.findByUsername(user.username);
+        LoginData existing = users.findByUsername(user.username);
         if (existing != null) {
             return ResponseEntity.badRequest().build();
         }
 
-        var saved = users.save(user);
+        LoginData saved = users.save(user);
         return ResponseEntity.ok(saved);
     }
 
@@ -40,7 +40,7 @@ public class LoginDataController {
     @PostMapping("/login")
     public ResponseEntity<LoginData> login(@RequestBody LoginData user) {
 
-        var existing = users.findByUsername(user.username);
+        LoginData existing = users.findByUsername(user.username);
 
         if (existing == null) {
             // Username does not exist
@@ -64,7 +64,7 @@ public class LoginDataController {
     @DeleteMapping("/delete/{username}")
     public ResponseEntity<Void> deleteUser(@PathVariable String username) {
 
-        var existing = users.findByUsername(username);
+        LoginData existing = users.findByUsername(username);
 
         if (existing == null) {
             return ResponseEntity.notFound().build();

@@ -68,7 +68,7 @@ public class ServerUtils {
     }
     public LoginData signup(LoginData data) {
         var response = ClientBuilder.newClient()
-                .target(SERVER + "/api/users/signup")
+                .target(SERVER + "api/users/signup")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(data));
 
