@@ -5,8 +5,8 @@ import com.google.inject.Inject;
 import javafx.fxml.FXML;
 
 public class UserManagementCtrl {
-    private final PrimaryCtrl primaryCtrl;
 
+    private final PrimaryCtrl primaryCtrl;
     private final ServerUtils server;
 
     /**
@@ -40,22 +40,26 @@ public class UserManagementCtrl {
     }
 
     /**
-     * Deletes account. TODO: add a are you sure? or something along those lines. Also, how will this work with comments? It will probably be like reddit and will be deleted user.
+     * Deletes account.
      */
     @FXML
     public void deleteAccount() {
         // Ask the user if they're sure
-        System.out.println("Deleting account: " + primaryCtrl.loggedInUser
-        );
+        System.out.println("Deleting account: " + primaryCtrl.loggedInUser);
 
         try {
-            server.deleteUser(primaryCtrl.loggedInUser
-                    .username);
+            server.deleteUser(primaryCtrl.loggedInUser.username);
             System.out.println("Account deleted!");
             primaryCtrl.showLogin();
         } catch (Exception e) {
             System.out.println("Error deleting user: " + e.getMessage());
         }
+    }
 
+    // ADDED FOR SHOPPING LIST FEATURE
+    @FXML
+    public void goToShoppingList() {
+        System.out.println("Going to shopping list");
+        primaryCtrl.showShoppingList();
     }
 }

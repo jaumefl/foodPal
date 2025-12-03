@@ -5,13 +5,20 @@ import com.google.inject.Inject;
 import commons.Recipe;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 
+import java.util.Collections;
 import java.util.List;
 
 public class MainSceneCtrl {
 
     private final PrimaryCtrl primaryCtrl;
     private final ServerUtils server;
+
+    //Field for recipe search
+    @FXML
+    private TextField searchField;
+
     @Inject
     public MainSceneCtrl(PrimaryCtrl primaryCtrl,ServerUtils server) {
         this.server=server;
@@ -40,7 +47,12 @@ public class MainSceneCtrl {
     @FXML
     public void initialize() {
         System.out.println("MainSceneCtrl initialized!");
-        refreshRecipes();
+
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            refreshRecipes(newValue);
+        });
+
+        refreshRecipes("");
         // Open popup when selecting a recipe
         recipeList.setOnMouseClicked(e -> {
             String selected = recipeList.getSelectionModel().getSelectedItem();
@@ -53,11 +65,12 @@ public class MainSceneCtrl {
 
     /**
      * Refreshes recipes each time a new one is added.
+     * @param query filters list by terms (each term is separated by space)
      */
-    public void refreshRecipes() {
+    public void refreshRecipes(String query) {
         // loads recipe names.
-        System.out.println("Refreshing recipes...");
-        List<Recipe> recipes = server.getAllRecipes();
+        System.out.println("Refreshing recipes with query: " + query);
+        List<Recipe> recipes = server.getAllRecipes(query);
 
         recipeList.getItems().clear();
         for (Recipe r : recipes) {
@@ -66,6 +79,47 @@ public class MainSceneCtrl {
         }
     }
 
+
+    /**
+     * Sort the lists by what the user chooses
+     * @param query - user's option to sort.
+     */
+    public void refreshAfterSorting(String query) {
+        List<Recipe> recipes = server.getAllRecipes(query);
+        //Ask the user how he wants the list sorted.
+        String option = null;
+        switch(option) {
+            case "name":
+                Collections.sort(recipes);
+                break;
+            case "calories":
+                Collections.sort(recipes, Recipe.BY_CALORIES);
+                break;
+            case "ingredient count":
+                Collections.sort(recipes, Recipe.BY_INGREDIENT_COUNT);
+                break;
+            default:
+                //fix this
+                System.out.println("Invalid option");
+        }
+
+        recipeList.getItems().clear();
+        for (Recipe r : recipes) {
+            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
+            recipeList.getItems().add(r.name + "  (by " + creator + ")");
+        }
+    }
+
+    public void refreshAfterSortingByCalories(String query) {
+        List<Recipe> recipes = server.getAllRecipes(query);
+        Collections.sort(recipes);
+
+        recipeList.getItems().clear();
+        for (Recipe r : recipes) {
+            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
+            recipeList.getItems().add(r.name + "  (by " + creator + ")");
+        }
+    }
 
 
     /**
@@ -76,7 +130,6 @@ public class MainSceneCtrl {
         System.out.println("adding recipe");
         primaryCtrl.showAddRecipe();
     }
-
 
 
 }

@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
+import java.util.Objects;
+
 
 @Entity
 public class Ingredient {
@@ -15,6 +17,22 @@ public class Ingredient {
 
     public String name;
     public Integer protein; // optionals don't work. May be null
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Ingredient that = (Ingredient) o;
+        return allergen == that.allergen && vegetarian == that.vegetarian && vegan == that.vegan
+                && Objects.equals(name, that.name) && Objects.equals(protein, that.protein)
+                && Objects.equals(fat, that.fat) && Objects.equals(calories, that.calories)
+                && Objects.equals(carbs, that.carbs);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, protein, allergen, vegetarian, vegan, fat, calories, carbs);
+    }
+
     public boolean allergen;
     public boolean vegetarian;
     public boolean vegan;
@@ -46,7 +64,7 @@ public class Ingredient {
     }
 
 
-    public Ingredient(Integer Protein, Integer carbs, Integer fat,
+    public Ingredient(Integer protein, Integer carbs, Integer fat,
                       boolean allergen, boolean vegan, boolean vegetarian,
                       String name, String description,String locations) {
         this.allergen = allergen;

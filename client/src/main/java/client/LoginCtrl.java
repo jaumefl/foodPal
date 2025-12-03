@@ -4,6 +4,7 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.LoginData;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
@@ -11,6 +12,12 @@ public class LoginCtrl {
 
     @FXML
     private TextField usernameField;
+
+    @FXML
+    private TextField serverAddressField;
+
+    @FXML
+    private Label invalidServerField;
 
     @FXML
     private PasswordField passwordField;
@@ -23,6 +30,24 @@ public class LoginCtrl {
 
         this.primaryCtrl = primaryCtrl;
         this.server = server;
+    }
+    /**
+     * Method to connect
+     * */
+    @FXML
+    public void updateServerAddress(){
+
+        System.out.println("Server Address Updated.");
+        invalidServerField.setVisible(false);
+
+        if(server.setServerAddress(serverAddressField.getText())){
+            System.out.println("Valid server address.");
+        }
+        else
+        {
+            System.out.println("Invalid server address, please try again.");
+            invalidServerField.setVisible(true);
+        }
     }
 
     @FXML

@@ -41,7 +41,7 @@ public class AddRecipeCtrl {
     }
 
     @FXML
-    public void AddIngredient() {
+    public void addIngredient() {
         System.out.println("add ingredients");
         primaryCtrl.showIngredientManager();
     }
@@ -67,7 +67,7 @@ public class AddRecipeCtrl {
         try {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
-            primaryCtrl.mainSceneCtrl.refreshRecipes();
+            primaryCtrl.mainSceneCtrl.refreshRecipes("");
         } catch (Exception e) {
             System.out.println("Error saving recipe: " + e.getMessage());
         }
