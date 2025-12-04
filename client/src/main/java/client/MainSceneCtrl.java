@@ -4,6 +4,7 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Recipe;
 import javafx.fxml.FXML;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import java.util.ArrayList;
@@ -54,6 +55,22 @@ public class MainSceneCtrl {
 
         refreshRecipes("");
         // Open popup when selecting a recipe
+        recipeList.setCellFactory(list -> new ListCell<>() {
+            @Override
+            protected void updateItem(Recipe recipe, boolean empty) {
+                super.updateItem(recipe, empty);
+
+                if (empty || recipe == null) {
+                    setText(null);
+                } else {
+                    String creator = (recipe.createdBy != null)
+                            ? recipe.createdBy.username
+                            : "Unknown";
+
+                    setText(recipe.name + "  (by " + creator + ")");
+                }
+            }
+        });
         recipeList.setOnMouseClicked(e -> {
             Recipe selected = recipeList.getSelectionModel().getSelectedItem();
             if (selected != null) {
@@ -96,8 +113,8 @@ public class MainSceneCtrl {
 
     public void refreshAfterSorting(String query) {
         List<Recipe> recipes = server.getAllRecipes(query);
-        //Ask the user how he wants the list sorted.
-        String option = null;
+
+        String option = null; //TODO: Ask the user how he wants the list sorted.
         switch(option) {
             case "name":
                 Collections.sort(recipes);
@@ -113,22 +130,16 @@ public class MainSceneCtrl {
                 System.out.println("Invalid option");
         }
 
-        recipeList.getItems().clear();
-        for (Recipe r : recipes) {
-            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
-            recipeList.getItems().add(r.name + "  (by " + creator + ")");
-        }
+        recipeList.getItems().setAll(recipes);
+
     }
 
     public void refreshAfterSortingByCalories(String query) {
         List<Recipe> recipes = server.getAllRecipes(query);
         Collections.sort(recipes);
 
-        recipeList.getItems().clear();
-        for (Recipe r : recipes) {
-            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
-            recipeList.getItems().add(r.name + "  (by " + creator + ")");
-        }
+        recipeList.getItems().setAll(recipes);
+
     }
 
 

@@ -8,7 +8,7 @@ import server.database.RecipeRepository;
 import commons.Recipe;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("api/users")
 public class LoginDataController {
 
     private final LoginDataRepository users;

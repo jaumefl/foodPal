@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Entity
-public class Recipe {
+public class Recipe implements Comparable<Recipe> {
 
     @Id
     @GeneratedValue
@@ -36,6 +36,12 @@ public class Recipe {
     @ElementCollection
     public List<String> steps = new ArrayList<>();
 
+
+    public int ingredientCount=0; //added to sort by count.
+
+    public Integer calories;
+
+
     public Recipe() {}
 
     public Recipe(String name,
@@ -44,11 +50,11 @@ public class Recipe {
                   List<String> steps,
                   LoginData createdBy) {
         this.name = name;
-        this.name = name;
         if (cookingTools != null) this.cookingTools = cookingTools;
         if (ingredients != null) this.ingredients = ingredients;
         if (steps != null) this.steps = steps;
         this.createdBy = createdBy;
+        this.calories=getCalories();
     }
 
     @Override

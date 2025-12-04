@@ -11,7 +11,7 @@ import server.database.RecipeRepository;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/recipes")
+@RequestMapping("api/recipes")
 public class RecipeController {
 
     private final RecipeRepository recipeRepo;
@@ -27,7 +27,7 @@ public class RecipeController {
      * @param query terms used for searching
      * @return list of recipes in server.
      */
-    @GetMapping("/")
+    @GetMapping
     public List<Recipe> getAllRecipes(@RequestParam(name = "query", required = false) String query) {
         if(query == null || query.equals("")) {
             return recipeRepo.findAll();
@@ -35,7 +35,7 @@ public class RecipeController {
         return searchService.searchByQuery(query);
     }
 
-    @PostMapping("/")
+    @PostMapping
     public Recipe addRecipe(@RequestBody Recipe recipe) {
         return recipeRepo.save(recipe);
     }

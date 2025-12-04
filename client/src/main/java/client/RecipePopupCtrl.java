@@ -6,6 +6,8 @@ import commons.Ingredient;
 import commons.Recipe;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 
 import java.util.ArrayList;
 
@@ -19,7 +21,7 @@ public class RecipePopupCtrl {
     private Label name;
 
     @FXML
-    private Label ingredients;  // do you guys want it as a list?
+    private ListView<Ingredient> ingredientsList;  // do you guys want it as a list?
 
     @FXML
     private Label steps;
@@ -60,17 +62,8 @@ public class RecipePopupCtrl {
         }
         steps.setText("Steps:\n" + builder);
 
-        String ing = "";
-        for (Ingredient i : recipe.ingredients) {
+        ingredientsList.getItems().setAll(recipe.ingredients);
 
-            ing += i.name + ", ";
-        }
-        if (!ing.isEmpty()) {
-
-            ing = ing.substring(0, ing.length() - 2); // remove last comma
-        }
-
-        ingredients.setText("Ingredients: " + ing);
     }
 
 
@@ -79,6 +72,48 @@ public class RecipePopupCtrl {
         primaryCtrl.openEditPopup(recipe);
 
     }
+
+
+    @FXML
+    public void initialize() {
+
+        // Cell factory: each ingredient gets a row with a label + button
+        ingredientsList.setCellFactory(listView -> new ListCell<>() {
+
+            private final Label label = new Label();
+            private final javafx.scene.control.Button button =
+                    new javafx.scene.control.Button("Add to Shopping List");
+
+            {
+                // Button click handler
+                button.setOnAction(e -> {
+                    Ingredient ing = getItem();
+                    if (ing != null) {
+                        primaryCtrl.addIngredientToShoppingList(ing.name);
+                        System.out.println("Added ingredient to shopping list: " + ing.name);
+                    }
+                });
+            }
+
+            @Override
+            protected void updateItem(Ingredient ingredient, boolean empty) {
+                super.updateItem(ingredient, empty);
+
+                if (empty || ingredient == null) {
+                    setGraphic(null);
+                } else {
+                    label.setText(ingredient.name);
+
+                    // HBox layout: [Ingredient name]   [button]
+                    var row = new javafx.scene.layout.HBox(10, label, button);
+                    row.setStyle("-fx-padding: 5;");
+
+                    setGraphic(row);
+                }
+            }
+        });
+    }
+
 
     // need in fxml file
     @FXML

@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Text?>
@@ -15,13 +16,14 @@
         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
             <children>
                 <Label fx:id="name" layoutY="6.0" text="Name" />
-                <Label fx:id="ingredients" layoutX="2.0" layoutY="48.0" prefHeight="17.0" prefWidth="186.0" text="Ingredients" />
                 <Label fx:id="steps" layoutX="2.0" layoutY="86.0" prefHeight="118.0" prefWidth="360.0" text="Steps" />
                 <Button layoutX="320.0" layoutY="2.0" mnemonicParsing="false" onAction="#seeNutrionalValues" text="Nutrional value" />
                 <Button layoutX="348.0" layoutY="372.0" mnemonicParsing="false" onAction="#goBack" text="Quit/back" />
                 <Button layoutY="372.0" mnemonicParsing="false" onAction="#Edit" text="Edit" />
                 <Button layoutX="228.0" layoutY="2.0" mnemonicParsing="false" onAction="#download" text="Download" />
                 <Text layoutX="2.0" layoutY="251.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Additional features: send and other" />
+            <Text layoutX="14.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Ingredients" />
+            <ListView fx:id="ingredientsList" layoutX="14.0" layoutY="58.0" prefHeight="56.0" prefWidth="200.0" />
             </children></AnchorPane>
     </items>
 </SplitPane>

@@ -93,10 +93,6 @@ public class AddRecipeCtrl {
     /**
      * opens recipie FXML for the purpose of adding one.
      */
-
-
-
-
     @FXML
     public void initialize() {
         ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToEdit.ingredients);

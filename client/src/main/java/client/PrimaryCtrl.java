@@ -78,7 +78,8 @@ public class PrimaryCtrl {
         this.ingredientManagerScene=new Scene(ingredientManager.getValue());
         this.addIngredientScene=new Scene(addIngredient.getValue());
         this.addRecipeCtrl=addRecipe.getKey();
-
+        this.EditPopUp=new Scene(EditPopUp.getValue());
+        this.EditPopUpCtrl=EditPopUp.getKey();
 
         this.recipePopupCtrl=recipePopup.getKey();
         this.IngredientManagerEdit=new Scene(IngredientManagerEdit.getValue());

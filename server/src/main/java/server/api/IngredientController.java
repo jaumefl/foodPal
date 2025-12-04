@@ -8,7 +8,7 @@ import server.database.IngredientRepository;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/ingredients")
+@RequestMapping("api/ingredients")
 public class IngredientController {
     private final IngredientRepository ingredientRepo;
 
@@ -21,7 +21,7 @@ public class IngredientController {
      * @param ingredient ingredient to save
      * @return an ingredient
      */
-    @PostMapping("/")
+    @PostMapping
     public Ingredient addIngredient(@RequestBody Ingredient ingredient) {
         System.out.println("SERVER RECEIVED → " + ingredient.name + ", protein=" + ingredient.protein);
         Ingredient saved = ingredientRepo.save(ingredient);
@@ -36,7 +36,7 @@ public class IngredientController {
      * Gets list of ingredients from database
      * @return list of ingredients.
      */
-    @GetMapping("/")
+    @GetMapping
     public List<Ingredient> getAllIngredients() {
         return ingredientRepo.findAll();
     }
