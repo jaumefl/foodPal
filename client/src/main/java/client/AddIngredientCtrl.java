@@ -135,8 +135,8 @@ public class AddIngredientCtrl {
             errorLabel.setText(fieldName + " must be a number!");
             return null;
         }
-        if(num > 0){
-            errorLabel.setText(fieldName + " must be higher than zero!");
+        if(num < 0){
+            errorLabel.setText(fieldName + " must be equal/or higher than zero!");
             return null;
         }
         return num;

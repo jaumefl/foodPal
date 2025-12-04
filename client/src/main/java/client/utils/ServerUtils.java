@@ -36,43 +36,46 @@ import jakarta.ws.rs.client.Entity;
 
 public class ServerUtils {
 
-	private static String SERVER = "http://localhost:8080/";
+    private static String SERVER = "http://localhost:8080/";
 
     /**
      * Method that sets the server IP address to a given server IP.
+     *
      * @param serverIP The IP address of the server that should be connected to, in String format.
      * @return whether the given server IP address was a valid server.
-     * */
-    public boolean setServerAddress(String serverIP){
+     *
+     */
+    public boolean setServerAddress(String serverIP) {
         String tempServer = ServerUtils.SERVER;
         ServerUtils.SERVER = serverIP;
-        if(isServerAvailable()){    //Checks if the address that was put in is valid
+        if (isServerAvailable()) {    //Checks if the address that was put in is valid
             return true;
         }
         SERVER = tempServer;        //Returns serverIP to original address
         return false;
     }
 
-	public boolean isServerAvailable() {
-		try {
-			ClientBuilder.newClient(new ClientConfig()) //
-					.target(SERVER) //
-					.request(APPLICATION_JSON) //
-					.get();
-		} catch (ProcessingException e) {
-			if (e.getCause() instanceof ConnectException) {
-				return false;
-			}
-		}
-		return true;
+    public boolean isServerAvailable() {
+        try {
+            ClientBuilder.newClient(new ClientConfig()) //
+                    .target(SERVER) //
+                    .request(APPLICATION_JSON) //
+                    .get();
+        } catch (ProcessingException e) {
+            if (e.getCause() instanceof ConnectException) {
+                return false;
+            }
+        }
+        return true;
     }
+
     public LoginData signup(LoginData data) {
         var response = ClientBuilder.newClient()
-                .target(SERVER + "/api/users/signup")
+                .target(SERVER + "api/users/signup")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(data));
 
-        if (response.getStatus() == 200) {
+        if (response.getStatus() >= 200 && response.getStatus() <= 300) {
             return response.readEntity(LoginData.class);
         } else {
             throw new RuntimeException("Signup failed: " + response.getStatus());
@@ -85,7 +88,7 @@ public class ServerUtils {
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(data));
 
-        if (response.getStatus() == 200) {
+        if (response.getStatus() >= 200 && response.getStatus() <= 300) {
             return response.readEntity(LoginData.class);
         }
 
@@ -102,6 +105,7 @@ public class ServerUtils {
 
     /**
      * Contacts server and asks for list of recipes.
+     *
      * @param query the terms used for searching
      * @return - returns a list of all the recipes inside the database.
      */
@@ -118,6 +122,7 @@ public class ServerUtils {
 
     /**
      * Adds recipe to server database.
+     *
      * @param recipe recipe to request.
      * @return tells us if it can be added to server
      */
@@ -131,6 +136,7 @@ public class ServerUtils {
 
     /**
      * Adds ingredient to database through server.
+     *
      * @param ingredient to add
      * @return sends a post request that adds recipie to /api/ingredients
      */
@@ -144,6 +150,7 @@ public class ServerUtils {
 
     /**
      * Searches database for all ingredients
+     *
      * @return list of ingredients in database
      */
 
