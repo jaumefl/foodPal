@@ -44,8 +44,7 @@ public class AddIngredientCtrl {
     private Label carbsError;
     @FXML
     private Label calorieError;
-    @FXML
-    private Label carbohydrateError;
+
 
 
     @Inject
@@ -61,39 +60,33 @@ public class AddIngredientCtrl {
      * // Can implement this method later to add a ingredient without going through the recipe scene
      */
     @FXML
-    public void addIngredient(){
+    public void addIngredient() {
 
-        //Get Diet Type.
         boolean isVegan = veganCheck.isSelected();
         boolean isVegetarian = vegetarianCheck.isSelected();
         boolean hasAllergen = allergenCheck.isSelected();
 
-        //Get nameType.
         String name = nameField.getText().trim();
-
-        if(name.isEmpty()){
+        if (name.isEmpty()) {
             System.out.println("Name is blank, retry.");
             return;
         }
 
         Integer protein = toInteger(proteinField, "Protein", proteinError);
-        Integer carbs = toInteger(carbsField, "Carbohydrate" , carbsError);
+        Integer carbs = toInteger(carbsField, "Carbohydrate", carbsError);
         Integer fat = toInteger(fatField, "Fat", fatError);
+        System.out.println(protein+" "+carbs+" "+fat);
 
-        if(protein == null || carbs == null || fat == null){
+
+        if (protein == null || carbs == null || fat == null) {
             return;
         }
 
 
+        Integer calorie = Ingredient.calculateCalories(protein, carbs, fat);
+
         String caloriesText = calorieField.getText();
-
-        Integer calorie=Ingredient.calculateCalories(protein,carbs,fat);
-
-
-        if(caloriesText.isBlank()) {
-            calorie=0; // later will substitute an equation as mentioned in backlog
-        }
-        else {
+        if (!caloriesText.isBlank()) {
             try {
                 calorie = Integer.parseInt(caloriesText);
             } catch (NumberFormatException e) {
@@ -101,9 +94,16 @@ public class AddIngredientCtrl {
                 return;
             }
         }
+
         String locations = locationField.getText();
         String description = descriptionField.getText();
-        Ingredient ingredient=new Ingredient(protein,carbs,fat,hasAllergen,isVegan,isVegetarian,name,description,locations); // due to null checks no int will be null.
+
+        Ingredient ingredient = new Ingredient(
+                protein, carbs, fat,
+                hasAllergen, isVegan, isVegetarian,
+                name, description, locations
+        );
+
         try {
             server.addIngredient(ingredient);
             System.out.println("Ingredient saved!");
@@ -111,9 +111,8 @@ public class AddIngredientCtrl {
         } catch (Exception e) {
             System.out.println("Error saving Ingredient: " + e.getMessage());
         }
-
-
     }
+
 
     /**
      * Takes an input and decide if it's a valid number. If it isn't it sets a label red.
@@ -135,7 +134,7 @@ public class AddIngredientCtrl {
             errorLabel.setText(fieldName + " must be a number!");
             return null;
         }
-        if(num > 0){
+        if(num < 0){
             errorLabel.setText(fieldName + " must be higher than zero!");
             return null;
         }

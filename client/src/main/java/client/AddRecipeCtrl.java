@@ -5,7 +5,7 @@ import com.google.inject.Inject;
 import commons.Ingredient;
 import commons.Recipe;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
@@ -23,7 +23,7 @@ public class AddRecipeCtrl {
     private TextArea stepsField;
 
     @FXML
-    private Label ingredients;
+    private ListView<Ingredient> ingredientsList;
 
     @Inject
     public AddRecipeCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
@@ -53,17 +53,32 @@ public class AddRecipeCtrl {
         String steps = stepsField.getText();
 
         if (steps.isBlank()) {
-            System.out.println("Step field is blank! Can this be possible? Who knows.");
-            return;//Is it possible to have an empty method?
-        }
-
-
-        if (name.isBlank()) {
-            System.out.println("Recipe has no name. ");
+            System.out.println("Step field is blank!");
             return;
         }
-        List<Ingredient> ingredients = new ArrayList<>(); //TODO: handle ingredients. Empty List for now.
-        Recipe recipe = new Recipe(name, new ArrayList<>(), ingredients, List.of(steps), primaryCtrl.loggedInUser); //TODO: haven't discussed with team how to implement cooking utensils. Add as anonymous?
+
+        if (name.isBlank()) {
+            System.out.println("Recipe has no name.");
+            return;
+        }
+
+        List<Ingredient> ingredients = primaryCtrl.currentRecipeToEdit.ingredients;
+
+        Recipe recipe = new Recipe(
+                name,
+                new ArrayList<>(),       // cooking tools empty for now
+                ingredients,
+                new ArrayList<>(List.of(steps)),
+                primaryCtrl.loggedInUser
+        );
+
+        // Maintain both sides of ManyToMany
+        for (Ingredient ing : ingredients) {
+            if (!ing.recipes.contains(recipe)) {
+                ing.recipes.add(recipe);
+            }
+        }
+
         try {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
@@ -73,5 +88,22 @@ public class AddRecipeCtrl {
         }
     }
 
+
+
+    /**
+     * opens recipie FXML for the purpose of adding one.
+     */
+
+
+
+
+    @FXML
+    public void initialize() {
+        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToEdit.ingredients);
+    }
+
+    public void refreshIngredientsList() {
+        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToEdit.ingredients);
+    }
 
 }

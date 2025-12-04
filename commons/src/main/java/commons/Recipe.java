@@ -1,13 +1,16 @@
 package commons;
 
 import jakarta.persistence.*;
-
 import java.util.Comparator;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 @Entity
-public class Recipe implements Comparable<Recipe> {
+public class Recipe {
 
     @Id
     @GeneratedValue
@@ -15,22 +18,25 @@ public class Recipe implements Comparable<Recipe> {
 
     public String name;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "recipe_id")
-    public List<Ingredient> ingredients;
+    @ManyToMany
+    @JoinTable(
+            name = "recipe_ingredients",
+            joinColumns = @JoinColumn(name = "recipe_id"),
+            inverseJoinColumns = @JoinColumn(name = "ingredient_id")
+    )
+
+    public List<Ingredient> ingredients = new ArrayList<>();
 
     @ManyToOne
     public LoginData createdBy; //do I have to add this to LoginData later?
 
     @ElementCollection
-    public List<String> cookingTools;
+    public List<String> cookingTools = new ArrayList<>();
 
     @ElementCollection
-    public List<String> steps;
+    public List<String> steps = new ArrayList<>();
 
     public Recipe() {}
-
-
 
     public Recipe(String name,
                   List<String> cookingTools,
@@ -38,10 +44,11 @@ public class Recipe implements Comparable<Recipe> {
                   List<String> steps,
                   LoginData createdBy) {
         this.name = name;
-        this.cookingTools = cookingTools;
-        this.ingredients = ingredients;
-        this.steps = steps;
-        this.createdBy=createdBy;
+        this.name = name;
+        if (cookingTools != null) this.cookingTools = cookingTools;
+        if (ingredients != null) this.ingredients = ingredients;
+        if (steps != null) this.steps = steps;
+        this.createdBy = createdBy;
     }
 
     @Override
@@ -82,6 +89,13 @@ public class Recipe implements Comparable<Recipe> {
     public int getIngredientCount() {
         return this.ingredients.size();
     }
+    @Override
+    public String toString() {
+        String s = name + " (created by ";
+        s += createdBy == null ? "anonymous" : createdBy.username;
+        s += ")";
+        return s;
+    }
 //Alternative sortings.
 
     public static final Comparator<Recipe> BY_CALORIES =
@@ -89,8 +103,6 @@ public class Recipe implements Comparable<Recipe> {
 
     public static final Comparator<Recipe> BY_INGREDIENT_COUNT =
             Comparator.comparingInt(Recipe::getIngredientCount);
-    
-
 
 
 

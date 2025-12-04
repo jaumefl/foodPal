@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
@@ -15,13 +16,12 @@
       <TextField fx:id="nameField" prefHeight="25.0" prefWidth="472.0" />
       <Label text="Add method. NOTE AFTER AN ENTER YOU WILL GET THE NEXT STEP. STORED AS LIST" />
       <TextArea fx:id="stepsField" prefHeight="86.0" prefWidth="600.0" />
-      <Label prefHeight="17.0" prefWidth="98.0" text="Add ingredient" />
       <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="200.0" prefWidth="600.0">
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="598.0">
                <children>
-                  <Button layoutX="212.0" layoutY="2.0" mnemonicParsing="false" onAction="#addIngredient" text="Add/choose Ingredient" />
-                  <Label fx:id="ingredients" layoutX="235.0" layoutY="40.0" text="Ingredients so far" />
+                  <Button layoutX="131.0" layoutY="2.0" mnemonicParsing="false" onAction="#AddIngredient" text="Add/choose Ingredient. Ingredients added are below. " />
+                  <ListView fx:id="ingredientsList" layoutX="182.0" layoutY="27.0" prefHeight="71.0" prefWidth="200.0" />
                </children>
             </AnchorPane>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="93.0" prefWidth="598.0">

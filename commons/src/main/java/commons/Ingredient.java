@@ -3,10 +3,20 @@ package commons;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 @Entity
 public class Ingredient {
     @Id
@@ -17,7 +27,6 @@ public class Ingredient {
 
     public String name;
     public Integer protein; // optionals don't work. May be null
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -41,8 +50,12 @@ public class Ingredient {
     public Integer carbs;
     public String description;
     public String locations;
+    //many ingredients one recipe.
 
 
+    @ManyToMany(mappedBy = "ingredients")
+    @JsonBackReference
+    public List<Recipe> recipes = new ArrayList<>();
 
 
 
@@ -87,6 +100,14 @@ public class Ingredient {
     @Override
     public String toString() {
         return name;
+    }
+    @PostLoad
+    @PostPersist
+    @PostUpdate
+    public void computeCalories() {
+        if (protein != null && carbs != null && fat != null) {
+            this.calories = calculateCalories(protein, carbs, fat);
+        }
     }
 
 }

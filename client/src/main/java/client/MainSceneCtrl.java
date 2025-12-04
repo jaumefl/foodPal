@@ -6,7 +6,7 @@ import commons.Recipe;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
-
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -38,7 +38,7 @@ public class MainSceneCtrl {
      * Initializes list for recipes.
      */
     @FXML
-    private ListView<String> recipeList;
+    private ListView<Recipe> recipeList;
 
 
     /**
@@ -55,10 +55,12 @@ public class MainSceneCtrl {
         refreshRecipes("");
         // Open popup when selecting a recipe
         recipeList.setOnMouseClicked(e -> {
-            String selected = recipeList.getSelectionModel().getSelectedItem();
+            Recipe selected = recipeList.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                System.out.println("Clicked recipe: " + selected);
-                // TODO: open popup
+                System.out.println("Clicked recipe: " + selected.name);
+                primaryCtrl.recipePopupCtrl.recipe=selected;
+                primaryCtrl.recipePopupCtrl.setRecipe(selected);
+                primaryCtrl.showRecipePopup();
             }
         });
     }
@@ -72,18 +74,26 @@ public class MainSceneCtrl {
         System.out.println("Refreshing recipes with query: " + query);
         List<Recipe> recipes = server.getAllRecipes(query);
 
-        recipeList.getItems().clear();
-        for (Recipe r : recipes) {
-            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
-            recipeList.getItems().add(r.name + "  (by " + creator + ")");
-        }
+        recipeList.getItems().setAll(recipes);
+//        recipeList.getItems().clear();
+//        for (Recipe r : recipes) {
+//            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
+//            recipeList.getItems().add(r.name + "  (by " + creator + ")");
+//        }
     }
 
 
+
     /**
-     * Sort the lists by what the user chooses
-     * @param query - user's option to sort.
+     * opens recipe FXML for the purpose of adding one.
      */
+    @FXML
+    public void AddRecipe(){
+        System.out.println("adding recipe");
+        primaryCtrl.currentRecipeToEdit=new Recipe("", new ArrayList<>(),new ArrayList<>(),new ArrayList<>(), primaryCtrl.loggedInUser);
+        primaryCtrl.showAddRecipe();
+    }
+
     public void refreshAfterSorting(String query) {
         List<Recipe> recipes = server.getAllRecipes(query);
         //Ask the user how he wants the list sorted.
@@ -121,15 +131,6 @@ public class MainSceneCtrl {
         }
     }
 
-
-    /**
-     * opens recipe FXML for the purpose of adding one.
-     */
-    @FXML
-    public void AddRecipe(){
-        System.out.println("adding recipe");
-        primaryCtrl.showAddRecipe();
-    }
 
 
 }
