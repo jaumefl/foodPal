@@ -93,7 +93,7 @@ public class ServerUtils {
     }
 
     public void deleteUser(String username) {
-        var response=ClientBuilder.newClient()
+        ClientBuilder.newClient()
                 .target(SERVER + "api/users/delete/" + username)
                 .request()
                 .delete();
@@ -111,14 +111,13 @@ public class ServerUtils {
 
     public List<Recipe> getAllRecipes(String query) {
         Recipe[] array = ClientBuilder.newClient()
-                .target(SERVER + "api/recipes")
+                .target(SERVER + "api/recipes/")
                 .queryParam("query", query)
                 .request(MediaType.APPLICATION_JSON)
                 .get(Recipe[].class);
 
         return Arrays.asList(array);
     }
-
 
     /**
      * Adds recipe to server database.
@@ -127,7 +126,7 @@ public class ServerUtils {
      */
     public Recipe addRecipe(Recipe recipe) {
         return ClientBuilder.newClient()
-                .target(SERVER + "api/recipes")
+                .target(SERVER + "api/recipes/")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(recipe))
                 .readEntity(Recipe.class);
@@ -140,13 +139,13 @@ public class ServerUtils {
      */
     public Ingredient addIngredient(Ingredient ingredient) {
         return ClientBuilder.newClient()
-                .target(SERVER + "api/ingredients")
+                .target(SERVER + "api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(ingredient))
                 .readEntity(Ingredient.class);
 
 
-        //return saved;
+        return saved;
     }
 
     /**
@@ -156,7 +155,7 @@ public class ServerUtils {
 
     public List<Ingredient> getAllIngredients() {
         Ingredient[] array = ClientBuilder.newClient()
-                .target(SERVER + "api/ingredients")
+                .target(SERVER + "api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
                 .get(Ingredient[].class);
 
@@ -166,7 +165,7 @@ public class ServerUtils {
 
     public Recipe updateRecipe(long id, Recipe updated) {
         return ClientBuilder.newClient()
-                .target(SERVER+"api/recipes" + id)
+                .target("http://localhost:8080/api/recipes/" + id)
                 .request(MediaType.APPLICATION_JSON)
                 .put(Entity.json(updated))
                 .readEntity(Recipe.class);

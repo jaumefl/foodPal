@@ -86,7 +86,7 @@ public class AddIngredientCtrl {
         Integer calorie = Ingredient.calculateCalories(protein, carbs, fat);
 
         String caloriesText = calorieField.getText();
-        if (!caloriesText.isBlank()) {// TODO: doesnt work. If user inputs calorie overridden.
+        if (!caloriesText.isBlank()) {
             try {
                 calorie = Integer.parseInt(caloriesText);
             } catch (NumberFormatException e) {

@@ -24,9 +24,7 @@ import com.google.inject.Injector;
 
 import client.utils.ServerUtils;
 import javafx.application.Application;
-import javafx.scene.Parent;
 import javafx.stage.Stage;
-import javafx.util.Pair;
 
 public class Main extends Application {
 
@@ -66,9 +64,7 @@ public class Main extends Application {
         var IngredientManagerEdit = FXML.load(IngredientManagerEditCtrl.class, "client", "IngredientManagerEdit.fxml");
 
 
-        primary.init(primaryStage, login, main,signUp,userManger,recipePopup,addRecipe,ingredientManager, addIngredient,shoppingList,EditPopUp,IngredientManagerEdit);
-
-
+        primary.init(primaryStage, login, main,signUp,userManger,recipePopup,addRecipe,ingredientManager, addIngredient);
 
         primaryStage.show();
 	}

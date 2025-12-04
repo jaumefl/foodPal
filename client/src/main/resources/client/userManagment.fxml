@@ -9,6 +9,6 @@
       <Button layoutX="54.0" layoutY="2.0" mnemonicParsing="false" onAction="#goToMain" text="Go to main screen" />
       <Button layoutX="167.0" layoutY="2.0" mnemonicParsing="false" onAction="#deleteAccount" text="delete user" />
       <Button layoutX="242.0" layoutY="2.0" mnemonicParsing="false" onAction="#goToShoppingList" text="Shopping list" />
-      <Button layoutX="167.0" layoutY="188.0" mnemonicParsing="false" text="Add pantry for advanced feature (checks if you already have stuff))" />
+      <Button layoutX="167.0" layoutY="188.0" mnemonicParsing="false" text="Add pantry for advanced feature" />
    </children>
 </AnchorPane>

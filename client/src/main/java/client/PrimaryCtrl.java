@@ -42,7 +42,18 @@ public class PrimaryCtrl {
         this.server = server;
     }
 
-
+    /**
+     * initializes the primary control for injecetions
+     * @param stage
+     * @param login the login
+     * @param main the main scene
+     * @param signUp the signup
+     * @param userManger the user manager
+     * @param recipePopup the pop up for the recipie
+     * @param addRecipe the place to add a recipe
+     * @param ingredientManager the ingredient manager
+     * @param addIngredient the place to add ingredients.
+     */
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,
                      Pair<MainSceneCtrl, Parent> main,
@@ -67,8 +78,7 @@ public class PrimaryCtrl {
         this.ingredientManagerScene=new Scene(ingredientManager.getValue());
         this.addIngredientScene=new Scene(addIngredient.getValue());
         this.addRecipeCtrl=addRecipe.getKey();
-        this.EditPopUp=new Scene(EditPopUp.getValue());
-        this.EditPopUpCtrl=EditPopUp.getKey();
+
 
         this.recipePopupCtrl=recipePopup.getKey();
         this.IngredientManagerEdit=new Scene(IngredientManagerEdit.getValue());
