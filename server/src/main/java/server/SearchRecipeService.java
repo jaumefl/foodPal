@@ -5,7 +5,6 @@ import org.springframework.stereotype.Service;
 import server.database.RecipeRepository;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class SearchRecipeService {
@@ -47,7 +46,7 @@ public class SearchRecipeService {
                             r.ingredients.stream().anyMatch(i -> i.name
                                     .toLowerCase().contains(term)) ||
                             r.steps.stream().anyMatch(s -> s.toLowerCase().contains(term)))
-                    .collect(Collectors.toList());
+                    .toList();
         }
         return filteredRepo;
     }

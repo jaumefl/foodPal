@@ -68,7 +68,7 @@ public class ServerUtils {
     }
     public LoginData signup(LoginData data) {
         var response = ClientBuilder.newClient()
-                .target(SERVER + "api/users/signup")
+                .target(SERVER + "/api/users/signup")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(data));
 
@@ -88,6 +88,7 @@ public class ServerUtils {
         if (response.getStatus() == 200) {
             return response.readEntity(LoginData.class);
         }
+
         // convert error status into exceptions
         throw new RuntimeException("Login failed: " + response.getStatus());
     }
@@ -97,10 +98,6 @@ public class ServerUtils {
                 .target(SERVER + "api/users/delete/" + username)
                 .request()
                 .delete();
-        if (response.getStatus() != 200) {
-            throw new RuntimeException("Delete failed: HTTP " + response.getStatus());
-        }
-
     }
 
     /**
@@ -143,9 +140,6 @@ public class ServerUtils {
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(ingredient))
                 .readEntity(Ingredient.class);
-
-
-        return saved;
     }
 
     /**
@@ -161,16 +155,5 @@ public class ServerUtils {
 
         return Arrays.asList(array);
     }
-
-
-    public Recipe updateRecipe(long id, Recipe updated) {
-        return ClientBuilder.newClient()
-                .target("http://localhost:8080/api/recipes/" + id)
-                .request(MediaType.APPLICATION_JSON)
-                .put(Entity.json(updated))
-                .readEntity(Recipe.class);
-    }
-
-
 
 }
