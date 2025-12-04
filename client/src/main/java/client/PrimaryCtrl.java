@@ -42,7 +42,7 @@ public class PrimaryCtrl {
         this.server = server;
     }
 
-    git
+
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,
                      Pair<MainSceneCtrl, Parent> main,
