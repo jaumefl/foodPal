@@ -89,9 +89,5 @@ public class Recipe implements Comparable<Recipe> {
 
     public static final Comparator<Recipe> BY_INGREDIENT_COUNT =
             Comparator.comparingInt(Recipe::getIngredientCount);
-    
-
-
-
 
 }
