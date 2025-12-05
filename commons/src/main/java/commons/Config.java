@@ -6,20 +6,23 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+import java.util.List;
+
 /**
  * Stores the local configuration and server url.
  * All the user's preferences will be stored in a JSON file locally.
  */
 public class Config {
     public String serverUrl = "http://localhost:8080";
+    public String language = "";
 
-    public String favoriteRecipes = "";
+    public List<Long> favoriteRecipeIds;
 
-    public Config(String serverUrl, String favoriteRecipes) {
+    public Config(String serverUrl, String language, List<Long> favorites) {
         this.serverUrl = serverUrl;
-        this.favoriteRecipes = favoriteRecipes;
+        this.language = language;
+        this.favoriteRecipeIds = favorites;
     }
-
     //required for deserialization
     @SuppressWarnings("unused")
     private Config() {}
