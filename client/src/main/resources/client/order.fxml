@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="156.0" prefWidth="275.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.OrderCtrl">
+   <children>
+      <Button mnemonicParsing="false" onAction="#orderByName" text="Order By Name" />
+      <Button mnemonicParsing="false" onAction="#orderByIngredientCount" text="Order By Ingredient Count" />
+      <Button mnemonicParsing="false" onAction="#orderByCaloriesIncreasing" text="Order By Calories Increasing" />
+      <Button mnemonicParsing="false" onAction="#orderByCaloriesDecreasing" text="Order By Calories Decreasing" />
+   </children>
+</VBox>

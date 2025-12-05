@@ -84,8 +84,11 @@ public class Recipe implements Comparable<Recipe> {
     }
 //Alternative sortings.
 
-    public static final Comparator<Recipe> BY_CALORIES =
+    public static final Comparator<Recipe> BY_CALORIES_INC =
             Comparator.comparingInt(Recipe::getCalories);
+
+    public static final Comparator<Recipe> BY_CALORIES_DESC =
+            Comparator.comparingInt(Recipe::getCalories).reversed();
 
     public static final Comparator<Recipe> BY_INGREDIENT_COUNT =
             Comparator.comparingInt(Recipe::getIngredientCount);

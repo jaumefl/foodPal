@@ -41,13 +41,13 @@ public class Main extends Application {
         var addRecipe = FXML.load(AddRecipeCtrl.class, "client", "addRecipe.fxml");
         var ingredientManager = FXML.load(IngredientManagerCtrl.class, "client", "ingredientManager.fxml");
         var addIngredient = FXML.load(AddIngredientCtrl.class, "client", "addIngredient.fxml");
-
+        var order = FXML.load(OrderCtrl.class, "client", "order.fxml");
         // ADDED FOR SHOPPING LIST FEATURE
         var shoppingList = FXML.load(ShoppingListCtrl.class, "client", "shoppingList.fxml");
 
         var primary = INJECTOR.getInstance(PrimaryCtrl.class);
         primary.init(primaryStage,
-                login, main, signUp, userManger,
+                login, main, signUp, order,userManger,
                 recipePopup, addRecipe, ingredientManager, addIngredient,
                 shoppingList);
 

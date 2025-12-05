@@ -12,6 +12,7 @@ public class PrimaryCtrl {
     private Scene loginScene;
     private Scene mainScene;
     private Scene signUpScene;
+    private Scene orderScene;
     private Scene userMangerScene;
     public LoginData loggedInUser; //Current user logged in.
     public Scene recipePopupScene;
@@ -32,6 +33,7 @@ public class PrimaryCtrl {
      * @param login the login scene/controller pair
      * @param main the main scene/controller pair
      * @param signUp the sign-up scene/controller pair
+     * @param order the order scene/controller pair
      * @param userManger the user management scene/controller pair
      * @param recipePopup the recipe popup scene/controller pair
      * @param addRecipe the add-recipe scene/controller pair
@@ -44,6 +46,7 @@ public class PrimaryCtrl {
                      Pair<LoginCtrl, Parent> login,
                      Pair<MainSceneCtrl, Parent> main,
                      Pair<SignUpCtrl, Parent> signUp,
+                     Pair<OrderCtrl, Parent> order,
                      Pair<UserManagementCtrl, Parent> userManger,
                      Pair<RecipePopupCtrl, Parent> recipePopup,
                      Pair<AddRecipeCtrl, Parent> addRecipe,
@@ -56,6 +59,7 @@ public class PrimaryCtrl {
         this.mainScene = new Scene(main.getValue());
         this.mainSceneCtrl = main.getKey();
         this.ingredientManagerCtrl = ingredientManager.getKey();
+        this.orderScene = new Scene(order.getValue());
         this.signUpScene = new Scene(signUp.getValue());
         this.userMangerScene = new Scene(userManger.getValue());
         this.recipePopupScene = new Scene(recipePopup.getValue());
@@ -71,6 +75,12 @@ public class PrimaryCtrl {
         stage.show();
     }
 
+    public void refreshRecipesInMainScene(){
+        mainSceneCtrl.refreshRecipes("");
+    }
+
+
+
     public void showLogin() {
         stage.setTitle("Login");
         stage.setScene(loginScene);
@@ -79,11 +89,19 @@ public class PrimaryCtrl {
     public void showMainMenu() {
         stage.setTitle("Main Menu");
         stage.setScene(mainScene);
+        mainSceneCtrl.refreshRecipes("");
     }
 
     public void showSignup() {
         stage.setTitle("Sign Up");
         stage.setScene(signUpScene);
+    }
+
+    public void showOrder(){
+        Stage popupStage = new Stage();
+        popupStage.setTitle("Order");
+        popupStage.setScene(orderScene);
+        popupStage.show();
     }
 
     public void showUserManagerScene() {
