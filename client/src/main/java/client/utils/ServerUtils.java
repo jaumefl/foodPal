@@ -26,6 +26,7 @@ import java.util.List;
 import commons.Ingredient;
 import commons.LoginData;
 import commons.Recipe;
+import commons.Config;
 import jakarta.ws.rs.core.MediaType;
 import org.glassfish.jersey.client.ClientConfig;
 
@@ -36,7 +37,23 @@ import jakarta.ws.rs.client.Entity;
 
 public class ServerUtils {
 
-    private static String SERVER = "http://localhost:8080/";
+    private static String SERVER;
+
+    private static ConfigUtils configUtils = new ConfigUtils();
+    private static Config config = configUtils.read();
+
+    //Static block that loads the URL when the code starts
+    static {
+        if (config.serverUrl == null || config.serverUrl.isEmpty()) {
+            SERVER = "http://localhost:8080/";
+        } else {
+            SERVER = config.serverUrl;
+        }
+        // Ensure trailing slash
+        if (!SERVER.endsWith("/")) SERVER += "/";
+    }
+
+
 
     /**
      * Method that sets the server IP address to a given server IP.
@@ -46,9 +63,14 @@ public class ServerUtils {
      *
      */
     public boolean setServerAddress(String serverIP) {
+        if (!serverIP.endsWith("/")) serverIP += "/";
+
         String tempServer = ServerUtils.SERVER;
         ServerUtils.SERVER = serverIP;
+
         if (isServerAvailable()) {    //Checks if the address that was put in is valid
+            config.serverUrl = serverIP;    //saves address to disk
+            configUtils.write(config);
             return true;
         }
         SERVER = tempServer;        //Returns serverIP to original address

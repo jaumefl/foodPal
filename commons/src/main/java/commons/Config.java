@@ -25,7 +25,7 @@ public class Config {
     }
     //required for deserialization
     @SuppressWarnings("unused")
-    private Config() {}
+    public Config() {}
 
     @Override
     public boolean equals(Object obj) {
