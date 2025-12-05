@@ -37,50 +37,58 @@ import jakarta.ws.rs.client.Entity;
 
 public class ServerUtils {
 
-    private static String SERVER;
+    private static String server;
 
     private static ConfigUtils configUtils = new ConfigUtils();
     private static Config config = configUtils.read();
 
-    //Static block that loads the URL when the code starts
+    /**
+     * Static block that loads the URL when the code starts
+     * it's like a constructor for the class, not for a specific object
+     */
     static {
         if (config.serverUrl == null || config.serverUrl.isEmpty()) {
-            SERVER = "http://localhost:8080/";
+            server = "http://localhost:8080/";
+            config.serverUrl = server;
         } else {
-            SERVER = config.serverUrl;
+            server = config.serverUrl;
         }
         // Ensure trailing slash
-        if (!SERVER.endsWith("/")) SERVER += "/";
+        if (!server.endsWith("/")) server += "/";
     }
 
-
-
     /**
-     * Method that sets the server IP address to a given server IP.
+     * Method that sets the server IP address to a given server IP and
+     * saves it on the disk.
      *
-     * @param serverIP The IP address of the server that should be connected to, in String format.
+     * @param serverIP The IP address of the server that should be
+     *                 connected to in String format.
      * @return whether the given server IP address was a valid server.
      *
      */
     public boolean setServerAddress(String serverIP) {
         if (!serverIP.endsWith("/")) serverIP += "/";
 
-        String tempServer = ServerUtils.SERVER;
-        ServerUtils.SERVER = serverIP;
+        String tempServer = ServerUtils.server;
+        ServerUtils.server = serverIP;
 
         if (isServerAvailable()) {    //Checks if the address that was put in is valid
             config.serverUrl = serverIP;    //saves address to disk
             configUtils.write(config);
             return true;
         }
-        SERVER = tempServer;        //Returns serverIP to original address
+        server = tempServer;        //Returns serverIP to original address
         return false;
     }
 
+    /**
+     * Checks the availability of the server by sending a request.
+     * @return the status of the server in boolean value.
+     */
     public boolean isServerAvailable() {
         try {
             ClientBuilder.newClient(new ClientConfig()) //
-                    .target(SERVER) //
+                    .target(server) //
                     .request(APPLICATION_JSON) //
                     .get();
         } catch (ProcessingException e) {
@@ -91,9 +99,17 @@ public class ServerUtils {
         return true;
     }
 
+    /**
+     * Registers a new user on the server with the provided data.
+     * Sends a POST request to the signup endpoint with the login credentials.
+     *
+     * @param data the login data containing username and password for the new user
+     * @return the object returned from the server containing user information
+     */
+
     public LoginData signup(LoginData data) {
         var response = ClientBuilder.newClient()
-                .target(SERVER + "api/users/signup")
+                .target(server + "api/users/signup")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(data));
 
@@ -104,9 +120,17 @@ public class ServerUtils {
         }
     }
 
+    /**
+     * Authenticates a user with the provided credentials.
+     * Sends a POST request to the login endpoint and returns the
+     * authenticated user's data.
+     *
+     * @param data the login data containing username and password
+     * @return the object returned from the server upon successful authentication
+     */
     public LoginData login(LoginData data) {
         var response = ClientBuilder.newClient()
-                .target(SERVER + "api/users/login")
+                .target(server + "api/users/login")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(data));
 
@@ -118,9 +142,14 @@ public class ServerUtils {
         throw new RuntimeException("Login failed: " + response.getStatus());
     }
 
+    /**
+     * deletes user from database
+     *
+     * @param username the target used for deletion
+     */
     public void deleteUser(String username) {
         ClientBuilder.newClient()
-                .target(SERVER + "api/users/delete/" + username)
+                .target(server + "api/users/delete/" + username)
                 .request()
                 .delete();
     }
@@ -134,7 +163,7 @@ public class ServerUtils {
 
     public List<Recipe> getAllRecipes(String query) {
         Recipe[] array = ClientBuilder.newClient()
-                .target(SERVER + "api/recipes/")
+                .target(server + "api/recipes/")
                 .queryParam("query", query)
                 .request(MediaType.APPLICATION_JSON)
                 .get(Recipe[].class);
@@ -146,25 +175,25 @@ public class ServerUtils {
      * Adds recipe to server database.
      *
      * @param recipe recipe to request.
-     * @return tells us if it can be added to server
+     * @return tells us if it can be added to the server
      */
     public Recipe addRecipe(Recipe recipe) {
         return ClientBuilder.newClient()
-                .target(SERVER + "api/recipes/")
+                .target(server + "api/recipes/")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(recipe))
                 .readEntity(Recipe.class);
     }
 
     /**
-     * Adds ingredient to database through server.
+     * Adds ingredient to a database through server.
      *
      * @param ingredient to add
-     * @return sends a post request that adds recipie to /api/ingredients
+     * @return sends a post request that adds recipe to /api/ingredients
      */
     public Ingredient addIngredient(Ingredient ingredient) {
         return ClientBuilder.newClient()
-                .target(SERVER + "api/ingredients/")
+                .target(server + "api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(ingredient))
                 .readEntity(Ingredient.class);
@@ -173,12 +202,11 @@ public class ServerUtils {
     /**
      * Searches database for all ingredients
      *
-     * @return list of ingredients in database
+     * @return list of ingredients in a database
      */
-
     public List<Ingredient> getAllIngredients() {
         Ingredient[] array = ClientBuilder.newClient()
-                .target(SERVER + "api/ingredients/")
+                .target(server + "api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
                 .get(Ingredient[].class);
 

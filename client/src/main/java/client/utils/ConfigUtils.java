@@ -9,6 +9,11 @@ public class ConfigUtils {
 
     private static final File CONFIG_FILE = new File("clientConfig.json");
 
+    /**
+     * Serializes the config files and writes it into CONFIG_FILE.
+     * Creates the file in case it does not exist.
+     * @param config the preferences user has (language, url, favourite recipes)
+     */
     public void write(Config config) {
         ObjectMapper mapper = new ObjectMapper();
         try {
@@ -18,6 +23,10 @@ public class ConfigUtils {
         }
     }
 
+    /**
+     * Loads the config from CONFIG_FILE (local file from disk).
+     * @return the config object created
+     */
     public Config read() {
         ObjectMapper mapper = new ObjectMapper();
         try {
