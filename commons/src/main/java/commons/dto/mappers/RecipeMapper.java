@@ -57,5 +57,4 @@ public class RecipeMapper {
 
         return recipe;
     }
-
 }
