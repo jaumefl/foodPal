@@ -7,6 +7,9 @@ build/
 
 */.gitignore
 
+
+*.trace.db
+
 **/target/*
 **/*.mv.db
 /coverage/*
@@ -42,3 +45,9 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Local Files ###
+client_config.json
+clientConfig.json
+client/client_config.json
+client/clientConfig.json

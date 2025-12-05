@@ -15,6 +15,7 @@
  */
 package client;
 
+import client.utils.ConfigUtils;
 import com.google.inject.Binder;
 import com.google.inject.Module;
 import com.google.inject.Scopes;
@@ -26,5 +27,6 @@ public class MyModule implements Module {
         binder.bind(PrimaryCtrl.class).in(Scopes.SINGLETON );
         binder.bind(LoginCtrl.class).in(Scopes.SINGLETON);
         binder.bind(MainSceneCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(ConfigUtils.class).in(Scopes.SINGLETON);
     }
 }
