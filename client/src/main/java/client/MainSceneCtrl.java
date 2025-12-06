@@ -112,6 +112,23 @@ public class MainSceneCtrl {
         }
     }
 
+    public void refreshAfterFiltering(String query){
+        if(query.equals("calories")){
+            Integer amount = 0;
+            //FIX ME
+            refreshFilterByCalories(amount);
+        }
+    }
+
+    public void refreshFilterByCalories(Integer amount){
+        List<Recipe> recipesAll = server.getAllRecipes("");
+        List<Recipe> recipes = recipesAll.stream().filter(x -> x.getCalories() <= amount).toList();
+        recipeList.getItems().clear();
+        for (Recipe r : recipes) {
+            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
+            recipeList.getItems().add(r.name + "  (by " + creator + ")");
+        }
+    }
 
     /**
      * opens recipe FXML for the purpose of adding one.

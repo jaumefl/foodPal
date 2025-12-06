@@ -1,17 +1,21 @@
 package commons;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 @Entity
 public class Recipe implements Comparable<Recipe> {
 
     @Id
     @GeneratedValue
     public long id;
+
+
 
     public String name;
 

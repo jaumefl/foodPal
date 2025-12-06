@@ -27,7 +27,9 @@ import commons.Ingredient;
 import commons.LoginData;
 import commons.Recipe;
 import commons.Config;
+import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
 
 import jakarta.ws.rs.ProcessingException;
