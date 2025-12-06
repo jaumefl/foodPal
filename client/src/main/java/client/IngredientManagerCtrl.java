@@ -56,7 +56,8 @@ public class IngredientManagerCtrl {
     }
 
     /**
-     * initializes list view with ingredients and when you click on the list view it changes the labels. Very nice.
+     * initializes list view with ingredients
+     * and when you click on the list view it changes the labels. Very nice.
      */
     @FXML
     public void initialize() {
@@ -97,7 +98,9 @@ public class IngredientManagerCtrl {
 
 
     /**
-     * If ingredient is selected lets you click on button and eventually will let you add it to recipe. COULD MAKE DISAPPEARING BUTTON but
+     * If ingredient is selected lets you click on button
+     * and eventually will let you add it to recipe.
+     * COULD MAKE DISAPPEARING BUTTON but
      * I tried to but couldn't figure it out.
      */
     @FXML
@@ -107,7 +110,6 @@ public class IngredientManagerCtrl {
             notSelected.setText("Please select an ingredient first!");
             return;
         }
-
         notSelected.setText(""); // clear error
         // Logic for adding ingredient
     }

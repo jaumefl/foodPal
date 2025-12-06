@@ -75,7 +75,6 @@ public class AddIngredientCtrl {
             System.out.println("Name is blank, retry.");
             return;
         }
-
         Integer protein = toInteger(proteinField, "Protein", proteinError);
         Integer carbs = toInteger(carbsField, "Carbohydrate" , carbsError);
         Integer fat = toInteger(fatField, "Fat", fatError);
@@ -83,13 +82,8 @@ public class AddIngredientCtrl {
         if(protein == null || carbs == null || fat == null){
             return;
         }
-
-
         String caloriesText = calorieField.getText();
-
         Integer calorie=Ingredient.calculateCalories(protein,carbs,fat);
-
-
         if(caloriesText.isBlank()) {
             calorie=0; // later will substitute an equation as mentioned in backlog
         }
@@ -103,7 +97,9 @@ public class AddIngredientCtrl {
         }
         String locations = locationField.getText();
         String description = descriptionField.getText();
-        Ingredient ingredient=new Ingredient(protein,carbs,fat,hasAllergen,isVegan,isVegetarian,name,description,locations); // due to null checks no int will be null.
+        Ingredient ingredient=new Ingredient(protein,carbs,fat,
+                hasAllergen,isVegan,isVegetarian,
+                name,description,locations); // due to null checks no int will be null.
         try {
             server.addIngredient(ingredient);
             System.out.println("Ingredient saved!");
