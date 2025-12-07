@@ -2,7 +2,13 @@
 
 This repository contains the template for the CSE project. Please extend this README.md with sufficient instructions that will illustrate for your TA and the course staff how they can run your project.
 
-To run the template project from the command line, you either need to have [Maven](https://maven.apache.org/install.html) installed on your local system (`mvn`) or you need to use the Maven wrapper (`mvnw`). You can then execute
+To run the template project from the command line, you either need to have [Maven](https://maven.apache.org/install.html) installed on your local system (`mvn`) or you need to use the Maven wrapper (`mvnw`). 
+
+Please make sure that you run the following to install all needed repositories for your local maven system
+
+    mvn clean install
+
+After which you can then execute
 
 	mvn -pl server -am spring-boot:run
 

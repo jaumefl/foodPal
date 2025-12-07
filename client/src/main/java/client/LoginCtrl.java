@@ -32,7 +32,7 @@ public class LoginCtrl {
         this.server = server;
     }
     /**
-     * Method to connect
+     * Method to connect the user to the server at the address given by config.
      * */
     @FXML
     public void updateServerAddress(){

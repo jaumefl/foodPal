@@ -14,6 +14,9 @@
 		<version.mockito>5.8.0</version.mockito>
 		<version.jersey>3.1.9</version.jersey>
 		<version.jfx>25.0.1</version.jfx>
+        <version.testfx>4.0.18</version.testfx>
+        <version.monocle>21.0.2</version.monocle>
+        <version.testfx.core>4.0.18</version.testfx.core>
 	</properties>
 
 	<dependencies>
@@ -85,6 +88,26 @@
 			<version>${version.mockito}</version>
 			<scope>test</scope>
 		</dependency>
+        <!-- testfx, dependencies lifted entirely from the testfx self study-->
+        <dependency>
+            <groupId>org.testfx</groupId>
+            <artifactId>testfx-junit5</artifactId>
+            <version>${version.testfx}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testfx</groupId>
+            <artifactId>testfx-core</artifactId>
+            <version>${version.testfx.core}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testfx</groupId>
+            <artifactId>openjfx-monocle</artifactId>
+            <version>${version.monocle}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- end of testfx dependencies -->
 	</dependencies>
 
 	<build>
@@ -125,6 +148,20 @@
 					</execution>
 				</executions>
 			</plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <argLine>-Djava.awt.headless=true -Dtestfx.robot=glass
+                        -Dtestfx.headless=true -Dprism=sw</argLine>
+                    <includes>
+                        <include>**\*Test.java</include>
+                        <include>**\*Tests.java</include>
+                        <include>client\LoginTest.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
 		</plugins>
 	</build>
 </project>
