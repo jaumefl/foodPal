@@ -4,11 +4,10 @@
 |------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *Chair*        | Munteanu, David                                                                                                                                          |
 | *Minute taker* | Otzen, Mert                                                                                                                                    |
-|
 | *Date*         | 18-12-2025                                                                                                                                                 |
 | *Time*         | 13:45 -                                                                                                                                          |
 | *Location*     | Physical + Online (Hybrid)                                                                                                                                        |
-| *Attendees*    | De Castro González, Mateo<br/>Naci Özten, Mert<br/> Munteanu, David-Ioan <br/>van Delft, Bas<br/>Mitu, Dragos-Andrei<br/>Ferrer, Jaume<br/>Etezadi, Behdad | 
+| *Attendees*    | De Castro González, Mateo<br/>Naci Özten, Mert<br/> Munteanu, David-Ioan <br/>van Delft, Bas<br/>Mitu, Dragos-Andrei<br/>Ferrer, Jaume<br/>Etezadi, Behdad ||
 
 ---
 ## 1. Opening by Chair (1 minute)
