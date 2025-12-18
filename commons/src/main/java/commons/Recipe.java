@@ -3,6 +3,7 @@ package commons;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -19,18 +20,23 @@ public class Recipe implements Comparable<Recipe> {
 
     public String name;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "recipe_id")
-    public List<Ingredient> ingredients;
+    @ManyToMany
+    @JoinTable(
+            name = "recipe_ingredients",
+            joinColumns = @JoinColumn(name = "recipe_id"),
+            inverseJoinColumns = @JoinColumn(name = "ingredient_id")
+    )
+
+    public List<Ingredient> ingredients = new ArrayList<>();
 
     @ManyToOne
     public LoginData createdBy; //do I have to add this to LoginData later?
 
     @ElementCollection
-    public List<String> cookingTools;
+    public List<String> cookingTools= new ArrayList<>();
 
     @ElementCollection
-    public List<String> steps;
+    public List<String> steps = new ArrayList<>();
 
     public Recipe() {}
 
@@ -42,30 +48,45 @@ public class Recipe implements Comparable<Recipe> {
                   List<String> steps,
                   LoginData createdBy) {
         this.name = name;
-        this.cookingTools = cookingTools;
-        this.ingredients = ingredients;
-        this.steps = steps;
         this.createdBy=createdBy;
+        if (cookingTools != null) this.cookingTools = cookingTools;
+        if (ingredients != null) this.ingredients = ingredients;
+        if (steps != null) this.steps = steps;
     }
 
+    /**
+     * Equals methods.
+     * @param o   the reference object with which to compare.
+     * @return true if its equal and false if it isn't.
+     */
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Recipe recipe = (Recipe) o;
         return Objects.equals(name, recipe.name) && Objects.equals(ingredients, recipe.ingredients) && Objects.equals(cookingTools, recipe.cookingTools) && Objects.equals(steps, recipe.steps);
     }
-
+    /**
+     * Returns unique hash for ingredient.
+     * @return the int hash.
+     */
     @Override
     public int hashCode() {
         return Objects.hash(name, ingredients, cookingTools, steps);
     }
 
-    //Sort by name.
+    /**
+     * Since this implements comparable it needs something to compare to. This is needed to sort by name.
+     * @param o recipe to compare with
+     * @return integer value from comparable.
+     */
     @Override
     public int compareTo(Recipe o) {
         return this.name.compareTo(o.name);
     }
-
+    /**
+     * Gets total Calories from recipe.
+     * @return total Calories.
+     */
     public int getCalories() {
         int calories = 0;
         for(Ingredient ingredient : ingredients){
@@ -73,8 +94,52 @@ public class Recipe implements Comparable<Recipe> {
         }
         return calories;
     }
+    /**
+     * Tells you if recipe solely contains vegetarian ingredients.
+     * @return true if vegetarian, false if not.
+     */
+    public boolean isVegeterian(){
+        boolean flag=true;
+        for (Ingredient i : ingredients){
+            if(!i.vegetarian){
+                flag=false;
+                break;
+            }
+        }
+        return flag;
+    }
 
+    /**
+     * Returns if it's vegan or not.
+     * @return true if it doesn't contain any animal products, false if it does.
+     */
+    public boolean isVegan(){
+        boolean flag=true;
+        for (Ingredient i : ingredients){
+            if(!i.vegan){
+                flag=false;
+                break;
+            }
+        }
+        return flag;
+    }
 
+    /**
+     * Searches for allergens.
+     * @return returns empty list if no allergens, else returns the allergens.
+     */
+    public List<Ingredient> allergens(){
+        List<Ingredient> ingredient=new ArrayList<>();
+        for(Ingredient ing :ingredients){
+            if(ing.allergen){
+                ingredient.add(ing);
+            }
+        }
+        if(ingredient.size()==0){
+            return new ArrayList<>();
+        }
+        else return ingredient;
+    }
     public String getName() {
         return name;
     }
@@ -85,6 +150,52 @@ public class Recipe implements Comparable<Recipe> {
 
     public int getIngredientCount() {
         return this.ingredients.size();
+    }
+    @Override
+    public String toString() {
+        String s = name + " (created by ";
+        s += createdBy == null ? "anonymous" : createdBy.username;
+        s += ")";
+        return s;
+    }
+    /**
+     * Gets total protein per 100g.
+     * @return total protein
+     */
+    public int totalProtein(){
+        int protein=0;
+        for (Ingredient ing: ingredients){
+            if(ing.protein!=null){
+                protein+=ing.protein;
+            }
+        }
+        return protein;
+    }
+    /**
+     * find total carbs from recipe.
+     * @return total carbs/
+     */
+    public int totalCarbs(){
+        int carbs =0;
+        for (Ingredient ing: ingredients){
+            if(ing.carbs!=null){
+                carbs +=ing.carbs;
+            }
+        }
+        return carbs;
+    }
+    /**
+     * Gets total fat from recipe.
+     * @return total fat.
+     */
+    public int totalFat(){
+        int fat =0;
+        for (Ingredient ing: ingredients){
+            if(ing.fat!=null){
+                fat +=ing.fat;
+            }
+        }
+        return fat;
     }
 //Alternative sortings.
 
