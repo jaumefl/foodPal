@@ -25,7 +25,7 @@ public class CookingToolController {
 
     @PostMapping
     public CookingTool create(@RequestBody CookingTool tool) {
-        if (repo.existsByName(tool.getName())) {
+        if (repo.existsByNameIgnoreCase(tool.getName())) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT, "Tool already exists"
             );

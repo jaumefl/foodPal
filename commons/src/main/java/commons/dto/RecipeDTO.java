@@ -9,6 +9,7 @@ public class RecipeDTO {
 
     public String name;
 
+    //This should be changed into the actual object instead of strings
     public List<String> cookingTools;
     public List<IngredientDTO> ingredients;
     public List<String> steps;
