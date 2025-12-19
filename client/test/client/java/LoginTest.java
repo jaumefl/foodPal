@@ -1,3 +1,4 @@
+package client.java;
 import client.LoginCtrl;
 import client.Main;
 import client.MyFXML;
