@@ -94,6 +94,7 @@ public class AddRecipeCtrl {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
             primaryCtrl.mainSceneCtrl.refreshRecipes("");
+
         } catch (Exception e) {
             System.out.println("Error saving recipe: " + e.getMessage());
         }

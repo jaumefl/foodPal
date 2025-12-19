@@ -28,6 +28,7 @@ public class PrimaryCtrl {
     // ADDED FOR SHOPPING LIST FEATURE
     private Scene shoppingListScene;
     private ShoppingListCtrl shoppingListCtrl;
+    public AddRecipeCtrl addRecipeCtrl;
     public Recipe currentRecipeToAdd = new Recipe("", new ArrayList<>(),new ArrayList<>(),new ArrayList<>(), null); //I need this to not get comilation erros. This is to add.
 
 
@@ -71,7 +72,7 @@ public class PrimaryCtrl {
         this.addRecipeScene = new Scene(addRecipe.getValue());
         this.ingredientManagerScene = new Scene(ingredientManager.getValue());
         this.addIngredientScene = new Scene(addIngredient.getValue());
-
+        this.addRecipeCtrl=addRecipe.getKey();
         // SHOPPING LIST SCENE SETUP
         this.shoppingListScene = new Scene(shoppingList.getValue());
         this.shoppingListCtrl = shoppingList.getKey();
