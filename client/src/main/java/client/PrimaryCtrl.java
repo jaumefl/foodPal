@@ -1,10 +1,13 @@
 package client;
 
 import commons.LoginData;
+import commons.Recipe;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.util.Pair;
+
+import java.util.ArrayList;
 
 public class PrimaryCtrl {
 
@@ -25,6 +28,8 @@ public class PrimaryCtrl {
     // ADDED FOR SHOPPING LIST FEATURE
     private Scene shoppingListScene;
     private ShoppingListCtrl shoppingListCtrl;
+    public Recipe currentRecipeToAdd = new Recipe("", new ArrayList<>(),new ArrayList<>(),new ArrayList<>(), null); //I need this to not get comilation erros. This is to add.
+
 
     /**
      * Initializes the primary controller with all scenes.
