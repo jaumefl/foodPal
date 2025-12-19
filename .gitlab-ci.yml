@@ -10,21 +10,20 @@ before_script:
 server-test:
   stage: server
   script:
-    # build project (original pipeline before change)
+    # build server + tests
     - mvn -pl server -am -B -ntp clean verify
 
-  # saves the built files for next stage
+  # saves the built files in server for next stage
   # so we don't build them again
   artifacts:
     paths:
       - server/target
     expire_in: 1 hour
 
-# this is what we add on top of it
 client-test:
   stage: client
   script:
-    # start server in the background (from artifact, so we build it only once)
+    # start server in the background (from artifact, so we built it only once)
     - java -jar server/target/*.jar &
     - SERVER_PID=$!
 
