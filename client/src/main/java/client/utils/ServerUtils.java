@@ -150,10 +150,14 @@ public class ServerUtils {
      * @param username the target used for deletion
      */
     public void deleteUser(String username) {
-        ClientBuilder.newClient()
+        var response=ClientBuilder.newClient()
                 .target(server + "api/users/delete/" + username)
                 .request()
                 .delete();
+        if (response.getStatus() != 200) {
+            throw new RuntimeException("Delete failed: HTTP " + response.getStatus());
+        }
+
     }
 
     /**
@@ -165,7 +169,7 @@ public class ServerUtils {
 
     public List<Recipe> getAllRecipes(String query) {
         Recipe[] array = ClientBuilder.newClient()
-                .target(server + "api/recipes/")
+                .target(server + "api/recipes/")//check
                 .queryParam("query", query)
                 .request(MediaType.APPLICATION_JSON)
                 .get(Recipe[].class);
@@ -213,6 +217,39 @@ public class ServerUtils {
                 .get(Ingredient[].class);
 
         return Arrays.asList(array);
+    }
+    /**
+     * Overwrites a recipe with a new recipe. Basically edits it.
+     * @param id id of recipe to edit
+     * @param updated new recipe to override it with
+     * @return the recipe.
+     */
+    public Recipe updateRecipe(long id, Recipe updated) {
+        return ClientBuilder.newClient()
+                .target(server +"api/recipes/" + id)
+                .request(MediaType.APPLICATION_JSON)
+                .put(Entity.json(updated))
+                .readEntity(Recipe.class);
+    }
+
+    /**
+     * re-writes the user with new user.
+     * @param user user to rewrite
+     * @return updates user which is also input.
+     */
+    public LoginData updateUser(LoginData user) {
+
+        var response = ClientBuilder.newClient()
+                .target(server + "api/users/" + user.id)
+                .request(MediaType.APPLICATION_JSON)
+                .put(Entity.json(user));
+
+
+        if (response.getStatus() != 200) {
+            throw new RuntimeException("Server rejected update");
+        }
+
+        return response.readEntity(LoginData.class);
     }
 
 }
