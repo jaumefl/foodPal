@@ -68,6 +68,9 @@ public class Recipe implements Comparable<Recipe> {
 
     public int getCalories() {
         int calories = 0;
+        if(ingredients == null){
+            return 0;
+        }
         for(Ingredient ingredient : ingredients){
             calories += ingredient.calories;
         }

@@ -19,6 +19,14 @@ public class MainSceneCtrl {
     @FXML
     private TextField searchField;
 
+    /**
+     * Initializes list for recipes.
+     */
+    @FXML
+    private ListView<String> recipeList;
+
+
+
     @Inject
     public MainSceneCtrl(PrimaryCtrl primaryCtrl,ServerUtils server) {
         this.server=server;
@@ -32,13 +40,6 @@ public class MainSceneCtrl {
         System.out.println("Going to user manager");
         primaryCtrl.showUserManagerScene();
     }
-
-
-    /**
-     * Initializes list for recipes.
-     */
-    @FXML
-    private ListView<String> recipeList;
 
 
     /**
@@ -71,7 +72,7 @@ public class MainSceneCtrl {
         // loads recipe names.
         System.out.println("Refreshing recipes with query: " + query);
         List<Recipe> recipes = server.getAllRecipes(query);
-
+        System.out.println("REFRESH RECIPES CALLED");
         recipeList.getItems().clear();
         for (Recipe r : recipes) {
             String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
@@ -85,18 +86,22 @@ public class MainSceneCtrl {
      * @param query - user's option to sort.
      */
     public void refreshAfterSorting(String query) {
-        List<Recipe> recipes = server.getAllRecipes(query);
-        switch(query) {
+        List<Recipe> recipes = server.getAllRecipes("");
+        switch(query.toLowerCase()) {
             case "name":
+                System.out.println("Ordering recipes by name");
                 Collections.sort(recipes);
                 break;
             case "calories increasing":
+                System.out.println("Ordering recipes by calories increasing");
                 Collections.sort(recipes, Recipe.BY_CALORIES_INC);
                 break;
             case "calories decreasing":
+                System.out.println("Ordering recipes by calories decreasing");
                 Collections.sort(recipes, Recipe.BY_CALORIES_DESC);
                 break;
             case "ingredient count":
+                System.out.println("Ordering recipes by ingredient count");
                 Collections.sort(recipes, Recipe.BY_INGREDIENT_COUNT);
                 break;
 
@@ -104,7 +109,7 @@ public class MainSceneCtrl {
                 //fix this
                 System.out.println("Invalid option");
         }
-
+        recipes.forEach(r -> System.out.println(r.name));
         recipeList.getItems().clear();
         for (Recipe r : recipes) {
             String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown"; // null check for future guest login implementations due to project criteria.
