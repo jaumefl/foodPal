@@ -132,7 +132,7 @@ public class ServerUtils {
      */
     public LoginData login(LoginData data) {
         var response = ClientBuilder.newClient()
-                .target(server + "api/usfers/login")
+                .target(server + "api/users/login")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(data));
 
