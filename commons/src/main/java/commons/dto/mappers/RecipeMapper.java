@@ -24,10 +24,10 @@ public class RecipeMapper {
         dto.cookingTools = recipe.cookingTools;
         dto.steps = recipe.steps;
 
-        // Convert ingredients to DTOs
-        dto.ingredients = recipe.ingredients.stream()
-                .map(IngredientMapper::toDTO)
-                .collect(Collectors.toList());
+        // Convert ingredients to DTOs FIX!!!
+//        dto.ingredients = recipe.ingredients.stream()
+//                .map(IngredientMapper::toDTO)
+//                .collect(Collectors.toList());
 
         dto.createdById = (recipe.createdBy == null ? null : recipe.createdBy.id);
 

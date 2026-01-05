@@ -20,14 +20,12 @@ public class Recipe implements Comparable<Recipe> {
 
     public String name;
 
-    @ManyToMany
-    @JoinTable(
-            name = "recipe_ingredients",
-            joinColumns = @JoinColumn(name = "recipe_id"),
-            inverseJoinColumns = @JoinColumn(name = "ingredient_id")
+    @OneToMany(
+            mappedBy = "recipe",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
     )
-
-    public List<Ingredient> ingredients = new ArrayList<>();
+    public List<Recipe_Ingredient> ingredients = new ArrayList<>();
 
     @ManyToOne
     public LoginData createdBy; //do I have to add this to LoginData later?
@@ -44,13 +42,11 @@ public class Recipe implements Comparable<Recipe> {
 
     public Recipe(String name,
                   List<String> cookingTools,
-                  List<Ingredient> ingredients,
                   List<String> steps,
                   LoginData createdBy) {
         this.name = name;
         this.createdBy=createdBy;
         if (cookingTools != null) this.cookingTools = cookingTools;
-        if (ingredients != null) this.ingredients = ingredients;
         if (steps != null) this.steps = steps;
     }
 
@@ -63,7 +59,8 @@ public class Recipe implements Comparable<Recipe> {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Recipe recipe = (Recipe) o;
-        return Objects.equals(name, recipe.name) && Objects.equals(ingredients, recipe.ingredients) && Objects.equals(cookingTools, recipe.cookingTools) && Objects.equals(steps, recipe.steps);
+        return Objects.equals(name, recipe.name) && Objects.equals(ingredients, recipe.ingredients) &&
+                Objects.equals(cookingTools, recipe.cookingTools) && Objects.equals(steps, recipe.steps);
     }
     /**
      * Returns unique hash for ingredient.
@@ -92,8 +89,8 @@ public class Recipe implements Comparable<Recipe> {
         if(ingredients == null){
             return 0;
         }
-        for(Ingredient ingredient : ingredients){
-            calories += ingredient.calories;
+        for(Recipe_Ingredient ri : ingredients){
+            calories += ri.ingredient.calories;
         }
         return calories;
     }
@@ -103,8 +100,8 @@ public class Recipe implements Comparable<Recipe> {
      */
     public boolean isVegeterian(){
         boolean flag=true;
-        for (Ingredient i : ingredients){
-            if(!i.vegetarian){
+        for (Recipe_Ingredient ri : ingredients){
+            if(!ri.ingredient.vegetarian){
                 flag=false;
                 break;
             }
@@ -118,8 +115,8 @@ public class Recipe implements Comparable<Recipe> {
      */
     public boolean isVegan(){
         boolean flag=true;
-        for (Ingredient i : ingredients){
-            if(!i.vegan){
+        for (Recipe_Ingredient ri : ingredients){
+            if(!ri.ingredient.vegan){
                 flag=false;
                 break;
             }
@@ -133,9 +130,9 @@ public class Recipe implements Comparable<Recipe> {
      */
     public List<Ingredient> allergens(){
         List<Ingredient> ingredient=new ArrayList<>();
-        for(Ingredient ing :ingredients){
-            if(ing.allergen){
-                ingredient.add(ing);
+        for(Recipe_Ingredient ri :ingredients){
+            if(ri.ingredient.allergen){
+                ingredient.add(ri.ingredient);
             }
         }
         if(ingredient.size()==0){
@@ -148,7 +145,8 @@ public class Recipe implements Comparable<Recipe> {
     }
 
     public List<Ingredient> getIngredients() {
-        return ingredients;
+        return ingredients.stream()
+                .map(ri -> ri.ingredient).toList();
     }
 
     public int getIngredientCount() {
@@ -167,9 +165,9 @@ public class Recipe implements Comparable<Recipe> {
      */
     public int totalProtein(){
         int protein=0;
-        for (Ingredient ing: ingredients){
-            if(ing.protein!=null){
-                protein+=ing.protein;
+        for (Recipe_Ingredient ri: ingredients){
+            if(ri.ingredient.protein!=null){
+                protein+=ri.ingredient.protein;
             }
         }
         return protein;
@@ -180,9 +178,9 @@ public class Recipe implements Comparable<Recipe> {
      */
     public int totalCarbs(){
         int carbs =0;
-        for (Ingredient ing: ingredients){
-            if(ing.carbs!=null){
-                carbs +=ing.carbs;
+        for (Recipe_Ingredient ri: ingredients){
+            if(ri.ingredient.carbs!=null){
+                carbs += ri.ingredient.carbs;
             }
         }
         return carbs;
@@ -193,9 +191,9 @@ public class Recipe implements Comparable<Recipe> {
      */
     public int totalFat(){
         int fat =0;
-        for (Ingredient ing: ingredients){
-            if(ing.fat!=null){
-                fat +=ing.fat;
+        for (Recipe_Ingredient ri: ingredients){
+            if(ri.ingredient.fat!=null){
+                fat += ri.ingredient.fat;
             }
         }
         return fat;
