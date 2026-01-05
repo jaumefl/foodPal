@@ -4,7 +4,7 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import javafx.fxml.FXML;
 
-public class OrderCtrl {
+public class  OrderCtrl {
     private final PrimaryCtrl primaryCtrl;
     private final ServerUtils server;
 

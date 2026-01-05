@@ -55,32 +55,34 @@ public class Main extends Application {
         var login = FXML.load(LoginCtrl.class, "client", "login.fxml");
         var main = FXML.load(MainSceneCtrl.class, "client", "mainScene.fxml");
         var signUp = FXML.load(SignUpCtrl.class, "client", "signup.fxml");
-        var userManger = FXML.load(UserManagementCtrl.class, "client", "userManagment.fxml");
+        var userManager = FXML.load(UserManagementCtrl.class, "client", "userManagment.fxml");
         var recipePopup = FXML.load(RecipePopupCtrl.class, "client", "recipePopup.fxml");
         var addRecipe = FXML.load(AddRecipeCtrl.class, "client", "addRecipe.fxml");
         var ingredientManager = FXML.load(IngredientManagerCtrl.class, "client", "ingredientManager.fxml");
         var addIngredient = FXML.load(AddIngredientCtrl.class, "client", "addIngredient.fxml");
         var order = FXML.load(OrderCtrl.class, "client", "order.fxml");
+        var filter = FXML.load(FilterCtrl.class, "client", "filter.fxml");
         // ADDED FOR SHOPPING LIST FEATURE
         var shoppingList = FXML.load(ShoppingListCtrl.class, "client", "shoppingList.fxml");
 
         var primary = INJECTOR.getInstance(PrimaryCtrl.class);
         primary.init(primaryStage,
-                login, main, signUp, order,userManger,
+                login, main, signUp, order, filter, userManager,
                 recipePopup, addRecipe, ingredientManager, addIngredient,
                 shoppingList);
 
         primaryStage.show();
-	}
+    }
 
     /**
      * Method to get the location in URL of a file.
+     *
      * @param parts location of the file that needs its URL returned
      * @return URL of the file specified in parameters
      */
     //Needed for testfx to function.
     //Copied (almost) word for word from the testfx self study
-    public static URL getLocation(String... parts){
+    public static URL getLocation(String... parts) {
         var path = Path.of("", parts).toString();
         return Main.class.getClassLoader().getResource(path);
     }

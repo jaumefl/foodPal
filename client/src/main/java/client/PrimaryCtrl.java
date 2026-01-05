@@ -13,6 +13,7 @@ public class PrimaryCtrl {
     private Scene mainScene;
     private Scene signUpScene;
     private Scene orderScene;
+    private Scene filterScene;
     private Scene userMangerScene;
     public LoginData loggedInUser; //Current user logged in.
     public Scene recipePopupScene;
@@ -34,6 +35,7 @@ public class PrimaryCtrl {
      * @param main the main scene/controller pair
      * @param signUp the sign-up scene/controller pair
      * @param order the order scene/controller pair
+     * @param filter the filter scene/controller pair
      * @param userManger the user management scene/controller pair
      * @param recipePopup the recipe popup scene/controller pair
      * @param addRecipe the add-recipe scene/controller pair
@@ -47,6 +49,7 @@ public class PrimaryCtrl {
                      Pair<MainSceneCtrl, Parent> main,
                      Pair<SignUpCtrl, Parent> signUp,
                      Pair<OrderCtrl, Parent> order,
+                     Pair<FilterCtrl,Parent> filter,
                      Pair<UserManagementCtrl, Parent> userManger,
                      Pair<RecipePopupCtrl, Parent> recipePopup,
                      Pair<AddRecipeCtrl, Parent> addRecipe,
@@ -60,6 +63,7 @@ public class PrimaryCtrl {
         this.mainSceneCtrl = main.getKey();
         this.ingredientManagerCtrl = ingredientManager.getKey();
         this.orderScene = new Scene(order.getValue());
+        this.filterScene = new Scene(filter.getValue());
         this.signUpScene = new Scene(signUp.getValue());
         this.userMangerScene = new Scene(userManger.getValue());
         this.recipePopupScene = new Scene(recipePopup.getValue());
@@ -101,6 +105,12 @@ public class PrimaryCtrl {
         Stage popupStage = new Stage();
         popupStage.setTitle("Order");
         popupStage.setScene(orderScene);
+        popupStage.show();
+    }
+    public void showFilter(){
+        Stage popupStage = new Stage();
+        popupStage.setTitle("Filter");
+        popupStage.setScene(filterScene);
         popupStage.show();
     }
 
