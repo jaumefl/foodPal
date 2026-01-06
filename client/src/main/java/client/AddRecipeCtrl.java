@@ -62,8 +62,9 @@ public class AddRecipeCtrl {
             System.out.println("Recipe has no name. ");
             return;
         }
+
         List<Ingredient> ingredients = new ArrayList<>(); //TODO: handle ingredients. Empty List for now.
-        Recipe recipe = new Recipe(name, new ArrayList<>(), ingredients, List.of(steps), primaryCtrl.loggedInUser); //TODO: haven't discussed with team how to implement cooking utensils. Add as anonymous?
+        Recipe recipe = new Recipe(name, new ArrayList<>(), List.of(steps), primaryCtrl.loggedInUser); //TODO: haven't discussed with team how to implement cooking utensils. Add as anonymous?
         try {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
