@@ -1,5 +1,38 @@
 image: maven:3.9.11-amazoncorretto-25
 
-build:
+stages:
+  - server
+  - client
+
+before_script:
+  - apt-get update && apt-get install -y netcat
+
+server-test:
+  stage: server
   script:
-    - mvn -B -ntp clean verify
+    # build server + tests
+    - mvn -pl server -am -B -ntp clean verify
+
+  # saves the built files in server for next stage
+  # so we don't build them again
+  artifacts:
+    paths:
+      - server/target
+    expire_in: 1 hour
+
+client-test:
+  stage: client
+  script:
+    # start server in the background (from artifact, so we built it only once)
+    - java -jar server/target/*.jar &
+    - SERVER_PID=$!
+
+    # wait for server to be built
+    - echo "Waiting for server..."
+    - for i in {1..30}; do if nc -z localhost 8080; then break; fi; sleep 2; done
+
+    # run the client tests
+    - mvn -pl client -am -B -ntp test
+
+    # close the server after javafx tests are done
+    - kill $SERVER_PID
