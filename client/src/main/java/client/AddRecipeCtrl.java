@@ -5,7 +5,7 @@ import com.google.inject.Inject;
 import commons.Ingredient;
 import commons.Recipe;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
@@ -23,8 +23,13 @@ public class AddRecipeCtrl {
     private TextArea stepsField;
 
     @FXML
-    private Label ingredients;
+    private ListView<Ingredient> ingredientsList;
 
+    /**
+     * A constructor
+     * @param primaryCtrl this allows for changing between scenes and so on and so forth
+     * @param server This allows for you to interact with server
+     */
     @Inject
     public AddRecipeCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
         this.server = server;
@@ -40,12 +45,18 @@ public class AddRecipeCtrl {
         primaryCtrl.showMainMenu();
     }
 
+    /**
+     * Changes scenes to add ingredients.
+     */
     @FXML
-    public void AddIngredient() {
+    public void addIngredient() {
         System.out.println("add ingredients");
         primaryCtrl.showIngredientManager();
     }
 
+    /**
+     * A button that saves the recipe onto the server.
+     */
     @FXML
     public void Save() {
 
@@ -53,18 +64,25 @@ public class AddRecipeCtrl {
         String steps = stepsField.getText();
 
         if (steps.isBlank()) {
-            System.out.println("Step field is blank! Can this be possible? Who knows.");
-            return;//Is it possible to have an empty method?
+            System.out.println("Step field is blank!");
+            return;
         }
 
 
         if (name.isBlank()) {
-            System.out.println("Recipe has no name. ");
+            System.out.println("Recipe has no name.");
             return;
         }
 
-        List<Ingredient> ingredients = new ArrayList<>(); //TODO: handle ingredients. Empty List for now.
-        Recipe recipe = new Recipe(name, new ArrayList<>(), List.of(steps), primaryCtrl.loggedInUser); //TODO: haven't discussed with team how to implement cooking utensils. Add as anonymous?
+
+        Recipe recipe = new Recipe(
+                name,
+                new ArrayList<>(),       // cooking tools empty for now
+                new ArrayList<>(List.of(steps)),
+                primaryCtrl.loggedInUser
+        );
+
+
         try {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
@@ -74,5 +92,20 @@ public class AddRecipeCtrl {
         }
     }
 
+
+
+    /**
+     * opens recipe FXML for the purpose of adding one.
+     */
+    @FXML
+    public void initialize() {
+        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
+                .map(ri -> ri.ingredient).toList());
+    }
+
+    public void refreshIngredientsList() {
+        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
+                .map(ri -> ri.ingredient).toList());
+    }
 
 }

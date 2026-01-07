@@ -46,9 +46,6 @@ public class RecipeMapper {
         Recipe recipe = new Recipe(
                 dto.name,
                 dto.cookingTools,
-                dto.ingredients.stream()
-                        .map(IngredientMapper::fromDTO)
-                        .collect(Collectors.toList()),
                 dto.steps,
                 creator   // inject LoginData separately, just in case it is deleted later
         );

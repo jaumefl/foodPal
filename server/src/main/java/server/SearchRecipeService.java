@@ -1,6 +1,7 @@
 package server;
 
 import commons.Recipe;
+import commons.Recipe_Ingredient;
 import org.springframework.stereotype.Service;
 import server.database.RecipeRepository;
 
@@ -43,7 +44,8 @@ public class SearchRecipeService {
         for(String term : finalQuery){
             filteredRepo = filteredRepo.stream()
                     .filter(r -> r.name.toLowerCase().contains(term) ||
-                            r.ingredients.stream().anyMatch(i -> i.name
+                            r.ingredients.stream().map(ri -> ri.ingredient)
+                                    .anyMatch(i -> i.name
                                     .toLowerCase().contains(term)) ||
                             r.steps.stream().anyMatch(s -> s.toLowerCase().contains(term)))
                     .toList();

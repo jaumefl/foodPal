@@ -17,7 +17,6 @@ public class Recipe implements Comparable<Recipe> {
     public long id;
 
 
-
     public String name;
 
     @OneToMany(

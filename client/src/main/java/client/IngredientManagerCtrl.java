@@ -3,6 +3,7 @@ package client;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Ingredient;
+import commons.Recipe_Ingredient;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -15,7 +16,7 @@ public class IngredientManagerCtrl {
     private final ServerUtils server;
 
     @FXML
-    private ListView<Ingredient> ingredientList; // changed this, could be too long? I have no idea.
+    private ListView<Ingredient> ingredientList;
 
 
     @FXML private Label nameLabel;
@@ -31,6 +32,11 @@ public class IngredientManagerCtrl {
     @FXML private CheckBox vegetarianCheck;
     @FXML private CheckBox allergenCheck;
 
+    /**
+     * constructor
+     * @param primaryCtrl to change between stages.
+     * @param server to interact with server.
+     */
     @Inject
     public IngredientManagerCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
         this.server=server;
@@ -56,8 +62,8 @@ public class IngredientManagerCtrl {
     }
 
     /**
-     * initializes list view with ingredients
-     * and when you click on the list view it changes the labels. Very nice.
+     * initializes list view with ingredients and when you click on the list view it changes the labels. Very nice.
+     *
      */
     @FXML
     public void initialize() {
@@ -80,6 +86,7 @@ public class IngredientManagerCtrl {
 
                 descriptionLabel.setText("Description: "+selected.description);
                 locationLabel.setText("Locations available: "+selected.locations);
+
             }
         });
     }
@@ -98,10 +105,13 @@ public class IngredientManagerCtrl {
 
 
     /**
-     * If ingredient is selected lets you click on button
-     * and eventually will let you add it to recipe.
-     * COULD MAKE DISAPPEARING BUTTON but
+     * If ingredient is selected lets you click on button and eventually will let you add it to recipe. COULD MAKE DISAPPEARING BUTTON but
      * I tried to but couldn't figure it out.
+     * addToRecipeButton.setDisable(true);
+     *
+     * ingredientList.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+     *     addToRecipeButton.setDisable(newVal == null);
+     * }); something like this in initialize.
      */
     @FXML
     public void addToRecipe() {
@@ -110,8 +120,19 @@ public class IngredientManagerCtrl {
             notSelected.setText("Please select an ingredient first!");
             return;
         }
-        notSelected.setText(""); // clear error
-        // Logic for adding ingredient
-    }
 
+        notSelected.setText(""); // clear error
+        if(primaryCtrl.currentRecipeToAdd.ingredients.contains(selected)){
+            notSelected.setText("Already added this!");
+            return;
+        }
+
+        primaryCtrl.currentRecipeToAdd.ingredients.add(
+                new Recipe_Ingredient(null, selected, 0, null)
+        );
+        primaryCtrl.addRecipeCtrl.refreshIngredientsList();
+
+        System.out.println("Added ingredient "+selected.name);
+        // I believe this should work. I initialized the ingredients to an empty array just in case.
+    }
 }

@@ -1,10 +1,13 @@
 package client;
 
 import commons.LoginData;
+import commons.Recipe;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.util.Pair;
+
+import java.util.ArrayList;
 
 public class PrimaryCtrl {
 
@@ -13,6 +16,7 @@ public class PrimaryCtrl {
     private Scene mainScene;
     private Scene signUpScene;
     private Scene orderScene;
+    private Scene filterScene;
     private Scene userMangerScene;
     public LoginData loggedInUser; //Current user logged in.
     public Scene recipePopupScene;
@@ -25,6 +29,12 @@ public class PrimaryCtrl {
     // ADDED FOR SHOPPING LIST FEATURE
     private Scene shoppingListScene;
     private ShoppingListCtrl shoppingListCtrl;
+    public AddRecipeCtrl addRecipeCtrl;
+    public Recipe currentRecipeToAdd = new Recipe("", new ArrayList<>(),
+            new ArrayList<>(), null); //I need this to not get comilation erros. This is to add.
+    // TODO: attribute is a problem. We are using a JPA entity as UI state. It forces us to create
+    // invalid entities (UI logic should not be coupled to persistance logic). We should implement
+    // some kind of RecipeDraft class that was used to create recipes and when done turn it into a Recipe.
 
     /**
      * Initializes the primary controller with all scenes.
@@ -34,6 +44,7 @@ public class PrimaryCtrl {
      * @param main the main scene/controller pair
      * @param signUp the sign-up scene/controller pair
      * @param order the order scene/controller pair
+     * @param filter the filter scene/controller pair
      * @param userManger the user management scene/controller pair
      * @param recipePopup the recipe popup scene/controller pair
      * @param addRecipe the add-recipe scene/controller pair
@@ -47,6 +58,7 @@ public class PrimaryCtrl {
                      Pair<MainSceneCtrl, Parent> main,
                      Pair<SignUpCtrl, Parent> signUp,
                      Pair<OrderCtrl, Parent> order,
+                     Pair<FilterCtrl,Parent> filter,
                      Pair<UserManagementCtrl, Parent> userManger,
                      Pair<RecipePopupCtrl, Parent> recipePopup,
                      Pair<AddRecipeCtrl, Parent> addRecipe,
@@ -60,13 +72,14 @@ public class PrimaryCtrl {
         this.mainSceneCtrl = main.getKey();
         this.ingredientManagerCtrl = ingredientManager.getKey();
         this.orderScene = new Scene(order.getValue());
+        this.filterScene = new Scene(filter.getValue());
         this.signUpScene = new Scene(signUp.getValue());
         this.userMangerScene = new Scene(userManger.getValue());
         this.recipePopupScene = new Scene(recipePopup.getValue());
         this.addRecipeScene = new Scene(addRecipe.getValue());
         this.ingredientManagerScene = new Scene(ingredientManager.getValue());
         this.addIngredientScene = new Scene(addIngredient.getValue());
-
+        this.addRecipeCtrl=addRecipe.getKey();
         // SHOPPING LIST SCENE SETUP
         this.shoppingListScene = new Scene(shoppingList.getValue());
         this.shoppingListCtrl = shoppingList.getKey();
@@ -101,6 +114,12 @@ public class PrimaryCtrl {
         Stage popupStage = new Stage();
         popupStage.setTitle("Order");
         popupStage.setScene(orderScene);
+        popupStage.show();
+    }
+    public void showFilter(){
+        Stage popupStage = new Stage();
+        popupStage.setTitle("Filter");
+        popupStage.setScene(filterScene);
         popupStage.show();
     }
 

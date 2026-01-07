@@ -20,9 +20,9 @@ public class RecipePdfExporter {
             writer.write("Recipe: " + recipe.name + "\n\n");
 
             writer.write("Ingredients:\n");
-            for (var ing : recipe.ingredients) {
-                writer.write(" - " + ing.name + "\n");
-            }
+            for (var ri : recipe.ingredients) {
+                writer.write(" - " + ri.ingredient.name + "\n");
+            } //TODO: Ideally the recipe should show the amount and units of the ingredients.
 
             writer.write("\nSteps:\n");
             int i = 1;
