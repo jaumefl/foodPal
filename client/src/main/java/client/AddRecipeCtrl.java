@@ -4,6 +4,7 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Ingredient;
 import commons.Recipe;
+import commons.Unit;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
@@ -11,6 +12,8 @@ import javafx.scene.control.TextField;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static commons.Unit.PCS;
 
 public class AddRecipeCtrl {
     private final PrimaryCtrl primaryCtrl;
@@ -85,8 +88,26 @@ public class AddRecipeCtrl {
 
         try {
             server.addRecipe(recipe);
+            for (var ri : primaryCtrl.currentRecipeToAdd.ingredients) {
+                server.addIngredientToRecipe(
+                        recipe.id,
+                        ri.ingredient.id,
+                        1, //(int) ri.amount
+                        Unit.PCS
+                        //TODO: Since the functionality of adding amount is not yet
+                        // implemented, saving temporary defaults is safer.
+                );
+            }
+            primaryCtrl.currentRecipeToAdd.ingredients.clear();
+            nameField.clear();
+            stepsField.clear();
+            //Once the recipe has been successfully saved to the server, this
+            //draft is no longer valid and should be reset.
+
             System.out.println("Recipe saved!");
+
             primaryCtrl.mainSceneCtrl.refreshRecipes("");
+            primaryCtrl.showMainMenu();
         } catch (Exception e) {
             System.out.println("Error saving recipe: " + e.getMessage());
         }
