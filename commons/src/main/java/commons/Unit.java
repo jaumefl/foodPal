@@ -1,5 +1,5 @@
 package commons;
 
 public enum Unit {
-    g, kg, mL, L
+    g, kg, mL, L, PCS
 }

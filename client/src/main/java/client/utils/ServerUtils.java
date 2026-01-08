@@ -23,10 +23,8 @@ import java.util.Arrays;
 import java.util.List;
 
 
-import commons.Ingredient;
-import commons.LoginData;
-import commons.Recipe;
-import commons.Config;
+import commons.*;
+import commons.dto.AddIngredientToRecipeRequest;
 import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -203,6 +201,35 @@ public class ServerUtils {
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(ingredient))
                 .readEntity(Ingredient.class);
+    }
+
+    /**
+     * Adds the usage of ingredients in recipes to the database
+     * through server. Does not return anything because we do not
+     * need the join entity back on the client.
+     * @param recipeId ID of the recipe
+     * @param ingredientId ID of the ingredient
+     * @param amount Quantity of the ingredient in the recipe
+     * @param unit Measuring unit of the quantity.
+     */
+    public void addIngredientToRecipe(long recipeId, long ingredientId,
+                                      int amount, Unit unit) {
+        AddIngredientToRecipeRequest request =
+                new AddIngredientToRecipeRequest();
+        request.ingredientId = ingredientId;
+        request.amount = amount;
+        request.unit = unit;
+
+        var response = ClientBuilder.newClient()
+                .target(server + "api/recpes/" + recipeId + "/ingredients")
+                .request(MediaType.APPLICATION_JSON)
+                .post(Entity.json(request)); //Converts DTO into JSON
+
+        if (response.getStatus() >= 200 && response.getStatus() <= 300) {
+            throw new RuntimeException(
+                    "Add ingredient failed: HTTP " + response.getStatus());
+        }
+
     }
 
     /**

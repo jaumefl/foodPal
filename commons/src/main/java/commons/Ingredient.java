@@ -1,10 +1,7 @@
 package commons;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,11 +44,9 @@ public class Ingredient {
     public String locations;
 
 
-//    @ManyToMany(mappedBy = "ingredients")
-//    @JsonBackReference
-//    public List<Recipe> recipes = new ArrayList<>();
-// Causes a Hibernate crash due the the MAnyToMany relationship not existing anymore
-    //TODO: Add the relationship with Recipe_Ingredient to add the "recipes" attribute
+    @OneToMany(mappedBy = "ingredient")
+    public List<Recipe_Ingredient> recipes = new ArrayList<>();
+
 
     public Ingredient() {
     }

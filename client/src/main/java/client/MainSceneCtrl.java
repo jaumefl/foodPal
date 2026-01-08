@@ -56,6 +56,7 @@ public class MainSceneCtrl {
         });
         refreshAllRecipes();
         refreshFilteredRecipes();
+        render(filteredRecipes);
         // Open popup when selecting a recipe
         recipeList.setOnMouseClicked(e -> {
             String selected = recipeList.getSelectionModel().getSelectedItem();
