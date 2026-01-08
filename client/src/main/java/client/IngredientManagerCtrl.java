@@ -3,6 +3,7 @@ package client;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Ingredient;
+import commons.Recipe_Ingredient;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -125,7 +126,10 @@ public class IngredientManagerCtrl {
             notSelected.setText("Already added this!");
             return;
         }
-        primaryCtrl.currentRecipeToAdd.ingredients.add(selected);
+
+        primaryCtrl.currentRecipeToAdd.ingredients.add(
+                new Recipe_Ingredient(null, selected, 0, null)
+        );
         primaryCtrl.addRecipeCtrl.refreshIngredientsList();
 
         System.out.println("Added ingredient "+selected.name);

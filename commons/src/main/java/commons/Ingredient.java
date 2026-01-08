@@ -47,10 +47,11 @@ public class Ingredient {
     public String locations;
 
 
-    @ManyToMany(mappedBy = "ingredients")
-    @JsonBackReference
-    public List<Recipe> recipes = new ArrayList<>();
-
+//    @ManyToMany(mappedBy = "ingredients")
+//    @JsonBackReference
+//    public List<Recipe> recipes = new ArrayList<>();
+// Causes a Hibernate crash due the the MAnyToMany relationship not existing anymore
+    //TODO: Add the relationship with Recipe_Ingredient to add the "recipes" attribute
 
     public Ingredient() {
     }

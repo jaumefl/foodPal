@@ -68,33 +68,25 @@ public class AddRecipeCtrl {
             return;
         }
 
+
         if (name.isBlank()) {
             System.out.println("Recipe has no name.");
             return;
         }
 
-        List<Ingredient> ingredients = primaryCtrl.currentRecipeToAdd.ingredients;
 
         Recipe recipe = new Recipe(
                 name,
                 new ArrayList<>(),       // cooking tools empty for now
-                ingredients,
                 new ArrayList<>(List.of(steps)),
                 primaryCtrl.loggedInUser
         );
 
-        // Maintain both sides of ManyToMany
-        for (Ingredient ing : ingredients) {
-            if (!ing.recipes.contains(recipe)) {
-                ing.recipes.add(recipe);
-            }
-        }
 
         try {
             server.addRecipe(recipe);
             System.out.println("Recipe saved!");
             primaryCtrl.mainSceneCtrl.refreshRecipes("");
-
         } catch (Exception e) {
             System.out.println("Error saving recipe: " + e.getMessage());
         }
@@ -103,15 +95,17 @@ public class AddRecipeCtrl {
 
 
     /**
-     * opens recipie FXML for the purpose of adding one.
+     * opens recipe FXML for the purpose of adding one.
      */
     @FXML
     public void initialize() {
-        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients);
+        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
+                .map(ri -> ri.ingredient).toList());
     }
 
     public void refreshIngredientsList() {
-        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients);
+        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
+                .map(ri -> ri.ingredient).toList());
     }
 
 }

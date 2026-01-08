@@ -30,8 +30,11 @@ public class PrimaryCtrl {
     private Scene shoppingListScene;
     private ShoppingListCtrl shoppingListCtrl;
     public AddRecipeCtrl addRecipeCtrl;
-    public Recipe currentRecipeToAdd = new Recipe("", new ArrayList<>(),new ArrayList<>(),new ArrayList<>(), null); //I need this to not get comilation erros. This is to add.
-
+    public Recipe currentRecipeToAdd = new Recipe("", new ArrayList<>(),
+            new ArrayList<>(), null); //I need this to not get comilation erros. This is to add.
+    // TODO: attribute is a problem. We are using a JPA entity as UI state. It forces us to create
+    // invalid entities (UI logic should not be coupled to persistance logic). We should implement
+    // some kind of RecipeDraft class that was used to create recipes and when done turn it into a Recipe.
 
     /**
      * Initializes the primary controller with all scenes.

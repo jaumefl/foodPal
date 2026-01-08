@@ -58,7 +58,7 @@ public class AddIngredientCtrl {
 
     /**
      * Adds ingredient if all criteria are met.
-     * // Can implement this method later to add a ingredient without going through the recipe scene
+     * // Can implement this method later to add an ingredient without going through the recipe scene
      */
     @FXML
     public void addIngredient(){
