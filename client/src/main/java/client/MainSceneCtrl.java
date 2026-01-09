@@ -1,20 +1,24 @@
 package client;
 
+import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
+import commons.Config;
 import commons.Recipe;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class MainSceneCtrl {
 
     private final PrimaryCtrl primaryCtrl;
     private final ServerUtils server;
+    private Set<Long> favorites;
+    private ConfigUtils configUtils;
+    private Config config;
 
     //Field for recipe search
     @FXML
@@ -31,9 +35,10 @@ public class MainSceneCtrl {
     private List<Recipe> allRecipes;
 
     @Inject
-    public MainSceneCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
+    public MainSceneCtrl(PrimaryCtrl primaryCtrl, ServerUtils server, ConfigUtils configUtils) {
         this.server = server;
         this.primaryCtrl = primaryCtrl;
+        this.configUtils = configUtils;
     }
 
 
@@ -51,22 +56,66 @@ public class MainSceneCtrl {
     public void initialize() {
         System.out.println("MainSceneCtrl initialized!");
 
+        this.config = configUtils.read();
+        if (config.favoriteRecipeIds == null) {
+            config.favoriteRecipeIds = new ArrayList<>();
+        }
+        this.favorites = new HashSet<>(config.favoriteRecipeIds);
+
+        //Use the esc button to clear search
+        searchField.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ESCAPE) {
+                searchField.clear();
+                refreshRecipes("");
+            }
+        });
+
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             refreshRecipes(newValue);
         });
         refreshAllRecipes();
         refreshFilteredRecipes();
         render(filteredRecipes);
-        // Open popup when selecting a recipe
+
         recipeList.setOnMouseClicked(e -> {
-            String selected = recipeList.getSelectionModel().getSelectedItem();
-            if (selected != null) {
-                System.out.println("Clicked recipe: " + selected);
-                // TODO: open popup
+            int selectedIdx = recipeList.getSelectionModel().getSelectedIndex();
+            if (selectedIdx < 0) return;
+
+            Recipe selectedRecipe = filteredRecipes.get(selectedIdx);
+
+            if (e.getClickCount() == 2) {
+                // Double Click: Toggle Favorite
+                toggleFavorite(selectedRecipe);
+            } else {
+                //One Click: Popup recipe
+                System.out.println("Clicked recipe: " + selectedRecipe.name);
+                // TO DO: add popup
             }
         });
     }
 
+    private void toggleFavorite(Recipe r) {
+        if (favorites.contains(r.id)) {
+            favorites.remove(r.id);
+            System.out.println("Unstarred: " + r.name);
+        } else {
+            favorites.add(r.id);
+            System.out.println("Starred: " + r.name);
+        }
+        // Save to disk
+        config.favoriteRecipeIds = new ArrayList<>(favorites);
+        configUtils.write(config);
+
+        render(filteredRecipes); // Re-render current view to show star
+    }
+
+    private boolean favoritesOnlyMode = false;
+
+    @FXML
+    public void toggleFavoritesFilter() {
+        favoritesOnlyMode = !favoritesOnlyMode;
+        refreshRecipes(searchField.getText());
+    }
 
     public void bigRefresh() {
         refreshAllRecipes();
@@ -86,27 +135,34 @@ public class MainSceneCtrl {
     private void render(List<Recipe> recipes) {
         recipeList.getItems().clear();
         for (Recipe r : recipes) {
+            String star = favorites.contains(r.id) ? "⭐ " : "";
             String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown";
-            recipeList.getItems().add(r.name + "  (by " + creator + ")");
+            recipeList.getItems().add(star + r.name + "  (by " + creator + ")");
         }
     }
 
 
     /**
      * Refreshes recipes each time a new one is added.
-     *
+     * Now checks if we are in favorite mode, if we are,
+     * then it filters by the config fav list.
      * @param query filters list by terms (each term is separated by space)
      */
     public void refreshRecipes(String query) {
-        // loads recipe names.
-        System.out.println("Refreshing recipes with query: " + query);
-        String q = query == null ? "" : query.trim().toLowerCase();
-        List<Recipe> recipes = filteredRecipes.stream().filter(x-> x.getName() != null &&
-                                                                            x.getName().toLowerCase().startsWith(q))
-                        .toList();
-        System.out.println("REFRESHING RECIPES CALLED");
+        //I removed the filter because it was basically filtering the name of the recipe
+        //which was already filtered, thus breaking the search service
+        List<Recipe> serverRecipes = server.getAllRecipes(query);
 
-        render(recipes);
+        if (favoritesOnlyMode) {
+            filteredRecipes = serverRecipes.stream()
+                    .filter(r -> favorites.contains(r.id))
+                    .toList();
+        } else {
+            filteredRecipes = serverRecipes;
+        }
+
+        System.out.println("Displaying " + filteredRecipes.size() + " recipes.");
+        render(filteredRecipes);
     }
 
     /**
