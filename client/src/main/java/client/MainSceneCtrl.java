@@ -134,6 +134,10 @@ public class MainSceneCtrl {
         refreshRecipes(searchField.getText());
     }
 
+    /**
+     * Performs a complete synchronization
+     * of the latest data.
+     */
     public void bigRefresh() {
         refreshAllRecipes();
         refreshFilteredRecipes();
@@ -149,6 +153,11 @@ public class MainSceneCtrl {
         filteredRecipes = new ArrayList<>(allRecipes);
     }
 
+    /**
+     * Clears and re-adds the recipes, also adding a star
+     * if favourite.
+     * @param recipes that will be shown
+     */
     private void render(List<Recipe> recipes) {
         recipeList.getItems().clear();
         for (Recipe r : recipes) {
@@ -185,7 +194,10 @@ public class MainSceneCtrl {
 
     /**
      * Sort the lists by what the user chooses
-     *
+     * This is based on:
+     * - name
+     * - calories
+     * - ingredient count
      * @param query - user's option to sort.
      */
     public void refreshAfterSorting(String query) {
