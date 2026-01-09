@@ -34,6 +34,12 @@ public class MainSceneCtrl {
     //To stop calling server every time, i get everything once, and then refresh it if it gets messed up.
     private List<Recipe> allRecipes;
 
+    /**
+     * Constructs the controller with necessary dependencies.
+     * @param primaryCtrl as the main controller.
+     * @param server for server-side API communication.
+     * @param configUtils to manage local client configuration.
+     */
     @Inject
     public MainSceneCtrl(PrimaryCtrl primaryCtrl, ServerUtils server, ConfigUtils configUtils) {
         this.server = server;
@@ -50,7 +56,10 @@ public class MainSceneCtrl {
 
 
     /**
-     * Initializes the list view in the fxml files and details what happens when one clicks on recipe.
+     * Initializes the list view in the fxml files.
+     * It now has different click behaviour:
+     * Once click: Recipe Popup
+     * Two clicks: Toggle Favorite
      */
     @FXML
     public void initialize() {
@@ -94,6 +103,10 @@ public class MainSceneCtrl {
         });
     }
 
+    /**
+     * Saves the recipe on the local favorite list.
+     * @param r as the recipe chosen
+     */
     private void toggleFavorite(Recipe r) {
         if (favorites.contains(r.id)) {
             favorites.remove(r.id);
@@ -111,6 +124,10 @@ public class MainSceneCtrl {
 
     private boolean favoritesOnlyMode = false;
 
+    /**
+     * Makes it such that you can only
+     * see favourite recipes or all.
+     */
     @FXML
     public void toggleFavoritesFilter() {
         favoritesOnlyMode = !favoritesOnlyMode;
@@ -144,6 +161,7 @@ public class MainSceneCtrl {
 
     /**
      * Refreshes recipes each time a new one is added.
+     * The recipes are also filtered.
      * Now checks if we are in favorite mode, if we are,
      * then it filters by the config fav list.
      * @param query filters list by terms (each term is separated by space)
