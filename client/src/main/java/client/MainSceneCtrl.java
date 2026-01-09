@@ -6,6 +6,7 @@ import com.google.inject.Inject;
 import commons.Config;
 import commons.Recipe;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
@@ -144,9 +145,54 @@ public class MainSceneCtrl {
         render(filteredRecipes);
     }
 
-
+    /**
+     * Refreshes all recipes but also checks for deletions
+     * so the recipe can be mourned.
+     */
     public void refreshAllRecipes() {
-        allRecipes = server.getAllRecipes("");
+        List<Recipe> listRecipes = server.getAllRecipes("");;
+        checkForDeletedFavorites(listRecipes);
+        this.allRecipes = listRecipes;
+    }
+
+    /**
+     * Compares local favorites to a server list
+     * to check if any are missing.
+     * If they are missing, then they are removed locally
+     * and a mourning window pops up.
+     * @param latestServerRecipes the most recent recipes
+     */
+    private void checkForDeletedFavorites(List<Recipe> latestServerRecipes) {
+        if (favorites == null || favorites.isEmpty() || latestServerRecipes == null) {
+            return;
+        }
+        Set<Long> serverIds = latestServerRecipes.stream()
+                .map(r -> r.id)
+                .collect(java.util.stream.Collectors.toSet());
+        List<Long> missingIds = favorites.stream()
+                .filter(id -> !serverIds.contains(id))
+                .toList();
+
+        if (!missingIds.isEmpty()) {
+            favorites.removeAll(missingIds);
+            config.favoriteRecipeIds = new ArrayList<>(favorites);
+            configUtils.write(config);
+            showMourningAlert(missingIds.size());
+        }
+    }
+
+    /**
+     * Displays a window to the user
+     * to mourn a lost recipe.
+     * @param count of recipes lost.
+     */
+    private void showMourningAlert(int count) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Mourning");
+        alert.setHeaderText("A favorite recipe was deleted");
+        alert.setContentText(count + "recipes were deleted. They " +
+                "have been removed from your local favorites.");
+        alert.showAndWait();
     }
 
     public void refreshFilteredRecipes() {
