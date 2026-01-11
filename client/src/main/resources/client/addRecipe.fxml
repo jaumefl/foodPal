@@ -12,16 +12,17 @@
 
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.AddRecipeCtrl">
     <children>
-        <Label text="Add name of recipe" />
+        <Label text="Name" />
         <TextField fx:id="nameField" prefHeight="25.0" prefWidth="472.0" />
-        <Label text="Add method. NOTE AFTER AN ENTER YOU WILL GET THE NEXT STEP. STORED AS LIST" />
+        <Label text="Methods" />
         <TextArea fx:id="stepsField" prefHeight="86.0" prefWidth="600.0" />
         <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="200.0" prefWidth="600.0">
             <items>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="598.0">
                     <children>
-                        <Button layoutX="131.0" layoutY="2.0" mnemonicParsing="false" onAction="#addIngredient" text="Add/choose Ingredient. Ingredients added are below. " />
-                        <ListView fx:id="ingredientsList" layoutX="182.0" layoutY="27.0" prefHeight="71.0" prefWidth="200.0" />
+                        <Button layoutX="194.0" layoutY="68.0" mnemonicParsing="false" onAction="#addIngredient" prefHeight="25.0" prefWidth="105.0" text="Add" />
+                        <ListView fx:id="ingredientsList" layoutX="194.0" prefHeight="68.0" prefWidth="210.0" />
+                  <Button layoutX="299.0" layoutY="68.0" mnemonicParsing="false" onAction="#removeIngredient" prefHeight="25.0" prefWidth="105.0" text="Remove" />
                     </children>
                 </AnchorPane>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="93.0" prefWidth="598.0">

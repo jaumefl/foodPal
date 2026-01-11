@@ -135,4 +135,5 @@ public class IngredientManagerCtrl {
         System.out.println("Added ingredient "+selected.name);
         // I believe this should work. I initialized the ingredients to an empty array just in case.
     }
+
 }

@@ -82,6 +82,10 @@ public class Ingredient {
     }
     // after mush confusion you need this so the list view just shows the name.
 
+    public long getId() {
+        return id;
+    }
+
     /**
      * Important for list view to show just the name and not ingreditent@tandomNumbers.
      * @return a string representation of the ingredient.

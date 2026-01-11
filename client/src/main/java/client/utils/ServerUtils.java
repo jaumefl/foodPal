@@ -25,9 +25,9 @@ import java.util.List;
 
 import commons.*;
 import commons.dto.AddIngredientToRecipeRequest;
-import jakarta.ws.rs.client.Client;
+//import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
+//import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
 
 import jakarta.ws.rs.ProcessingException;
@@ -203,6 +203,16 @@ public class ServerUtils {
                 .readEntity(Ingredient.class);
     }
 
+    /**
+     * Removes an ingredient by getting its data through a request using the ingredient's id.
+     * @param ingredient
+     */
+    public void removeIngredient(Ingredient ingredient) {
+        ClientBuilder.newClient()
+                .target(server + "api/ingredients/" + ingredient.getId())
+                .request()
+                .delete();
+    }
     /**
      * Adds the usage of ingredients in recipes to the database
      * through server. Does not return anything because we do not

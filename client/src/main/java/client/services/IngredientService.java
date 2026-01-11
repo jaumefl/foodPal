@@ -32,6 +32,10 @@ public class IngredientService {
         return server.addIngredient(ingredient);
     }
 
+    public void removeIngredient(Ingredient ingredient) {
+        server.removeIngredient(ingredient);
+    }
+
     // In the future it might be useful to add update/delete ingredient
     // methods in this class. As we currently have no definition of those
     // in server utils, I am leaving this comment as a reminder for the future.
