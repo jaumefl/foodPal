@@ -2,8 +2,9 @@ package client;
 
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import commons.Ingredient;
+//import commons.Ingredient;
 import commons.Recipe;
+import commons.Recipe_Ingredient;
 import commons.Unit;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
@@ -13,7 +14,7 @@ import javafx.scene.control.TextField;
 import java.util.ArrayList;
 import java.util.List;
 
-import static commons.Unit.PCS;
+//import static commons.Unit.PCS;
 
 public class AddRecipeCtrl {
     private final PrimaryCtrl primaryCtrl;
@@ -26,7 +27,7 @@ public class AddRecipeCtrl {
     private TextArea stepsField;
 
     @FXML
-    private ListView<Ingredient> ingredientsList;
+    private ListView<Recipe_Ingredient> ingredientsList;
 
     /**
      * A constructor
@@ -56,6 +57,7 @@ public class AddRecipeCtrl {
         System.out.println("add ingredients");
         primaryCtrl.showIngredientManager();
     }
+
 
     /**
      * A button that saves the recipe onto the server.
@@ -106,14 +108,21 @@ public class AddRecipeCtrl {
 
             System.out.println("Recipe saved!");
 
-            primaryCtrl.mainSceneCtrl.refreshRecipes("");
             primaryCtrl.showMainMenu();
+            primaryCtrl.mainSceneCtrl.bigRefresh();
         } catch (Exception e) {
             System.out.println("Error saving recipe: " + e.getMessage());
         }
     }
 
-
+    public void removeIngredient(){
+        System.out.println("remove ingredient");
+        Recipe_Ingredient selected = ingredientsList.getSelectionModel().getSelectedItem();
+        if (selected == null) System.out.println("Selected recipe is null!");
+        primaryCtrl.currentRecipeToAdd.ingredients.remove(selected);
+        refreshIngredientsList();
+        System.out.println("Removed ingredient!");
+    }
 
     /**
      * opens recipe FXML for the purpose of adding one.
@@ -121,12 +130,12 @@ public class AddRecipeCtrl {
     @FXML
     public void initialize() {
         ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
-                .map(ri -> ri.ingredient).toList());
+                .toList());
     }
 
     public void refreshIngredientsList() {
         ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
-                .map(ri -> ri.ingredient).toList());
+                .toList());
     }
 
 }

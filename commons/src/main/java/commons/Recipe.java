@@ -37,6 +37,9 @@ public class Recipe implements Comparable<Recipe> {
 
     public Recipe() {}
 
+    public void removeIngredient(Recipe_Ingredient ingredient) {
+        ingredients.remove(ingredient);
+    }
 
 
     public Recipe(String name,

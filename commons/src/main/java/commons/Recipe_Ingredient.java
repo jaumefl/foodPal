@@ -30,6 +30,7 @@ public class Recipe_Ingredient {
     @Enumerated(EnumType.STRING)
     public Unit unit;
 
+
     public Recipe_Ingredient() {}
 
     public Recipe_Ingredient(Recipe recipe, Ingredient ingredient, double amount, Unit unit) {
@@ -37,6 +38,10 @@ public class Recipe_Ingredient {
         this.ingredient = ingredient;
         this.amount = amount;
         this.unit = unit;
+    }
+
+    public String toString() {
+        return this.ingredient.toString();
     }
 
 }
