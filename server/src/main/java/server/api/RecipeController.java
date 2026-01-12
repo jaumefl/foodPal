@@ -3,7 +3,10 @@ package server.api;
 import commons.Ingredient;
 import commons.Recipe;
 import commons.Recipe_Ingredient;
+import jakarta.transaction.Transactional;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import server.SearchRecipeService;
 import server.database.RecipeRepository;
 import server.database.IngredientRepository;
@@ -47,11 +50,22 @@ public class RecipeController {
         return recipeRepo.save(recipe);
     }
 
+    @Transactional
     @PostMapping("/{recipeId}/ingredients")
     public Recipe_Ingredient addIngredientToRecipe(
             @PathVariable long recipeId,
             @RequestBody AddIngredientToRecipeRequest request){
-        Recipe recipe = recipeRepo.findById(recipeId).orElseThrow();
+        System.out.println(">>> addIngredientToRecipe called");
+        System.out.println(">>> recipeId: " + recipeId);
+
+        /**
+         * When assigning ingredients to recipes, recipes need to be SAVED FIRST
+         * in order for them to have a valid id. This should help remind us.
+         */
+        Recipe recipe = recipeRepo.findById(recipeId).
+                orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Recipe Not Found:  " + recipeId
+                ));
         Ingredient ingredient = ingredientRepo.findById(request.ingredientId).orElseThrow();
 
         if (request.amount <= 0) {

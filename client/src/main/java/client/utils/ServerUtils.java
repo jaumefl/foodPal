@@ -224,6 +224,7 @@ public class ServerUtils {
      */
     public void addIngredientToRecipe(long recipeId, long ingredientId,
                                       int amount, Unit unit) {
+        System.out.println(">>> Calling addIngredientToRecipe REST endpoint");
         AddIngredientToRecipeRequest request =
                 new AddIngredientToRecipeRequest();
         request.ingredientId = ingredientId;
@@ -231,11 +232,11 @@ public class ServerUtils {
         request.unit = unit;
 
         var response = ClientBuilder.newClient()
-                .target(server + "api/recpes/" + recipeId + "/ingredients")
+                .target(server + "api/recipes/" + recipeId + "/ingredients")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(request)); //Converts DTO into JSON
 
-        if (response.getStatus() >= 200 && response.getStatus() <= 300) {
+        if (response.getStatus() < 200 || response.getStatus() >= 300) {
             throw new RuntimeException(
                     "Add ingredient failed: HTTP " + response.getStatus());
         }

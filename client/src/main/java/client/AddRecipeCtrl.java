@@ -89,10 +89,12 @@ public class AddRecipeCtrl {
 
 
         try {
-            server.addRecipe(recipe);
+            Recipe saved = server.addRecipe(recipe);
+
+            System.out.println("Saved recipe ID = " + saved.id);
             for (var ri : primaryCtrl.currentRecipeToAdd.ingredients) {
                 server.addIngredientToRecipe(
-                        recipe.id,
+                        saved.id,
                         ri.ingredient.id,
                         1, //(int) ri.amount
                         Unit.PCS
@@ -100,6 +102,9 @@ public class AddRecipeCtrl {
                         // implemented, saving temporary defaults is safer.
                 );
             }
+            System.out.println("Saving recipe...");
+            System.out.println("Draft ingredient count = "
+                    + primaryCtrl.currentRecipeToAdd.ingredients.size());
             primaryCtrl.currentRecipeToAdd.ingredients.clear();
             nameField.clear();
             stepsField.clear();
