@@ -3,6 +3,8 @@ package server.api;
 import commons.Ingredient;
 import commons.Recipe;
 import commons.Recipe_Ingredient;
+import commons.dto.RecipeDTO;
+import commons.dto.mappers.RecipeMapper;
 import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -38,11 +40,18 @@ public class RecipeController {
      * @return list of recipes in server.
      */
     @GetMapping("/")
-    public List<Recipe> getAllRecipes(@RequestParam(name = "query", required = false) String query) {
-        if(query == null || query.isBlank()) {
-            return recipeRepo.findAll();
+    public List<RecipeDTO> getAllRecipes(@RequestParam(name = "query", required = false) String query) {
+        List<Recipe> recipes;
+
+        if (query == null || query.isBlank()) {
+            recipes = recipeRepo.findAll();
+        } else {
+            recipes = searchService.searchByQuery(query);
         }
-        return searchService.searchByQuery(query);
+
+        return recipes.stream()
+                .map(RecipeMapper::toDTO)
+                .toList();
     }
 
     @PostMapping("/")

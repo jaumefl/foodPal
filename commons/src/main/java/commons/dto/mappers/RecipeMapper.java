@@ -3,6 +3,8 @@ package commons.dto.mappers;
 import commons.Recipe;
 import commons.LoginData;
 import commons.dto.RecipeDTO;
+import commons.Recipe_Ingredient;
+import commons.dto.RecipeIngredientDTO;
 
 import java.util.stream.Collectors;
 
@@ -24,12 +26,14 @@ public class RecipeMapper {
         dto.cookingTools = recipe.cookingTools;
         dto.steps = recipe.steps;
 
-        // Convert ingredients to DTOs FIX!!!
-//        dto.ingredients = recipe.ingredients.stream()
-//                .map(IngredientMapper::toDTO)
-//                .collect(Collectors.toList());
+        dto.calories = recipe.getCalories();
 
-        dto.createdById = (recipe.createdBy == null ? null : recipe.createdBy.id);
+
+        dto.ingredients = recipe.ingredients.stream()
+                .map(RecipeMapper::toIngredientDTO)
+                .collect(Collectors.toList());
+
+        dto.createdBy = (recipe.createdBy == null ? null : recipe.createdBy);
 
         return dto;
     }
@@ -54,4 +58,15 @@ public class RecipeMapper {
 
         return recipe;
     }
+
+    private static RecipeIngredientDTO toIngredientDTO(Recipe_Ingredient ri) {
+        RecipeIngredientDTO dto = new RecipeIngredientDTO();
+        dto.ingredientId = ri.ingredient.id;
+        dto.name = ri.ingredient.name;
+        dto.amount = ri.amount;
+        dto.unit = ri.unit;
+        return dto;
+    }
 }
+
+

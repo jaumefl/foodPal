@@ -26,6 +26,7 @@ import java.util.List;
 import commons.*;
 import commons.dto.AddIngredientToRecipeRequest;
 //import jakarta.ws.rs.client.Client;
+import commons.dto.RecipeDTO;
 import jakarta.ws.rs.core.MediaType;
 //import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
@@ -165,12 +166,12 @@ public class ServerUtils {
      * @return - returns a list of all the recipes inside the database.
      */
 
-    public List<Recipe> getAllRecipes(String query) {
-        Recipe[] array = ClientBuilder.newClient()
+    public List<RecipeDTO> getAllRecipes(String query) {
+        RecipeDTO[] array = ClientBuilder.newClient()
                 .target(server + "api/recipes/")//check
                 .queryParam("query", query)
                 .request(MediaType.APPLICATION_JSON)
-                .get(Recipe[].class);
+                .get(RecipeDTO[].class);
 
         return Arrays.asList(array);
     }
