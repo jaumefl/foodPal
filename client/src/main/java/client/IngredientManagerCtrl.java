@@ -2,12 +2,13 @@ package client;
 
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import commons.Ingredient;
-import commons.Recipe_Ingredient;
+
+import client.model.RecipeIngredientDraft;
+import commons.dto.IngredientDTO;
+import commons.Unit;
+import commons.dto.IngredientDTO;
 import javafx.fxml.FXML;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
+import javafx.scene.control.*;
 
 import java.util.List;
 
@@ -16,7 +17,13 @@ public class IngredientManagerCtrl {
     private final ServerUtils server;
 
     @FXML
-    private ListView<Ingredient> ingredientList;
+    private ListView<IngredientDTO> ingredientList;
+
+    @FXML
+    private TextField amountField;
+
+    @FXML
+    private ChoiceBox<Unit> unitChoice;
 
 
     @FXML private Label nameLabel;
@@ -71,7 +78,7 @@ public class IngredientManagerCtrl {
         refreshIngredients();
 
         ingredientList.setOnMouseClicked(e -> {
-            Ingredient selected = ingredientList.getSelectionModel().getSelectedItem();
+            IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
             if (selected != null) {
                 System.out.println(selected.name);
                 nameLabel.setText("Name: "+selected.name);
@@ -98,7 +105,7 @@ public class IngredientManagerCtrl {
      */
 
     public void refreshIngredients() {
-        List<Ingredient> ingredients = server.getAllIngredients();
+        List<IngredientDTO> ingredients = server.getAllIngredients(); //huh
         ingredientList.getItems().setAll(ingredients);
 
     }
@@ -115,25 +122,45 @@ public class IngredientManagerCtrl {
      */
     @FXML
     public void addToRecipe() {
-        Ingredient selected = ingredientList.getSelectionModel().getSelectedItem();
+        IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
         if (selected == null) {
             notSelected.setText("Please select an ingredient first!");
             return;
         }
 
-        notSelected.setText(""); // clear error
-        if(primaryCtrl.currentRecipeToAdd.ingredients.contains(selected)){
-            notSelected.setText("Already added this!");
+        int amount;
+        try {
+            amount = Integer.parseInt(amountField.getText());
+        } catch (NumberFormatException e) {
+            notSelected.setText("Please enter a number!");
             return;
         }
 
-        primaryCtrl.currentRecipeToAdd.ingredients.add(
-                new Recipe_Ingredient(null, selected, 0, null)
-        );
+        Unit unit = unitChoice.getValue();
+        if (unit == null){
+            notSelected.setText("Please select a unit!");
+        }
+
+        boolean alreadyAdded = primaryCtrl.currentIngredientsToAdd.stream()
+                .anyMatch(i -> i.ingredientId ==  selected.id);
+        if (alreadyAdded) {
+            notSelected.setText("Already added this ingredient!");
+            return;
+        }
+
+        RecipeIngredientDraft draft = new RecipeIngredientDraft();
+        draft.ingredientId = selected.id;
+        draft.ingredientName = selected.name;
+        draft.amount = amount;
+        draft.unit = unit;
+
+        primaryCtrl.currentIngredientsToAdd.add(draft);
         primaryCtrl.addRecipeCtrl.refreshIngredientsList();
 
         System.out.println("Added ingredient "+selected.name);
         // I believe this should work. I initialized the ingredients to an empty array just in case.
+        notSelected.setText("");
+        amountField.clear();
     }
 
 }

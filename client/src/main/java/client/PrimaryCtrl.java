@@ -2,12 +2,15 @@ package client;
 
 import commons.LoginData;
 import commons.Recipe;
+import commons.dto.RecipeDTO;
+import client.model.RecipeIngredientDraft;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class PrimaryCtrl {
 
@@ -30,8 +33,9 @@ public class PrimaryCtrl {
     private Scene shoppingListScene;
     private ShoppingListCtrl shoppingListCtrl;
     public AddRecipeCtrl addRecipeCtrl;
-    public Recipe currentRecipeToAdd = new Recipe("", new ArrayList<>(),
-            new ArrayList<>(), null); //I need this to not get comilation erros. This is to add.
+    public RecipeDTO currentRecipeToAdd = new RecipeDTO();
+    public List<RecipeIngredientDraft> currentIngredientsToAdd = new ArrayList<>();
+    //I need this to not get comilation erros. This is to add.
     // TODO: attribute is a problem. We are using a JPA entity as UI state. It forces us to create
     // invalid entities (UI logic should not be coupled to persistance logic). We should implement
     // some kind of RecipeDraft class that was used to create recipes and when done turn it into a Recipe.

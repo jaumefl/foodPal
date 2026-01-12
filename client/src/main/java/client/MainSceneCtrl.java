@@ -2,7 +2,6 @@ package client;
 
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import commons.Recipe;
 import commons.dto.RecipeDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;

@@ -3,6 +3,7 @@ package server.api;
 import commons.Ingredient;
 import commons.Recipe;
 import commons.Recipe_Ingredient;
+import commons.dto.CreateRecipeRequest;
 import commons.dto.RecipeDTO;
 import commons.dto.mappers.RecipeMapper;
 import jakarta.transaction.Transactional;
@@ -55,8 +56,20 @@ public class RecipeController {
     }
 
     @PostMapping("/")
-    public Recipe addRecipe(@RequestBody Recipe recipe) {
-        return recipeRepo.save(recipe);
+    public RecipeDTO addRecipe(@RequestBody CreateRecipeRequest request) {
+
+        Recipe recipe = new Recipe();
+        recipe.name = request.name;
+        recipe.steps = request.steps;
+
+        if (request.loginData != null) {
+            recipe.createdBy = request.loginData;
+        }
+        Recipe saved = recipeRepo.save(recipe);
+
+        //This way, client NEVER sees a Recipe Entity, just the DTO
+        //DTO returned immediately gives the Recipe ID
+        return RecipeMapper.toDTO(saved);
     }
 
     @Transactional

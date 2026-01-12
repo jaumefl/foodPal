@@ -26,6 +26,8 @@ import java.util.List;
 import commons.*;
 import commons.dto.AddIngredientToRecipeRequest;
 //import jakarta.ws.rs.client.Client;
+import commons.dto.CreateRecipeRequest;
+import commons.dto.IngredientDTO;
 import commons.dto.RecipeDTO;
 import jakarta.ws.rs.core.MediaType;
 //import jakarta.ws.rs.core.Response;
@@ -179,15 +181,15 @@ public class ServerUtils {
     /**
      * Adds recipe to server database.
      *
-     * @param recipe recipe to request.
+     * @param request recipe to request.
      * @return tells us if it can be added to the server
      */
-    public Recipe addRecipe(Recipe recipe) {
+    public RecipeDTO addRecipe(CreateRecipeRequest request) {
         return ClientBuilder.newClient()
                 .target(server + "api/recipes/")
                 .request(MediaType.APPLICATION_JSON)
-                .post(Entity.json(recipe))
-                .readEntity(Recipe.class);
+                .post(Entity.json(request))
+                .readEntity(RecipeDTO.class);
     }
 
     /**
@@ -249,11 +251,11 @@ public class ServerUtils {
      *
      * @return list of ingredients in a database
      */
-    public List<Ingredient> getAllIngredients() {
-        Ingredient[] array = ClientBuilder.newClient()
+    public List<IngredientDTO> getAllIngredients() {
+        IngredientDTO[] array = ClientBuilder.newClient()
                 .target(server + "api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
-                .get(Ingredient[].class);
+                .get(IngredientDTO[].class);
 
         return Arrays.asList(array);
     }

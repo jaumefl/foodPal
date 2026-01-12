@@ -4,6 +4,8 @@ import client.utils.ServerUtils;
 import commons.Ingredient;
 
 import com.google.inject.Inject;
+import commons.dto.IngredientDTO;
+
 import java.util.List;
 
 public class IngredientService {
@@ -19,7 +21,7 @@ public class IngredientService {
      * Returns all ingredients from the server.
      * @return A list with all the ingredients
      */
-    public List<Ingredient> getAllIngredients() {
+    public List<IngredientDTO> getAllIngredients() {
         return server.getAllIngredients();
     }
 
