@@ -1,6 +1,7 @@
 package commons;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -45,8 +46,9 @@ public class Ingredient {
 
 
     @OneToMany(mappedBy = "ingredient")
+    @JsonIgnore
     public List<Recipe_Ingredient> recipes = new ArrayList<>();
-
+    // Read-only navigation: relationships are managed via Recipe_Ingredient only
 
     public Ingredient() {
     }

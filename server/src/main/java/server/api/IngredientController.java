@@ -2,6 +2,8 @@ package server.api;
 
 
 import commons.Ingredient;
+import commons.dto.IngredientDTO;
+import commons.dto.mappers.IngredientMapper;
 import org.springframework.web.bind.annotation.*;
 import server.database.IngredientRepository;
 
@@ -18,12 +20,14 @@ public class IngredientController {
 
     /**
      * Goes to the repository and saves ingredient
-     * @param ingredient ingredient to save
+     * @param dto dto of ingredient to save
      * @return an ingredient
      */
     @PostMapping("/")
-    public Ingredient addIngredient(@RequestBody Ingredient ingredient) {
-        return ingredientRepo.save(ingredient);
+    public IngredientDTO addIngredient(@RequestBody IngredientDTO dto) {
+        Ingredient entity = IngredientMapper.fromDTO(dto);
+        Ingredient saved =  ingredientRepo.save(entity);
+        return IngredientMapper.toDTO(saved);
     }
 
     /**
@@ -31,7 +35,11 @@ public class IngredientController {
      * @return list of ingredients.
      */
     @GetMapping("/")
-    public List<Ingredient> getAllIngredients() {
-        return ingredientRepo.findAll();
+    public List<IngredientDTO> getAllIngredients() {
+
+        return ingredientRepo.findAll()
+                .stream()
+                .map(IngredientMapper::toDTO)
+                .toList();
     }
 }

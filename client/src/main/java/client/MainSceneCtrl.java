@@ -2,13 +2,14 @@ package client;
 
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import commons.Recipe;
+import commons.dto.RecipeDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public class MainSceneCtrl {
@@ -25,10 +26,10 @@ public class MainSceneCtrl {
     private ListView<String> recipeList;
 
     //Inherits from all recipes.
-    private List<Recipe> filteredRecipes;
+    private List<RecipeDTO> filteredRecipes;
 
     //To stop calling server every time, i get everything once, and then refresh it if it gets messed up.
-    private List<Recipe> allRecipes;
+    private List<RecipeDTO> allRecipes;
 
     @Inject
     public MainSceneCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
@@ -83,11 +84,13 @@ public class MainSceneCtrl {
         filteredRecipes = new ArrayList<>(allRecipes);
     }
 
-    private void render(List<Recipe> recipes) {
+    private void render(List<RecipeDTO> recipes) {
         recipeList.getItems().clear();
-        for (Recipe r : recipes) {
-            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown";
-            recipeList.getItems().add(r.name + "  (by " + creator + ")");
+        for (RecipeDTO recipe : recipes) {
+            String creator = recipe.createdBy.username != null
+                    ? recipe.createdBy.username
+                    : "Unknown";
+            recipeList.getItems().add(recipe.name+ "(by " + creator + ")");
         }
     }
 
@@ -101,8 +104,9 @@ public class MainSceneCtrl {
         // loads recipe names.
         System.out.println("Refreshing recipes with query: " + query);
         String q = query == null ? "" : query.trim().toLowerCase();
-        List<Recipe> recipes = filteredRecipes.stream().filter(x-> x.getName() != null &&
-                                                                            x.getName().toLowerCase().startsWith(q))
+        List<RecipeDTO> recipes = filteredRecipes.stream().
+                filter(x-> x.name != null &&
+                        x.name.toLowerCase().startsWith(q))
                         .toList();
         System.out.println("REFRESHING RECIPES CALLED");
 
@@ -115,23 +119,23 @@ public class MainSceneCtrl {
      * @param query - user's option to sort.
      */
     public void refreshAfterSorting(String query) {
-        List<Recipe> recipes = filteredRecipes;
+        List<RecipeDTO> recipes = new ArrayList<>(filteredRecipes);
         switch (query.toLowerCase()) {
             case "name":
                 System.out.println("Ordering recipes by name");
-                Collections.sort(recipes);
+                recipes.sort(Comparator.comparing(r -> r.name, String.CASE_INSENSITIVE_ORDER));
                 break;
             case "calories increasing":
                 System.out.println("Ordering recipes by calories increasing");
-                Collections.sort(recipes, Recipe.BY_CALORIES_INC);
+                recipes.sort(Comparator.comparingInt(r -> r.calories));
                 break;
             case "calories decreasing":
                 System.out.println("Ordering recipes by calories decreasing");
-                Collections.sort(recipes, Recipe.BY_CALORIES_DESC);
+                recipes.sort(Comparator.comparingInt((RecipeDTO r) -> r.calories).reversed());
                 break;
             case "ingredient count":
                 System.out.println("Ordering recipes by ingredient count");
-                Collections.sort(recipes, Recipe.BY_INGREDIENT_COUNT);
+                recipes.sort(Comparator.comparingInt(r -> r.ingredients.size()));
                 break;
 
             default:
@@ -146,7 +150,8 @@ public class MainSceneCtrl {
 
 
     public void refreshFilterByCalories(Integer min, Integer max) {
-        List<Recipe> recipes = filteredRecipes.stream().filter(x -> x.getCalories() >= min && x.getCalories() <=max ).toList();
+        List<RecipeDTO> recipes = filteredRecipes.stream()
+                .filter(x -> x.calories >= min && x.calories <=max ).toList();
         render(recipes);
     }
 

@@ -3,7 +3,13 @@ package server.api;
 import commons.Ingredient;
 import commons.Recipe;
 import commons.Recipe_Ingredient;
+import commons.dto.CreateRecipeRequest;
+import commons.dto.RecipeDTO;
+import commons.dto.mappers.RecipeMapper;
+import jakarta.transaction.Transactional;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import server.SearchRecipeService;
 import server.database.RecipeRepository;
 import server.database.IngredientRepository;
@@ -35,23 +41,53 @@ public class RecipeController {
      * @return list of recipes in server.
      */
     @GetMapping("/")
-    public List<Recipe> getAllRecipes(@RequestParam(name = "query", required = false) String query) {
-        if(query == null || query.isBlank()) {
-            return recipeRepo.findAll();
+    public List<RecipeDTO> getAllRecipes(@RequestParam(name = "query", required = false) String query) {
+        List<Recipe> recipes;
+
+        if (query == null || query.isBlank()) {
+            recipes = recipeRepo.findAll();
+        } else {
+            recipes = searchService.searchByQuery(query);
         }
-        return searchService.searchByQuery(query);
+
+        return recipes.stream()
+                .map(RecipeMapper::toDTO)
+                .toList();
     }
 
     @PostMapping("/")
-    public Recipe addRecipe(@RequestBody Recipe recipe) {
-        return recipeRepo.save(recipe);
+    public RecipeDTO addRecipe(@RequestBody CreateRecipeRequest request) {
+
+        Recipe recipe = new Recipe();
+        recipe.name = request.name;
+        recipe.steps = request.steps;
+
+        if (request.loginData != null) {
+            recipe.createdBy = request.loginData;
+        }
+        Recipe saved = recipeRepo.save(recipe);
+
+        //This way, client NEVER sees a Recipe Entity, just the DTO
+        //DTO returned immediately gives the Recipe ID
+        return RecipeMapper.toDTO(saved);
     }
 
+    @Transactional
     @PostMapping("/{recipeId}/ingredients")
     public Recipe_Ingredient addIngredientToRecipe(
             @PathVariable long recipeId,
             @RequestBody AddIngredientToRecipeRequest request){
-        Recipe recipe = recipeRepo.findById(recipeId).orElseThrow();
+        System.out.println(">>> addIngredientToRecipe called");
+        System.out.println(">>> recipeId: " + recipeId);
+
+        /**
+         * When assigning ingredients to recipes, recipes need to be SAVED FIRST
+         * in order for them to have a valid id. This should help remind us.
+         */
+        Recipe recipe = recipeRepo.findById(recipeId).
+                orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Recipe Not Found:  " + recipeId
+                ));
         Ingredient ingredient = ingredientRepo.findById(request.ingredientId).orElseThrow();
 
         if (request.amount <= 0) {

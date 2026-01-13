@@ -1,5 +1,6 @@
 package commons;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -20,6 +21,7 @@ public class Recipe_Ingredient {
     public long id;
 
     @ManyToOne(optional = false)
+    @JsonIgnore
     public Recipe recipe;
 
     @ManyToOne(optional = false)

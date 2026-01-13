@@ -1,5 +1,7 @@
 package commons.dto;
 
+import commons.LoginData;
+
 import java.util.List;
 
 // Data Transfer Object for Ingredient
@@ -11,11 +13,13 @@ public class RecipeDTO {
 
     //This should be changed into the actual object instead of strings
     public List<String> cookingTools;
-    public List<IngredientDTO> ingredients;
+    public List<RecipeIngredientDTO> ingredients;
     public List<String> steps;
 
+    public int calories;
+
     // ID of the user who created the recipe (if login is used)
-    public Long createdById;
+    public LoginData createdBy;
 
     /**
      * Empty constructor for JSON serialization.
