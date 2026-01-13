@@ -6,7 +6,6 @@ import com.google.inject.Inject;
 import client.model.RecipeIngredientDraft;
 import commons.dto.IngredientDTO;
 import commons.Unit;
-import commons.dto.IngredientDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
@@ -75,7 +74,21 @@ public class IngredientManagerCtrl {
     @FXML
     public void initialize() {
         System.out.println("ingredient manager initialized!");
+
+        unitChoice.getItems().setAll(Unit.values());
+        unitChoice.setValue(Unit.PCS);
+
+
         refreshIngredients();
+
+        //DTOs should stay as data, and not have a toString
+        ingredientList.setCellFactory(lv -> new ListCell<>() {
+            @Override
+            protected void updateItem(IngredientDTO item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty ||item == null ? null : item.name);
+            }
+        });
 
         ingredientList.setOnMouseClicked(e -> {
             IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
@@ -112,8 +125,8 @@ public class IngredientManagerCtrl {
 
 
     /**
-     * If ingredient is selected lets you click on button and eventually will let you add it to recipe. COULD MAKE DISAPPEARING BUTTON but
-     * I tried to but couldn't figure it out.
+     * If ingredient is selected lets you click on button and eventually will let you add it to recipe.
+     * COULD MAKE DISAPPEARING BUTTON but I tried to but couldn't figure it out.
      * addToRecipeButton.setDisable(true);
      *
      * ingredientList.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
@@ -131,14 +144,19 @@ public class IngredientManagerCtrl {
         int amount;
         try {
             amount = Integer.parseInt(amountField.getText());
+            if (amount <= 0) {
+                notSelected.setText("Amount must be greater than 0!");
+                return;
+            }
         } catch (NumberFormatException e) {
-            notSelected.setText("Please enter a number!");
+            notSelected.setText("Please enter a valid amount!");
             return;
         }
 
         Unit unit = unitChoice.getValue();
         if (unit == null){
             notSelected.setText("Please select a unit!");
+            return;
         }
 
         boolean alreadyAdded = primaryCtrl.currentIngredientsToAdd.stream()
@@ -157,10 +175,10 @@ public class IngredientManagerCtrl {
         primaryCtrl.currentIngredientsToAdd.add(draft);
         primaryCtrl.addRecipeCtrl.refreshIngredientsList();
 
-        System.out.println("Added ingredient "+selected.name);
-        // I believe this should work. I initialized the ingredients to an empty array just in case.
         notSelected.setText("");
         amountField.clear();
+
+        System.out.println("Added ingredient "+selected.name);
     }
 
 }
