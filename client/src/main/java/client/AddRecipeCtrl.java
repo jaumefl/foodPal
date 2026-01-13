@@ -1,19 +1,18 @@
 package client;
 
+import client.model.RecipeIngredientDraft;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import commons.Ingredient;
-import commons.Recipe;
-import commons.Unit;
+import commons.dto.CreateRecipeRequest;
+import commons.dto.RecipeDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import static commons.Unit.PCS;
+//import static commons.Unit.PCS;
 
 public class AddRecipeCtrl {
     private final PrimaryCtrl primaryCtrl;
@@ -26,7 +25,7 @@ public class AddRecipeCtrl {
     private TextArea stepsField;
 
     @FXML
-    private ListView<Ingredient> ingredientsList;
+    private ListView<RecipeIngredientDraft> ingredientsList;
 
     /**
      * A constructor
@@ -57,6 +56,7 @@ public class AddRecipeCtrl {
         primaryCtrl.showIngredientManager();
     }
 
+
     /**
      * A button that saves the recipe onto the server.
      */
@@ -66,67 +66,91 @@ public class AddRecipeCtrl {
         String name = nameField.getText();
         String steps = stepsField.getText();
 
-        if (steps.isBlank()) {
+        if (steps == null || steps.isBlank()) {
             System.out.println("Step field is blank!");
             return;
         }
 
 
-        if (name.isBlank()) {
+        if (name == null ||name.isBlank()) {
             System.out.println("Recipe has no name.");
             return;
         }
 
+        if (primaryCtrl.currentIngredientsToAdd.isEmpty()) {
+            System.out.println("Recipe has no ingredients.");
+            return;
+        }
 
-        Recipe recipe = new Recipe(
-                name,
-                new ArrayList<>(),       // cooking tools empty for now
-                new ArrayList<>(List.of(steps)),
-                primaryCtrl.loggedInUser
-        );
+
+        CreateRecipeRequest request = new CreateRecipeRequest();
+        request.name = nameField.getText();
+        request.steps = List.of(stepsField.getText());
+        request.loginData = primaryCtrl.loggedInUser;
+
 
 
         try {
-            server.addRecipe(recipe);
-            for (var ri : primaryCtrl.currentRecipeToAdd.ingredients) {
+            RecipeDTO savedRecipe = server.addRecipe(request);
+
+            for (RecipeIngredientDraft draft : primaryCtrl.currentIngredientsToAdd) {
                 server.addIngredientToRecipe(
-                        recipe.id,
-                        ri.ingredient.id,
-                        1, //(int) ri.amount
-                        Unit.PCS
-                        //TODO: Since the functionality of adding amount is not yet
-                        // implemented, saving temporary defaults is safer.
+                        savedRecipe.id,
+                        draft.ingredientId,
+                        draft.amount,
+                        draft.unit
+
                 );
             }
-            primaryCtrl.currentRecipeToAdd.ingredients.clear();
+
+            primaryCtrl.currentIngredientsToAdd.clear();
             nameField.clear();
             stepsField.clear();
+            ingredientsList.getItems().clear();
             //Once the recipe has been successfully saved to the server, this
             //draft is no longer valid and should be reset.
 
+
+            primaryCtrl.showMainMenu();
+            primaryCtrl.mainSceneCtrl.bigRefresh();
+
             System.out.println("Recipe saved!");
 
-            primaryCtrl.mainSceneCtrl.refreshRecipes("");
-            primaryCtrl.showMainMenu();
         } catch (Exception e) {
             System.out.println("Error saving recipe: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
+    public void removeIngredient(){
+        System.out.println("remove ingredient");
+        RecipeIngredientDraft selected = ingredientsList.getSelectionModel().getSelectedItem();
+        if (selected == null) System.out.println("Selected ingredient is null!");
+        primaryCtrl.currentIngredientsToAdd.remove(selected);
+        refreshIngredientsList();
+        System.out.println("Removed ingredient!");
+        /**
+         * TODO: I believe that after my change, this only deletes an ingredient from the draft
+         * of a Recipe (so a not saved recipe). When editing recipes, this might need a
+         * change.
+         */
 
+    }
 
     /**
      * opens recipe FXML for the purpose of adding one.
      */
     @FXML
     public void initialize() {
-        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
-                .map(ri -> ri.ingredient).toList());
+//        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
+//                .toList());
+        refreshIngredientsList();
     }
 
     public void refreshIngredientsList() {
-        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
-                .map(ri -> ri.ingredient).toList());
+        ingredientsList.getItems().setAll(primaryCtrl.currentIngredientsToAdd);
+//        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
+//                .toList());
     }
 
 }

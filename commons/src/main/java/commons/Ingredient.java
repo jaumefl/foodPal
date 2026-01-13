@@ -1,6 +1,7 @@
 package commons;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -45,8 +46,9 @@ public class Ingredient {
 
 
     @OneToMany(mappedBy = "ingredient")
+    @JsonIgnore
     public List<Recipe_Ingredient> recipes = new ArrayList<>();
-
+    // Read-only navigation: relationships are managed via Recipe_Ingredient only
 
     public Ingredient() {
     }
@@ -81,6 +83,10 @@ public class Ingredient {
         this.calories=Ingredient.calculateCalories(protein,carbs,fat);
     }
     // after mush confusion you need this so the list view just shows the name.
+
+    public long getId() {
+        return id;
+    }
 
     /**
      * Important for list view to show just the name and not ingreditent@tandomNumbers.

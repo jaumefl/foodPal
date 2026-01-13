@@ -4,6 +4,8 @@ import client.utils.ServerUtils;
 import commons.Recipe;
 
 import com.google.inject.Inject;
+import commons.dto.RecipeDTO;
+
 import java.util.List;
 
 ///Service layer for all Recipe-related operations.
@@ -27,18 +29,18 @@ public class RecipeService {
      * makes it such that all recipes are retrieved (no specific queries)
      * @return A list of all recipes
      */
-    public List<Recipe> getAllRecipes() {
+    public List<RecipeDTO> getAllRecipes() {
         return server.getAllRecipes("");
     }
-
-    /**
-     * Sends a new recipe to the server for creation.
-     * @param recipe The recipe to be added
-     * @return The recipe as stored on the server
-     */
-    public Recipe addRecipe(Recipe recipe) {
-        return server.addRecipe(recipe);
-    }
+//
+//    /**
+//     * Sends a new recipe to the server for creation.
+//     * @param recipe The recipe to be added
+//     * @return The recipe as stored on the server
+//     */
+//    public RecipeDTO addRecipe(Recipe recipe) {
+//        return server.addRecipe(recipe);
+//    }
 
     //In the future it might be useful to add update/delete recipes
     //methods in this class. As we currently have no definition of those

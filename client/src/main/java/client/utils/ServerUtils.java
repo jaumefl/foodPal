@@ -23,11 +23,16 @@ import java.util.Arrays;
 import java.util.List;
 
 
-import commons.*;
+import commons.LoginData;
+import commons.Config;
+import commons.Unit;
 import commons.dto.AddIngredientToRecipeRequest;
-import jakarta.ws.rs.client.Client;
+//import jakarta.ws.rs.client.Client;
+import commons.dto.CreateRecipeRequest;
+import commons.dto.IngredientDTO;
+import commons.dto.RecipeDTO;
 import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
+//import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
 
 import jakarta.ws.rs.ProcessingException;
@@ -165,12 +170,12 @@ public class ServerUtils {
      * @return - returns a list of all the recipes inside the database.
      */
 
-    public List<Recipe> getAllRecipes(String query) {
-        Recipe[] array = ClientBuilder.newClient()
+    public List<RecipeDTO> getAllRecipes(String query) {
+        RecipeDTO[] array = ClientBuilder.newClient()
                 .target(server + "api/recipes/")//check
                 .queryParam("query", query)
                 .request(MediaType.APPLICATION_JSON)
-                .get(Recipe[].class);
+                .get(RecipeDTO[].class);
 
         return Arrays.asList(array);
     }
@@ -178,15 +183,15 @@ public class ServerUtils {
     /**
      * Adds recipe to server database.
      *
-     * @param recipe recipe to request.
+     * @param request recipe to request.
      * @return tells us if it can be added to the server
      */
-    public Recipe addRecipe(Recipe recipe) {
+    public RecipeDTO addRecipe(CreateRecipeRequest request) {
         return ClientBuilder.newClient()
                 .target(server + "api/recipes/")
                 .request(MediaType.APPLICATION_JSON)
-                .post(Entity.json(recipe))
-                .readEntity(Recipe.class);
+                .post(Entity.json(request))
+                .readEntity(RecipeDTO.class);
     }
 
     /**
@@ -195,14 +200,24 @@ public class ServerUtils {
      * @param ingredient to add
      * @return sends a post request that adds recipe to /api/ingredients
      */
-    public Ingredient addIngredient(Ingredient ingredient) {
+    public IngredientDTO addIngredient(IngredientDTO ingredient) {
         return ClientBuilder.newClient()
                 .target(server + "api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(ingredient))
-                .readEntity(Ingredient.class);
+                .readEntity(IngredientDTO.class);
     }
 
+    /**
+     * Removes an ingredient by getting its data through a request using the ingredient's id.
+     * @param ingredientId
+     */
+    public void removeIngredient(long ingredientId) {
+        ClientBuilder.newClient()
+                .target(server + "api/ingredients/" + ingredientId)
+                .request()
+                .delete();
+    }
     /**
      * Adds the usage of ingredients in recipes to the database
      * through server. Does not return anything because we do not
@@ -214,6 +229,7 @@ public class ServerUtils {
      */
     public void addIngredientToRecipe(long recipeId, long ingredientId,
                                       int amount, Unit unit) {
+        System.out.println(">>> Calling addIngredientToRecipe REST endpoint");
         AddIngredientToRecipeRequest request =
                 new AddIngredientToRecipeRequest();
         request.ingredientId = ingredientId;
@@ -221,11 +237,11 @@ public class ServerUtils {
         request.unit = unit;
 
         var response = ClientBuilder.newClient()
-                .target(server + "api/recpes/" + recipeId + "/ingredients")
+                .target(server + "api/recipes/" + recipeId + "/ingredients")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(request)); //Converts DTO into JSON
 
-        if (response.getStatus() >= 200 && response.getStatus() <= 300) {
+        if (response.getStatus() < 200 || response.getStatus() >= 300) {
             throw new RuntimeException(
                     "Add ingredient failed: HTTP " + response.getStatus());
         }
@@ -237,26 +253,31 @@ public class ServerUtils {
      *
      * @return list of ingredients in a database
      */
-    public List<Ingredient> getAllIngredients() {
-        Ingredient[] array = ClientBuilder.newClient()
+    public List<IngredientDTO> getAllIngredients() {
+        IngredientDTO[] array = ClientBuilder.newClient()
                 .target(server + "api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
-                .get(Ingredient[].class);
+                .get(IngredientDTO[].class);
 
         return Arrays.asList(array);
     }
     /**
      * Overwrites a recipe with a new recipe. Basically edits it.
      * @param id id of recipe to edit
-     * @param updated new recipe to override it with
+     * @param request new recipe to override it with
      * @return the recipe.
      */
-    public Recipe updateRecipe(long id, Recipe updated) {
+    public RecipeDTO updateRecipe(long id, CreateRecipeRequest request) {
         return ClientBuilder.newClient()
                 .target(server +"api/recipes/" + id)
                 .request(MediaType.APPLICATION_JSON)
-                .put(Entity.json(updated))
-                .readEntity(Recipe.class);
+                .put(Entity.json(request))
+                .readEntity(RecipeDTO.class);
+        /**
+         * TODO: this method has no usages. When implementing the editing of recipes
+         *         take it into account.
+         */
+
     }
 
     /**

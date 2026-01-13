@@ -1,5 +1,6 @@
 package commons;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -20,6 +21,7 @@ public class Recipe_Ingredient {
     public long id;
 
     @ManyToOne(optional = false)
+    @JsonIgnore
     public Recipe recipe;
 
     @ManyToOne(optional = false)
@@ -30,6 +32,7 @@ public class Recipe_Ingredient {
     @Enumerated(EnumType.STRING)
     public Unit unit;
 
+
     public Recipe_Ingredient() {}
 
     public Recipe_Ingredient(Recipe recipe, Ingredient ingredient, double amount, Unit unit) {
@@ -37,6 +40,10 @@ public class Recipe_Ingredient {
         this.ingredient = ingredient;
         this.amount = amount;
         this.unit = unit;
+    }
+
+    public String toString() {
+        return this.ingredient.toString();
     }
 
 }

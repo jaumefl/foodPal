@@ -4,13 +4,12 @@ import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Config;
-import commons.Recipe;
+import commons.dto.RecipeDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
-
 import java.util.*;
 
 public class MainSceneCtrl {
@@ -30,10 +29,10 @@ public class MainSceneCtrl {
     private ListView<String> recipeList;
 
     //Inherits from all recipes.
-    private List<Recipe> filteredRecipes;
+    private List<RecipeDTO> filteredRecipes;
 
     //To stop calling server every time, i get everything once, and then refresh it if it gets messed up.
-    private List<Recipe> allRecipes;
+    private List<RecipeDTO> allRecipes;
 
     /**
      * Constructs the controller with necessary dependencies.
@@ -91,7 +90,7 @@ public class MainSceneCtrl {
             int selectedIdx = recipeList.getSelectionModel().getSelectedIndex();
             if (selectedIdx < 0) return;
 
-            Recipe selectedRecipe = filteredRecipes.get(selectedIdx);
+            RecipeDTO selectedRecipe = filteredRecipes.get(selectedIdx);
 
             if (e.getClickCount() == 2) {
                 // Double Click: Toggle Favorite
@@ -102,25 +101,6 @@ public class MainSceneCtrl {
                 // TO DO: add popup
             }
         });
-    }
-
-    /**
-     * Saves the recipe on the local favorite list.
-     * @param r as the recipe chosen
-     */
-    private void toggleFavorite(Recipe r) {
-        if (favorites.contains(r.id)) {
-            favorites.remove(r.id);
-            System.out.println("Unstarred: " + r.name);
-        } else {
-            favorites.add(r.id);
-            System.out.println("Starred: " + r.name);
-        }
-        // Save to disk
-        config.favoriteRecipeIds = new ArrayList<>(favorites);
-        configUtils.write(config);
-
-        render(filteredRecipes); // Re-render current view to show star
     }
 
     private boolean favoritesOnlyMode = false;
@@ -150,7 +130,7 @@ public class MainSceneCtrl {
      * so the recipe can be mourned.
      */
     public void refreshAllRecipes() {
-        List<Recipe> listRecipes = server.getAllRecipes("");;
+        List<RecipeDTO> listRecipes = server.getAllRecipes("");;
         checkForDeletedFavorites(listRecipes);
         this.allRecipes = listRecipes;
     }
@@ -160,15 +140,29 @@ public class MainSceneCtrl {
      * to check if any are missing.
      * If they are missing, then they are removed locally
      * and a mourning window pops up.
-     * @param latestServerRecipes the most recent recipes
+     * @param r as the most recent recipes
      */
-    private void checkForDeletedFavorites(List<Recipe> latestServerRecipes) {
+    private void toggleFavorite(RecipeDTO r) {
+        if (favorites.contains(r.id)) {
+            favorites.remove(r.id);
+            System.out.println("Unstarred: " + r.name);
+        } else {
+            favorites.add(r.id);
+            System.out.println("Starred: " + r.name);
+        }
+        config.favoriteRecipeIds = new ArrayList<>(favorites);
+        configUtils.write(config);
+        render(filteredRecipes);
+    }
+
+    private void checkForDeletedFavorites(List<RecipeDTO> latestServerRecipes) {
         if (favorites == null || favorites.isEmpty() || latestServerRecipes == null) {
             return;
         }
         Set<Long> serverIds = latestServerRecipes.stream()
                 .map(r -> r.id)
                 .collect(java.util.stream.Collectors.toSet());
+
         List<Long> missingIds = favorites.stream()
                 .filter(id -> !serverIds.contains(id))
                 .toList();
@@ -198,18 +192,20 @@ public class MainSceneCtrl {
     public void refreshFilteredRecipes() {
         filteredRecipes = new ArrayList<>(allRecipes);
     }
-
     /**
      * Clears and re-adds the recipes, also adding a star
      * if favourite.
      * @param recipes that will be shown
      */
-    private void render(List<Recipe> recipes) {
+    private void render(List<RecipeDTO> recipes) {
         recipeList.getItems().clear();
-        for (Recipe r : recipes) {
+        for (RecipeDTO r : recipes) {
             String star = favorites.contains(r.id) ? "⭐ " : "";
-            String creator = (r.createdBy != null) ? r.createdBy.username : "Unknown";
-            recipeList.getItems().add(star + r.name + "  (by " + creator + ")");
+            String creator = (r.createdBy != null && r.createdBy.username != null)
+                    ? r.createdBy.username
+                    : "Unknown";
+
+            recipeList.getItems().add(star + r.name + " (by " + creator + ")");
         }
     }
 
@@ -222,11 +218,13 @@ public class MainSceneCtrl {
      * @param query filters list by terms (each term is separated by space)
      */
     public void refreshRecipes(String query) {
-        //I removed the filter because it was basically filtering the name of the recipe
-        //which was already filtered, thus breaking the search service
-        List<Recipe> serverRecipes = server.getAllRecipes(query);
+        System.out.println("Refreshing recipes with query: " + query);
+
+        // Get the latest recipes from the server as DTOs
+        List<RecipeDTO> serverRecipes = server.getAllRecipes(query);
 
         if (favoritesOnlyMode) {
+            // Filter the server results by your local favorites list
             filteredRecipes = serverRecipes.stream()
                     .filter(r -> favorites.contains(r.id))
                     .toList();
@@ -234,7 +232,6 @@ public class MainSceneCtrl {
             filteredRecipes = serverRecipes;
         }
 
-        System.out.println("Displaying " + filteredRecipes.size() + " recipes.");
         render(filteredRecipes);
     }
 
@@ -247,23 +244,23 @@ public class MainSceneCtrl {
      * @param query - user's option to sort.
      */
     public void refreshAfterSorting(String query) {
-        List<Recipe> recipes = filteredRecipes;
+        List<RecipeDTO> recipes = new ArrayList<>(filteredRecipes);
         switch (query.toLowerCase()) {
             case "name":
                 System.out.println("Ordering recipes by name");
-                Collections.sort(recipes);
+                recipes.sort(Comparator.comparing(r -> r.name, String.CASE_INSENSITIVE_ORDER));
                 break;
             case "calories increasing":
                 System.out.println("Ordering recipes by calories increasing");
-                Collections.sort(recipes, Recipe.BY_CALORIES_INC);
+                recipes.sort(Comparator.comparingInt(r -> r.calories));
                 break;
             case "calories decreasing":
                 System.out.println("Ordering recipes by calories decreasing");
-                Collections.sort(recipes, Recipe.BY_CALORIES_DESC);
+                recipes.sort(Comparator.comparingInt((RecipeDTO r) -> r.calories).reversed());
                 break;
             case "ingredient count":
                 System.out.println("Ordering recipes by ingredient count");
-                Collections.sort(recipes, Recipe.BY_INGREDIENT_COUNT);
+                recipes.sort(Comparator.comparingInt(r -> r.ingredients.size()));
                 break;
 
             default:
@@ -278,7 +275,8 @@ public class MainSceneCtrl {
 
 
     public void refreshFilterByCalories(Integer min, Integer max) {
-        List<Recipe> recipes = filteredRecipes.stream().filter(x -> x.getCalories() >= min && x.getCalories() <=max ).toList();
+        List<RecipeDTO> recipes = filteredRecipes.stream()
+                .filter(x -> x.calories >= min && x.calories <=max ).toList();
         render(recipes);
     }
 

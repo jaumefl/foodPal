@@ -37,9 +37,9 @@ public class OrderingTest {
         ingredients1.add(first);
         ingredients2.add(second);
         ingredients3.add(third);
-        recipe1 = new Recipe("", null, ingredients1, null, null);
-        recipe2 = new Recipe("", null, ingredients2, null, null);
-        recipe3 = new Recipe("", null, ingredients3, null, null);
+        //recipe1 = new Recipe("", null, ingredients1, null, null);
+        //recipe2 = new Recipe("", null, ingredients2, null, null);
+        //recipe3 = new Recipe("", null, ingredients3, null, null);
         recipes.add(recipe1);
         recipes.add(recipe2);
         recipes.add(recipe3);
