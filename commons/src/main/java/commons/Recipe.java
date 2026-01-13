@@ -1,5 +1,6 @@
 package commons;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
@@ -24,6 +25,8 @@ public class Recipe implements Comparable<Recipe> {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
+
+    @JsonIgnore //TODO: CHANGE
     public List<Recipe_Ingredient> ingredients = new ArrayList<>();
 
     @ManyToOne
@@ -37,6 +40,9 @@ public class Recipe implements Comparable<Recipe> {
 
     public Recipe() {}
 
+    public void removeIngredient(Recipe_Ingredient ingredient) {
+        ingredients.remove(ingredient);
+    }
 
 
     public Recipe(String name,

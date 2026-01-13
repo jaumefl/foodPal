@@ -4,6 +4,8 @@ import client.utils.ServerUtils;
 import commons.Ingredient;
 
 import com.google.inject.Inject;
+import commons.dto.IngredientDTO;
+
 import java.util.List;
 
 public class IngredientService {
@@ -19,7 +21,7 @@ public class IngredientService {
      * Returns all ingredients from the server.
      * @return A list with all the ingredients
      */
-    public List<Ingredient> getAllIngredients() {
+    public List<IngredientDTO> getAllIngredients() {
         return server.getAllIngredients();
     }
 
@@ -28,8 +30,12 @@ public class IngredientService {
      * @param ingredient The ingredient that is added.
      * @return The ingredient as stored on the server, including its generated ID
      */
-    public Ingredient addIngredient(Ingredient ingredient) {
+    public IngredientDTO addIngredient(IngredientDTO ingredient) {
         return server.addIngredient(ingredient);
+    }
+
+    public void removeIngredient(Ingredient ingredient) {
+        server.removeIngredient(ingredient.id);
     }
 
     // In the future it might be useful to add update/delete ingredient
