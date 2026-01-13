@@ -66,14 +66,19 @@ public class AddRecipeCtrl {
         String name = nameField.getText();
         String steps = stepsField.getText();
 
-        if (steps.isBlank()) {
+        if (steps == null || steps.isBlank()) {
             System.out.println("Step field is blank!");
             return;
         }
 
 
-        if (name.isBlank()) {
+        if (name == null ||name.isBlank()) {
             System.out.println("Recipe has no name.");
+            return;
+        }
+
+        if (primaryCtrl.currentIngredientsToAdd.isEmpty()) {
+            System.out.println("Recipe has no ingredients.");
             return;
         }
 
@@ -107,31 +112,13 @@ public class AddRecipeCtrl {
 
 
             primaryCtrl.showMainMenu();
+            primaryCtrl.mainSceneCtrl.bigRefresh();
 
             System.out.println("Recipe saved!");
 
-            primaryCtrl.mainSceneCtrl.bigRefresh();
-
-//            Recipe saved = server.addRecipe(recipe);
-//
-//            System.out.println("Saved recipe ID = " + saved.id);
-//            for (var ri : primaryCtrl.currentRecipeToAdd.ingredients) {
-//                server.addIngredientToRecipe(
-//                        saved.id,
-//                        ri.ingredient.id,
-//                        1, //(int) ri.amount
-//                        Unit.PCS
-//                        //TODO: Since the functionality of adding amount is not yet
-//                        // implemented, saving temporary defaults is safer.
-//                );
-//            }
-//            System.out.println("Saving recipe...");
-//            System.out.println("Draft ingredient count = "
-//                    + primaryCtrl.currentRecipeToAdd.ingredients.size());
-//            primaryCtrl.currentRecipeToAdd.ingredients.clear();
-//
         } catch (Exception e) {
             System.out.println("Error saving recipe: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 

@@ -1,7 +1,6 @@
 package client;
 
 import commons.LoginData;
-import commons.Recipe;
 import commons.dto.RecipeDTO;
 import client.model.RecipeIngredientDraft;
 import javafx.scene.Parent;

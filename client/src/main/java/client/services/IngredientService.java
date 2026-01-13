@@ -25,14 +25,14 @@ public class IngredientService {
         return server.getAllIngredients();
     }
 
-    /**
-     * Adds a new ingredient through the server.
-     * @param ingredient The ingredient that is added.
-     * @return The ingredient as stored on the server, including its generated ID
-     */
-    public Ingredient addIngredient(Ingredient ingredient) {
-        return server.addIngredient(ingredient);
-    }
+//    /**
+//     * Adds a new ingredient through the server.
+//     * @param ingredient The ingredient that is added.
+//     * @return The ingredient as stored on the server, including its generated ID
+//     */
+//    public Ingredient addIngredient(Ingredient ingredient) {
+//        return server.addIngredient(ingredient);
+//    }
 
     public void removeIngredient(Ingredient ingredient) {
         server.removeIngredient(ingredient);

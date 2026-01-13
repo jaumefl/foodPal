@@ -2,7 +2,7 @@ package client;
 
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
-import commons.Ingredient;
+import commons.dto.IngredientDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -83,13 +83,13 @@ public class AddIngredientCtrl {
             return;
         }
         String caloriesText = calorieField.getText();
-        Integer calorie=Ingredient.calculateCalories(protein,carbs,fat);
+        Integer calories = calculateCalories(protein, carbs, fat);
         if(caloriesText.isBlank()) {
-            calorie=0; // later will substitute an equation as mentioned in backlog
+            calories=0; // later will substitute an equation as mentioned in backlog
         }
         else {
             try {
-                calorie = Integer.parseInt(caloriesText);
+                calories = Integer.parseInt(caloriesText);
             } catch (NumberFormatException e) {
                 calorieError.setText("Calories must be a number!");
                 return;
@@ -97,11 +97,22 @@ public class AddIngredientCtrl {
         }
         String locations = locationField.getText();
         String description = descriptionField.getText();
-        Ingredient ingredient=new Ingredient(protein,carbs,fat,
-                hasAllergen,isVegan,isVegetarian,
-                name,description,locations); // due to null checks no int will be null.
+
+        IngredientDTO dto = new IngredientDTO();
+        dto.name = name;
+        dto.protein = protein;
+        dto.carbs = carbs;
+        dto.fat = fat;
+        dto.calories = calories;
+        dto.allergen = hasAllergen;
+        dto.vegan = isVegan;
+        dto.vegetarian = isVegetarian;
+        dto.description = description;
+        dto.locations = locations;
+
+
         try {
-            server.addIngredient(ingredient);
+            server.addIngredient(dto);
             System.out.println("Ingredient saved!");
             primaryCtrl.ingredientManagerCtrl.refreshIngredients();
         } catch (Exception e) {
@@ -144,6 +155,10 @@ public class AddIngredientCtrl {
     @FXML public void goBack(){
         System.out.println("Going back");
         primaryCtrl.showIngredientManager();
+    }
+
+    private static int calculateCalories(int protein, int carbs, int fat) {
+        return protein * 4 + carbs * 4 + fat * 9;
     }
 
 }

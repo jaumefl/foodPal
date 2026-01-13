@@ -20,12 +20,14 @@ public class IngredientController {
 
     /**
      * Goes to the repository and saves ingredient
-     * @param ingredient ingredient to save
+     * @param dto dto of ingredient to save
      * @return an ingredient
      */
     @PostMapping("/")
-    public Ingredient addIngredient(@RequestBody Ingredient ingredient) {
-        return ingredientRepo.save(ingredient);
+    public IngredientDTO addIngredient(@RequestBody IngredientDTO dto) {
+        Ingredient entity = IngredientMapper.fromDTO(dto);
+        Ingredient saved =  ingredientRepo.save(entity);
+        return IngredientMapper.toDTO(saved);
     }
 
     /**

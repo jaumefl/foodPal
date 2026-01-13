@@ -3,7 +3,7 @@ package client;
 import client.utils.ServerUtils;
 import client.utils.RecipePdfExporter;
 import com.google.inject.Inject;
-import commons.Recipe;
+import commons.dto.RecipeDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.FileChooser;
@@ -15,7 +15,7 @@ public class RecipePopupCtrl {
     private final PrimaryCtrl primaryCtrl;
     private final ServerUtils server;
 
-    private Recipe recipe;   // store selected recipe
+    private RecipeDTO recipe;   // store selected recipe
 
     @Inject
     public RecipePopupCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
@@ -28,7 +28,7 @@ public class RecipePopupCtrl {
      *
      * @param recipe the recipe to display
      */
-    public void setRecipe(Recipe recipe) {
+    public void setRecipe(RecipeDTO recipe) {
         this.recipe = recipe;
     }
 

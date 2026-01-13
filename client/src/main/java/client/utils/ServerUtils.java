@@ -198,12 +198,12 @@ public class ServerUtils {
      * @param ingredient to add
      * @return sends a post request that adds recipe to /api/ingredients
      */
-    public Ingredient addIngredient(Ingredient ingredient) {
+    public IngredientDTO addIngredient(IngredientDTO ingredient) {
         return ClientBuilder.newClient()
                 .target(server + "api/ingredients/")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.json(ingredient))
-                .readEntity(Ingredient.class);
+                .readEntity(IngredientDTO.class);
     }
 
     /**
