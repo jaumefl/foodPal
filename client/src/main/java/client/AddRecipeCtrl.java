@@ -132,7 +132,7 @@ public class AddRecipeCtrl {
         /**
          * TODO: I believe that after my change, this only deletes an ingredient from the draft
          * of a Recipe (so a not saved recipe). When editing recipes, this might need a
-         * change
+         * change.
          */
 
     }

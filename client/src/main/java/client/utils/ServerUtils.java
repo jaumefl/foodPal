@@ -23,7 +23,9 @@ import java.util.Arrays;
 import java.util.List;
 
 
-import commons.*;
+import commons.LoginData;
+import commons.Config;
+import commons.Unit;
 import commons.dto.AddIngredientToRecipeRequest;
 //import jakarta.ws.rs.client.Client;
 import commons.dto.CreateRecipeRequest;
@@ -208,11 +210,11 @@ public class ServerUtils {
 
     /**
      * Removes an ingredient by getting its data through a request using the ingredient's id.
-     * @param ingredient
+     * @param ingredientId
      */
-    public void removeIngredient(Ingredient ingredient) {
+    public void removeIngredient(long ingredientId) {
         ClientBuilder.newClient()
-                .target(server + "api/ingredients/" + ingredient.getId())
+                .target(server + "api/ingredients/" + ingredientId)
                 .request()
                 .delete();
     }
@@ -262,15 +264,20 @@ public class ServerUtils {
     /**
      * Overwrites a recipe with a new recipe. Basically edits it.
      * @param id id of recipe to edit
-     * @param updated new recipe to override it with
+     * @param request new recipe to override it with
      * @return the recipe.
      */
-    public Recipe updateRecipe(long id, Recipe updated) {
+    public RecipeDTO updateRecipe(long id, CreateRecipeRequest request) {
         return ClientBuilder.newClient()
                 .target(server +"api/recipes/" + id)
                 .request(MediaType.APPLICATION_JSON)
-                .put(Entity.json(updated))
-                .readEntity(Recipe.class);
+                .put(Entity.json(request))
+                .readEntity(RecipeDTO.class);
+        /**
+         * TODO: this method has no usages. When implementing the editing of recipes
+         *         take it into account.
+         */
+
     }
 
     /**
