@@ -1,21 +1,24 @@
 package client;
 
+import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
+import commons.Config;
 import commons.dto.RecipeDTO;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
+import javafx.scene.input.KeyCode;
+import java.util.*;
 
 public class MainSceneCtrl {
 
     private final PrimaryCtrl primaryCtrl;
     private final ServerUtils server;
+    private Set<Long> favorites;
+    private ConfigUtils configUtils;
+    private Config config;
 
     //Field for recipe search
     @FXML
@@ -31,10 +34,17 @@ public class MainSceneCtrl {
     //To stop calling server every time, i get everything once, and then refresh it if it gets messed up.
     private List<RecipeDTO> allRecipes;
 
+    /**
+     * Constructs the controller with necessary dependencies.
+     * @param primaryCtrl as the main controller.
+     * @param server for server-side API communication.
+     * @param configUtils to manage local client configuration.
+     */
     @Inject
-    public MainSceneCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
+    public MainSceneCtrl(PrimaryCtrl primaryCtrl, ServerUtils server, ConfigUtils configUtils) {
         this.server = server;
         this.primaryCtrl = primaryCtrl;
+        this.configUtils = configUtils;
     }
 
 
@@ -46,11 +56,28 @@ public class MainSceneCtrl {
 
 
     /**
-     * Initializes the list view in the fxml files and details what happens when one clicks on recipe.
+     * Initializes the list view in the fxml files.
+     * It now has different click behaviour:
+     * Once click: Recipe Popup
+     * Two clicks: Toggle Favorite
      */
     @FXML
     public void initialize() {
         System.out.println("MainSceneCtrl initialized!");
+
+        this.config = configUtils.read();
+        if (config.favoriteRecipeIds == null) {
+            config.favoriteRecipeIds = new ArrayList<>();
+        }
+        this.favorites = new HashSet<>(config.favoriteRecipeIds);
+
+        //Use the esc button to clear search
+        searchField.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ESCAPE) {
+                searchField.clear();
+                refreshRecipes("");
+            }
+        });
 
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             refreshRecipes(newValue);
@@ -58,64 +85,162 @@ public class MainSceneCtrl {
         refreshAllRecipes();
         refreshFilteredRecipes();
         render(filteredRecipes);
-        // Open popup when selecting a recipe
+
         recipeList.setOnMouseClicked(e -> {
-            String selected = recipeList.getSelectionModel().getSelectedItem();
-            if (selected != null) {
-                System.out.println("Clicked recipe: " + selected);
-                // TODO: open popup
+            int selectedIdx = recipeList.getSelectionModel().getSelectedIndex();
+            if (selectedIdx < 0) return;
+
+            RecipeDTO selectedRecipe = filteredRecipes.get(selectedIdx);
+
+            if (e.getClickCount() == 2) {
+                // Double Click: Toggle Favorite
+                toggleFavorite(selectedRecipe);
+            } else {
+                //One Click: Popup recipe
+                System.out.println("Clicked recipe: " + selectedRecipe.name);
+                // TO DO: add popup
             }
         });
     }
 
+    private boolean favoritesOnlyMode = false;
 
+    /**
+     * Makes it such that you can only
+     * see favourite recipes or all.
+     */
+    @FXML
+    public void toggleFavoritesFilter() {
+        favoritesOnlyMode = !favoritesOnlyMode;
+        refreshRecipes(searchField.getText());
+    }
+
+    /**
+     * Performs a complete synchronization
+     * of the latest data.
+     */
     public void bigRefresh() {
         refreshAllRecipes();
         refreshFilteredRecipes();
         render(filteredRecipes);
     }
 
-
+    /**
+     * Refreshes all recipes but also checks for deletions
+     * so the recipe can be mourned.
+     */
     public void refreshAllRecipes() {
-        allRecipes = server.getAllRecipes("");
+        List<RecipeDTO> listRecipes = server.getAllRecipes("");;
+        checkForDeletedFavorites(listRecipes);
+        this.allRecipes = listRecipes;
+    }
+
+    /**
+     * Compares local favorites to a server list
+     * to check if any are missing.
+     * If they are missing, then they are removed locally
+     * and a mourning window pops up.
+     * @param r as the most recent recipes
+     */
+    private void toggleFavorite(RecipeDTO r) {
+        if (favorites.contains(r.id)) {
+            favorites.remove(r.id);
+            System.out.println("Unstarred: " + r.name);
+        } else {
+            favorites.add(r.id);
+            System.out.println("Starred: " + r.name);
+        }
+        config.favoriteRecipeIds = new ArrayList<>(favorites);
+        configUtils.write(config);
+        render(filteredRecipes);
+    }
+
+    private void checkForDeletedFavorites(List<RecipeDTO> latestServerRecipes) {
+        if (favorites == null || favorites.isEmpty() || latestServerRecipes == null) {
+            return;
+        }
+        Set<Long> serverIds = latestServerRecipes.stream()
+                .map(r -> r.id)
+                .collect(java.util.stream.Collectors.toSet());
+
+        List<Long> missingIds = favorites.stream()
+                .filter(id -> !serverIds.contains(id))
+                .toList();
+
+        if (!missingIds.isEmpty()) {
+            favorites.removeAll(missingIds);
+            config.favoriteRecipeIds = new ArrayList<>(favorites);
+            configUtils.write(config);
+            showMourningAlert(missingIds.size());
+        }
+    }
+
+    /**
+     * Displays a window to the user
+     * to mourn a lost recipe.
+     * @param count of recipes lost.
+     */
+    private void showMourningAlert(int count) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Mourning");
+        alert.setHeaderText("A favorite recipe was deleted");
+        alert.setContentText(count + "recipes were deleted. They " +
+                "have been removed from your local favorites.");
+        alert.showAndWait();
     }
 
     public void refreshFilteredRecipes() {
         filteredRecipes = new ArrayList<>(allRecipes);
     }
-
+    /**
+     * Clears and re-adds the recipes, also adding a star
+     * if favourite.
+     * @param recipes that will be shown
+     */
     private void render(List<RecipeDTO> recipes) {
         recipeList.getItems().clear();
-        for (RecipeDTO recipe : recipes) {
-            String creator = recipe.createdBy.username != null
-                    ? recipe.createdBy.username
+        for (RecipeDTO r : recipes) {
+            String star = favorites.contains(r.id) ? "⭐ " : "";
+            String creator = (r.createdBy != null && r.createdBy.username != null)
+                    ? r.createdBy.username
                     : "Unknown";
-            recipeList.getItems().add(recipe.name+ "(by " + creator + ")");
+
+            recipeList.getItems().add(star + r.name + " (by " + creator + ")");
         }
     }
 
 
     /**
      * Refreshes recipes each time a new one is added.
-     *
+     * The recipes are also filtered.
+     * Now checks if we are in favorite mode, if we are,
+     * then it filters by the config fav list.
      * @param query filters list by terms (each term is separated by space)
      */
     public void refreshRecipes(String query) {
-        // loads recipe names.
         System.out.println("Refreshing recipes with query: " + query);
-        String q = query == null ? "" : query.trim().toLowerCase();
-        List<RecipeDTO> recipes = filteredRecipes.stream().
-                filter(x-> x.name != null &&
-                        x.name.toLowerCase().startsWith(q))
-                        .toList();
-        System.out.println("REFRESHING RECIPES CALLED");
 
-        render(recipes);
+        // Get the latest recipes from the server as DTOs
+        List<RecipeDTO> serverRecipes = server.getAllRecipes(query);
+
+        if (favoritesOnlyMode) {
+            // Filter the server results by your local favorites list
+            filteredRecipes = serverRecipes.stream()
+                    .filter(r -> favorites.contains(r.id))
+                    .toList();
+        } else {
+            filteredRecipes = serverRecipes;
+        }
+
+        render(filteredRecipes);
     }
 
     /**
      * Sort the lists by what the user chooses
-     *
+     * This is based on:
+     * - name
+     * - calories
+     * - ingredient count
      * @param query - user's option to sort.
      */
     public void refreshAfterSorting(String query) {

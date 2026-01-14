@@ -13,7 +13,7 @@
             <Button mnemonicParsing="false" onAction="#goToUserManagement" text="Manage your acount" />
              <Button mnemonicParsing="false" onAction="#Filter" text="Filter" />
             <Button mnemonicParsing="false" onAction="#AddRecipe" text="AddRecipe" />
-            <Button mnemonicParsing="false" text="Seach for recipes" />
+             <Button mnemonicParsing="false" onAction="#toggleFavoritesFilter" text="⭐ Favorites" />
             <Button mnemonicParsing="false" onAction="#Order" text="Order" />
             <TextField fx:id="searchField" promptText="Search Recipes" />
          </children>
