@@ -16,6 +16,7 @@
 package client;
 
 import client.utils.ConfigUtils;
+import client.utils.ServerUtils;
 import com.google.inject.Binder;
 import com.google.inject.Module;
 import com.google.inject.Scopes;
@@ -24,9 +25,22 @@ public class MyModule implements Module {
 
     @Override
     public void configure(Binder binder) {
+        //Core utilities
+        binder.bind(ConfigUtils.class).in(Scopes.SINGLETON);
+        binder.bind(ServerUtils.class).in(Scopes.SINGLETON);
+
+        //Controllers
         binder.bind(PrimaryCtrl.class).in(Scopes.SINGLETON );
         binder.bind(LoginCtrl.class).in(Scopes.SINGLETON);
         binder.bind(MainSceneCtrl.class).in(Scopes.SINGLETON);
-        binder.bind(ConfigUtils.class).in(Scopes.SINGLETON);
+        binder.bind(SignUpCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(UserManagementCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(RecipePopupCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(AddRecipeCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(IngredientManagerCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(AddIngredientCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(OrderCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(FilterCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(ShoppingListCtrl.class).in(Scopes.SINGLETON);
     }
 }
