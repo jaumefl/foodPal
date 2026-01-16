@@ -46,9 +46,6 @@ public class MainSceneCtrl {
     @FXML
     private TextField searchField;
 
-    @FXML
-    private Label downloadFailedLabel;
-
     //Inherits from all recipes.
     private List<RecipeDTO> filteredRecipes;
 
@@ -119,8 +116,6 @@ public class MainSceneCtrl {
             if (selectedIdx < 0) return;
 
             RecipeDTO selectedRecipe = filteredRecipes.get(selectedIdx);
-
-            downloadService.setRecipe(selectedRecipe);
 
             if (e.getClickCount() == 2) {
                 // Double Click: Toggle Favorite
@@ -261,6 +256,9 @@ public class MainSceneCtrl {
      * @param recipe that will get displayed
      */
     private void showRecipeDetails(RecipeDTO recipe) {
+        //Used for downloading recipes
+        downloadService.setRecipe(recipe);
+
         //title
         recipeTitleLabel.setText(recipe.name);
 
@@ -371,19 +369,20 @@ public class MainSceneCtrl {
         System.out.println("Ordering the list of recipes.");
         primaryCtrl.showOrder();
     }
+
     @FXML
-    public void Filter(){
+    public void Filter() {
         System.out.println("Filtering recipes");
         primaryCtrl.showFilter();
     }
 
     @FXML
-    public void downloadRecipe(){
-        downloadFailedLabel.setVisible(false);
-        System.out.println(downloadService.getRecipeContents());
+    public void downloadRecipe() {
+        System.out.println("Downloading Recipe:\n" + downloadService.getRecipeContents());
 
         if(downloadService.getRecipeContents() == null){
-            downloadFailedLabel.setVisible(true);
+            System.out.println("This can theoretically never happen, " +
+                    "but if it does, you somehow selected a recipe that doesn't exist");
             return;
         }
 
@@ -419,13 +418,11 @@ public class MainSceneCtrl {
             }catch(IOException e){
                 System.out.println("Error when selecting file");
                 e.printStackTrace();
-                downloadFailedLabel.setVisible(true);
             }
         }
     }
 
     public void clearDownloadRecipeData(){
-        downloadFailedLabel.setVisible(false);
         downloadService.clearRecipe();
     }
 
