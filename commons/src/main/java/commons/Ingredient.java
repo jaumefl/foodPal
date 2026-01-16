@@ -24,20 +24,16 @@ public class Ingredient {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Ingredient that = (Ingredient) o;
-        return allergen == that.allergen && vegetarian == that.vegetarian && vegan == that.vegan
-                && Objects.equals(name, that.name) && Objects.equals(protein, that.protein)
+        return Objects.equals(name, that.name) && Objects.equals(protein, that.protein)
                 && Objects.equals(fat, that.fat) && Objects.equals(calories, that.calories)
                 && Objects.equals(carbs, that.carbs);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, protein, allergen, vegetarian, vegan, fat, calories, carbs);
+        return Objects.hash(name, protein, fat, calories, carbs);
     }
 
-    public boolean allergen;
-    public boolean vegetarian;
-    public boolean vegan;
     public Integer fat;
     public Integer calories;
     public Integer carbs;
@@ -69,15 +65,11 @@ public class Ingredient {
 
 
     public Ingredient(Integer protein, Integer carbs, Integer fat,
-                      boolean allergen, boolean vegan, boolean vegetarian,
                       String name, String description,String locations) {
-        this.allergen = allergen;
         this.fat = fat;
         this.carbs = carbs;
         this.name = name;
         this.protein = protein;
-        this.vegan = vegan;
-        this.vegetarian = vegetarian;
         this.description=description;
         this.locations=locations;
         this.calories=Ingredient.calculateCalories(protein,carbs,fat);

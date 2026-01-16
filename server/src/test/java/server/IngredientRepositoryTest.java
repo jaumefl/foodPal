@@ -21,8 +21,7 @@ public class IngredientRepositoryTest {
 
     @Test
     void testSaveandFindIngredient(){
-        Ingredient carrot = new Ingredient(1, 5, 5, false,
-                true, true, "Carrot", "Vegetable present in many dishes",
+        Ingredient carrot = new Ingredient(1, 5, 5, "Carrot", "Vegetable present in many dishes",
                 "Grocery store");
 
         Ingredient saved = repository.save(carrot);
@@ -38,15 +37,13 @@ public class IngredientRepositoryTest {
         assertEquals("Carrot", foundIngredient.name);
         assertEquals("Vegetable present in many dishes", foundIngredient.description);
         assertEquals("Grocery store", foundIngredient.locations);
-        assertTrue(foundIngredient.vegan);
-        assertTrue(foundIngredient.vegetarian);
     }
 
     @Test
     void testFindAll() {
-        Ingredient a = new Ingredient(1, 5, 5, false,true,true,
+        Ingredient a = new Ingredient(1, 5, 5,
                 "Carrot","Veggie","Store");
-        Ingredient b = new Ingredient(3,2,1,false,true,true,
+        Ingredient b = new Ingredient(3,2,1,
                 "Lentils","Legumes","Market");
 
         repository.save(a);

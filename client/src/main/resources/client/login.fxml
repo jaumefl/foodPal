@@ -1,24 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.LoginCtrl">
-   <children>
-      <Label layoutX="243.0" layoutY="72.0" text="Login user then pass" />
-      <TextField fx:id="usernameField" layoutX="228.0" layoutY="146.0" />
-      <Button fx:id="loginButton" layoutX="259.0" layoutY="251.0" mnemonicParsing="false" onAction="#login" text="Click to login" />
-      <Button fx:id="signUp" layoutX="227.0" layoutY="302.0" mnemonicParsing="false" onAction="#showSignUp" text="Haven't logged in? Sign up!" />
-      <PasswordField fx:id="passwordField" layoutX="229.0" layoutY="200.0" />
-      <Button layoutX="234.0" layoutY="356.0" mnemonicParsing="false" text="Forgot password? TODO" />
-      <AnchorPane layoutX="380.0" layoutY="14.0" prefHeight="42.0" prefWidth="200.0">
-         <children>
-            <Label fx:id="invalidServerField" layoutX="9.0" layoutY="5.0" text="Please input a valid server address" textFill="RED" visible="false" />
-            <TextField fx:id="serverAddressField" layoutX="25.0" layoutY="23.0" onAction="#updateServerAddress" promptText="Please input a Server address" text="http://localhost:8080/" />
-         </children>
-      </AnchorPane>
-   </children>
+<AnchorPane prefHeight="400.0" prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="client.LoginCtrl">
+
+    <children>
+        <VBox alignment="CENTER" spacing="16.0"
+              AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+
+            <VBox spacing="14.0" maxWidth="340.0">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="LOGIN">
+                    <style>
+                        -fx-font-size: 18px;
+                        -fx-font-weight: bold;
+                    </style>
+                </Label>
+                <VBox spacing="6.0">
+                    <Label text="Username"/>
+                    <TextField fx:id="usernameField" promptText="Enter username" prefHeight="30.0"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Password"/>
+                    <PasswordField fx:id="passwordField" promptText="Enter password" prefHeight="30.0"/>
+                </VBox>
+
+                <VBox spacing="10.0">
+                    <Button fx:id="loginButton"
+                            text="Log in"
+                            onAction="#login"
+                            maxWidth="1.7976931348623157E308"
+                            prefHeight="34.0"/>
+
+                    <Button fx:id="signUp"
+                            text="Sign up"
+                            onAction="#showSignUp"
+                            maxWidth="1.7976931348623157E308"
+                            prefHeight="34.0"/>
+                </VBox>
+                <Region prefHeight="4.0"/>
+            </VBox>
+        </VBox>
+    </children>
 </AnchorPane>
