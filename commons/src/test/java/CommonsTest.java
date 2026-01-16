@@ -54,4 +54,19 @@ class CommonsTest {
 
         assertEquals("Salad", recipes.get(0).name);
     }
+
+    @Test
+    void testRecipeTotalNutritionalValues() {
+        Ingredient beef = new Ingredient(26, 0, 15, "Beef", "Meat");
+        Ingredient butter = new Ingredient(1, 0, 81, "Butter", "Fat");
+
+        Recipe steak = new Recipe("Steak", null, null, null);
+        steak.ingredients.add(new Recipe_Ingredient(steak, beef, 200.0, null));
+        steak.ingredients.add(new Recipe_Ingredient(steak, butter, 20.0, null));
+
+        assertEquals(27, steak.totalProtein());
+        assertEquals(96, steak.totalFat());
+        int expectedKcal = beef.calories + butter.calories;
+        assertEquals(expectedKcal, steak.getCalories());
+    }
 }
