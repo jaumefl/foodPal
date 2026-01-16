@@ -38,7 +38,6 @@ public class Ingredient {
     public Integer calories;
     public Integer carbs;
     public String description;
-    public String locations;
 
 
     @OneToMany(mappedBy = "ingredient")
@@ -65,13 +64,12 @@ public class Ingredient {
 
 
     public Ingredient(Integer protein, Integer carbs, Integer fat,
-                      String name, String description,String locations) {
+                      String name, String description) {
         this.fat = fat;
         this.carbs = carbs;
         this.name = name;
         this.protein = protein;
         this.description=description;
-        this.locations=locations;
         this.calories=Ingredient.calculateCalories(protein,carbs,fat);
     }
     // after mush confusion you need this so the list view just shows the name.

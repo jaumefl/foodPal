@@ -23,8 +23,7 @@ public class AddIngredientCtrl {
     private TextField fatField;
     @FXML
     private TextField carbsField;
-    @FXML
-    private TextField locationField;
+
     @FXML
     private TextArea descriptionField;
 
@@ -84,7 +83,6 @@ public class AddIngredientCtrl {
                 return;
             }
         }
-        String locations = locationField.getText();
         String description = descriptionField.getText();
 
         IngredientDTO dto = new IngredientDTO();
@@ -94,7 +92,6 @@ public class AddIngredientCtrl {
         dto.fat = fat;
         dto.calories = calories;
         dto.description = description;
-        dto.locations = locations;
 
 
         try {

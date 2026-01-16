@@ -64,7 +64,6 @@
                         <Label fx:id="fatLabel" text="—"/>
                         <Label fx:id="carbsLabel" text="—"/>
                         <Label fx:id="descriptionLabel" text="—" wrapText="true"/>
-                        <Label fx:id="locationLabel" text="—" wrapText="true"/>
                     </VBox>
 
                     <Region VBox.vgrow="ALWAYS"/>
