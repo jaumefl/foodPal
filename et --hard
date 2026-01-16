@@ -1,0 +1,91 @@
+[33m402eb6a[m[33m ([m[1;36mHEAD[m[33m)[m HEAD@{0}: rebase (continue): changed config fields to public
+[33mf965b8c[m HEAD@{1}: rebase (pick): added tests for commons(DTO excluded, 75% coverage)
+[33m8c64966[m HEAD@{2}: rebase (continue): refactored code for commons, added private fields for user config
+[33m95719f6[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{3}: rebase (start): checkout main
+[33m7e8d06a[m[33m ([m[1;31morigin/refactorCommons[m[33m, [m[1;32mrefactorCommons[m[33m)[m HEAD@{4}: checkout: moving from refactorCommons to 7e8d06a8f8ee474cb552833f1e30e2b6ecf1b484
+[33m7e8d06a[m[33m ([m[1;31morigin/refactorCommons[m[33m, [m[1;32mrefactorCommons[m[33m)[m HEAD@{5}: rebase (abort): returning to refs/heads/refactorCommons
+[33m95719f6[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{6}: rebase (start): checkout main
+[33m7e8d06a[m[33m ([m[1;31morigin/refactorCommons[m[33m, [m[1;32mrefactorCommons[m[33m)[m HEAD@{7}: commit: changed config fields to public
+[33m8374531[m HEAD@{8}: checkout: moving from 83745311573ee126ec0f18452e87ccdfdf248d8f to refactorCommons
+[33m8374531[m HEAD@{9}: reset: moving to HEAD~1
+[33m4bcf05c[m HEAD@{10}: commit: changed config fields to public
+[33m8374531[m HEAD@{11}: checkout: moving from languageSetup to 83745311573ee126ec0f18452e87ccdfdf248d8f
+[33m767cc05[m[33m ([m[1;31morigin/languageSetup[m[33m, [m[1;32mlanguageSetup[m[33m)[m HEAD@{12}: commit: added refreshing, language toggle and connection to config and favorite highlighting
+[33m95719f6[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{13}: reset: moving to HEAD
+[33m95719f6[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{14}: checkout: moving from main to languageSetup
+[33m95719f6[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{15}: pull origin main: Fast-forward
+[33m8ad59fd[m[33m ([m[1;32mrecipePopup[m[33m)[m HEAD@{16}: checkout: moving from mainPopup to main
+[33m3b97eab[m[33m ([m[1;31morigin/mainPopup[m[33m, [m[1;32mmainPopup[m[33m)[m HEAD@{17}: commit: added popup in mainscene, added placeholder buttons
+[33m8ad59fd[m[33m ([m[1;32mrecipePopup[m[33m)[m HEAD@{18}: checkout: moving from main to mainPopup
+[33m8ad59fd[m[33m ([m[1;32mrecipePopup[m[33m)[m HEAD@{19}: reset: moving to HEAD
+[33m8ad59fd[m[33m ([m[1;32mrecipePopup[m[33m)[m HEAD@{20}: reset: moving to HEAD~1
+[33md12146f[m HEAD@{21}: commit: added popup, included all button templates, none work
+[33m8ad59fd[m[33m ([m[1;32mrecipePopup[m[33m)[m HEAD@{22}: pull origin main: Fast-forward
+[33m5af2c6b[m[33m ([m[1;32mmainAndPopup[m[33m, [m[1;32mbasicReq[m[33m)[m HEAD@{23}: checkout: moving from a01a5d85287819c91a54b4bdf60ef23e386336af to main
+[33ma01a5d8[m HEAD@{24}: checkout: moving from 47b074a2fbc4ad28978f05d0604196cbdab179e4 to a01a5d85287819c91a54b4bdf60ef23e386336af
+[33m47b074a[m HEAD@{25}: checkout: moving from basicReq to 47b074a2fbc4ad28978f05d0604196cbdab179e4
+[33m5af2c6b[m[33m ([m[1;32mmainAndPopup[m[33m, [m[1;32mbasicReq[m[33m)[m HEAD@{26}: reset: moving to HEAD
+[33m5af2c6b[m[33m ([m[1;32mmainAndPopup[m[33m, [m[1;32mbasicReq[m[33m)[m HEAD@{27}: checkout: moving from main to basicReq
+[33m5af2c6b[m[33m ([m[1;32mmainAndPopup[m[33m, [m[1;32mbasicReq[m[33m)[m HEAD@{28}: checkout: moving from main to main
+[33m5af2c6b[m[33m ([m[1;32mmainAndPopup[m[33m, [m[1;32mbasicReq[m[33m)[m HEAD@{29}: checkout: moving from mainAndPopup to main
+[33m5af2c6b[m[33m ([m[1;32mmainAndPopup[m[33m, [m[1;32mbasicReq[m[33m)[m HEAD@{30}: checkout: moving from main to mainAndPopup
+[33m5af2c6b[m[33m ([m[1;32mmainAndPopup[m[33m, [m[1;32mbasicReq[m[33m)[m HEAD@{31}: checkout: moving from ac82ff2bd20fe6691e92ade9223afc1a96d7eee2 to main
+[33mac82ff2[m[33m ([m[1;31morigin/popup[m[33m)[m HEAD@{32}: checkout: moving from main to ac82ff2bd20fe6691e92ade9223afc1a96d7eee2
+[33m5af2c6b[m[33m ([m[1;32mmainAndPopup[m[33m, [m[1;32mbasicReq[m[33m)[m HEAD@{33}: checkout: moving from 5f261436c0a0ade5bf8c22a63e851a377e87ea3b to main
+[33m5f26143[m[33m ([m[1;31morigin/fixUiRefactoring[m[33m)[m HEAD@{34}: checkout: moving from main to 5f261436c0a0ade5bf8c22a63e851a377e87ea3b
+[33m5af2c6b[m[33m ([m[1;32mmainAndPopup[m[33m, [m[1;32mbasicReq[m[33m)[m HEAD@{35}: pull: Fast-forward
+[33m17d2adc[m HEAD@{36}: checkout: moving from 454a65c15a40f26a0a79860103f98e740ac5c7fb to main
+[33m454a65c[m[33m ([m[1;31morigin/DownloadRecipeBranch[m[33m)[m HEAD@{37}: checkout: moving from main to 454a65c15a40f26a0a79860103f98e740ac5c7fb
+[33m17d2adc[m HEAD@{38}: pull origin main: Fast-forward
+[33m9915c93[m HEAD@{39}: checkout: moving from fixDI to main
+[33m9d9da45[m[33m ([m[1;31morigin/fixDI[m[33m, [m[1;32mfixDI[m[33m)[m HEAD@{40}: commit (merge): Resolved conflicts
+[33m9d2eea9[m HEAD@{41}: checkout: moving from FixDI to fixDI
+[33m9d2eea9[m HEAD@{42}: checkout: moving from main to FixDI
+[33m9915c93[m HEAD@{43}: checkout: moving from favoriteRecipe to main
+[33m69819ab[m[33m ([m[1;31morigin/favoriteRecipe[m[33m, [m[1;32mfavoriteRecipe[m[33m)[m HEAD@{44}: commit (merge): Fixed merge conflict
+[33m8bb9d7b[m HEAD@{45}: checkout: moving from main to favoriteRecipe
+[33m9915c93[m HEAD@{46}: pull origin main: Fast-forward
+[33m801af1e[m HEAD@{47}: checkout: moving from favoriteRecipe to main
+[33m8bb9d7b[m HEAD@{48}: checkout: moving from main to favoriteRecipe
+[33m801af1e[m HEAD@{49}: checkout: moving from favoriteRecipe to main
+[33m8bb9d7b[m HEAD@{50}: commit: added a mourning message
+[33mdd06603[m HEAD@{51}: commit: final javadoc additions for mainscenectrl
+[33me7044b7[m HEAD@{52}: commit: added javadoc to modifications
+[33m42a5913[m HEAD@{53}: commit: added favourite functionality, tied to config local file
+[33m801af1e[m HEAD@{54}: checkout: moving from main to favoriteRecipe
+[33m801af1e[m HEAD@{55}: checkout: moving from fixDI to main
+[33m9d2eea9[m HEAD@{56}: commit: made everything dependant on Guice, fixed static block, tied javafx to guice via myfxml
+[33m801af1e[m HEAD@{57}: checkout: moving from main to fixDI
+[33m801af1e[m HEAD@{58}: checkout: moving from main to main
+[33m801af1e[m HEAD@{59}: checkout: moving from main to main
+[33m801af1e[m HEAD@{60}: pull: Fast-forward
+[33m84023a7[m HEAD@{61}: checkout: moving from 87dd2606cc00a8d1014f3457e970634de583328e to main
+[33m87dd260[m[33m ([m[1;31morigin/recipe-ingredient-endpoint[m[33m)[m HEAD@{62}: checkout: moving from main to 87dd2606cc00a8d1014f3457e970634de583328e
+[33m84023a7[m HEAD@{63}: checkout: moving from main to main
+[33m84023a7[m HEAD@{64}: pull: Fast-forward
+[33ma7d5094[m HEAD@{65}: checkout: moving from main to main
+[33ma7d5094[m HEAD@{66}: checkout: moving from a232de8277e4aef2e928cf4288056ff08b13be7a to main
+[33ma232de8[m[33m ([m[1;31morigin/addrecipe[m[33m)[m HEAD@{67}: checkout: moving from 813e5bd17da3970599ffb3b0c2a6d9d32e79a592 to a232de8277e4aef2e928cf4288056ff08b13be7a
+[33m813e5bd[m HEAD@{68}: checkout: moving from main to 813e5bd1
+[33ma7d5094[m HEAD@{69}: pull: Fast-forward
+[33mb07ce7b[m HEAD@{70}: checkout: moving from springTests to main
+[33m67d497a[m[33m ([m[1;31morigin/springTests[m[33m, [m[1;32mspringTests[m[33m)[m HEAD@{71}: commit: added search service tests now that mockito works
+[33mb07ce7b[m HEAD@{72}: checkout: moving from main to springTests
+[33mb07ce7b[m HEAD@{73}: pull: Fast-forward
+[33m667e7f2[m HEAD@{74}: checkout: moving from 64b077734fb17a354aeb2cd115bfc9d6c09bfe4d to main
+[33m64b0777[m[33m ([m[1;31morigin/fixOrdering[m[33m)[m HEAD@{75}: checkout: moving from splitPipeline to 64b077734fb17a354aeb2cd115bfc9d6c09bfe4d
+[33mb290c42[m[33m ([m[1;31morigin/splitPipeline[m[33m, [m[1;32msplitPipeline[m[33m)[m HEAD@{76}: commit: fixed small explanation issues
+[33m062e172[m HEAD@{77}: checkout: moving from main to splitPipeline
+[33m667e7f2[m HEAD@{78}: checkout: moving from splitPipeline to main
+[33m062e172[m HEAD@{79}: commit: split the pipeline into two stages, that way tests with dependencies can be executed
+[33m667e7f2[m HEAD@{80}: checkout: moving from main to splitPipeline
+[33m667e7f2[m HEAD@{81}: reset: moving to HEAD
+[33m667e7f2[m HEAD@{82}: pull: Fast-forward
+[33mac5d567[m HEAD@{83}: checkout: moving from refactorCommons to main
+[33m8374531[m HEAD@{84}: commit: added tests for commons(DTO excluded, 75% coverage)
+[33m9fa0cf5[m HEAD@{85}: commit: refactored code for commons, added private fields for user config
+[33mac5d567[m HEAD@{86}: checkout: moving from main to refactorCommons
+[33mac5d567[m HEAD@{87}: pull: Fast-forward
+[33m27116b1[m[33m ([m[1;31morigin/stable[m[33m)[m HEAD@{88}: checkout: moving from 27116b101740f2e0b776c40b9ad485b58341dcdd to main
+[33m27116b1[m[33m ([m[1;31morigin/stable[m[33m)[m HEAD@{89}: checkout: moving from main to 27116b10
+[33m27116b1[m[33m ([m[1;31morigin/stable[m[33m)[m HEAD@{90}: clone: from gitlab.ewi.tudelft.nl:cse1105/2025-2026/teams/csep-team-19.git
