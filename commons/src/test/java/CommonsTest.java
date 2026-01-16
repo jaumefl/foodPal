@@ -32,4 +32,26 @@ class CommonsTest {
         assertEquals("nl", config.language);
         assertTrue(config.favoriteRecipeIds.contains(1L));
     }
+
+    @Test
+    void testRecipeSortingByName() {
+        Recipe a = new Recipe("Apple Pie", null, null, null);
+        Recipe b = new Recipe("Banana Bread", null, null, null);
+
+        assertTrue(a.compareTo(b) < 0);
+    }
+
+    @Test
+    void testCalorieComparator() {
+        Recipe lowCal = new Recipe("Salad", null, null, null);
+        Recipe highCal = new Recipe("Burger", null, null, null);
+
+        Ingredient oil = new Ingredient(0, 0, 100, "Oil", "Fat");
+        highCal.ingredients.add(new Recipe_Ingredient(highCal, oil, 1.0, null));
+
+        List<Recipe> recipes = new java.util.ArrayList<>(List.of(highCal, lowCal));
+        recipes.sort(Recipe.BY_CALORIES_INC);
+
+        assertEquals("Salad", recipes.get(0).name);
+    }
 }
