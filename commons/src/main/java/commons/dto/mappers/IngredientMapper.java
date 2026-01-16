@@ -24,7 +24,6 @@ public class IngredientMapper {
 
 
         dto.description = ingredient.description;
-        dto.locations = ingredient.locations;
 
         return dto;
     }
@@ -42,8 +41,7 @@ public class IngredientMapper {
                 dto.carbs,
                 dto.fat,
                 dto.name,
-                dto.description,
-                dto.locations
+                dto.description
         );
 
         ingredient.id = dto.id;

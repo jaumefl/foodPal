@@ -29,7 +29,6 @@ public class IngredientManagerCtrl {
     @FXML private Label proteinLabel;
     @FXML private Label fatLabel;
     @FXML private Label descriptionLabel;
-    @FXML private Label locationLabel;
     @FXML private Label carbsLabel;
     @FXML private Label caloriesLabel;
     @FXML private Label notSelected;
@@ -99,7 +98,6 @@ public class IngredientManagerCtrl {
 
 
                 descriptionLabel.setText("Description: "+selected.description);
-                locationLabel.setText("Locations available: "+selected.locations);
 
             }
         });
