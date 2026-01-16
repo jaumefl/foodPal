@@ -51,8 +51,15 @@ public class MyFXML {
     }
 
     private URL getLocation(String... parts) {
+
         var path = Path.of("", parts).toString();
-        return MyFXML.class.getClassLoader().getResource(path);
+        URL url = MyFXML.class.getClassLoader().getResource(path);
+
+        if (url == null) {
+            throw new RuntimeException("FXML NOT FOUND: " + path);
+        }
+
+        return url;
     }
 
     private class MyFactory implements BuilderFactory, Callback<Class<?>, Object> {

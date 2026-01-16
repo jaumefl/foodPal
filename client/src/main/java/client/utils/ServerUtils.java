@@ -27,10 +27,7 @@ import com.google.inject.Inject;
 import commons.LoginData;
 import commons.Config;
 import commons.Unit;
-import commons.dto.AddIngredientToRecipeRequest;
-import commons.dto.CreateRecipeRequest;
-import commons.dto.IngredientDTO;
-import commons.dto.RecipeDTO;
+import commons.dto.*;
 import jakarta.ws.rs.core.MediaType;
 import org.glassfish.jersey.client.ClientConfig;
 
@@ -310,4 +307,16 @@ public class ServerUtils {
         return response.readEntity(LoginData.class);
     }
 
+    /**
+     * Adds to shopping list
+     * @param dto the shooping list item to add.
+     * @return the response of server request.
+     */
+    public ShoppingListItemDTO addShoppingListItem(ShoppingListItemDTO dto) {
+        return ClientBuilder.newClient()
+                .target(server)
+                .path("api/shoppingList")
+                .request()
+                .post(Entity.json(dto), ShoppingListItemDTO.class);
+    }
 }

@@ -26,9 +26,7 @@ import com.google.inject.Injector;
 
 import client.utils.ServerUtils;
 import javafx.application.Application;
-import javafx.scene.Parent;
 import javafx.stage.Stage;
-import javafx.util.Pair;
 
 public class Main extends Application {
 
@@ -64,12 +62,13 @@ public class Main extends Application {
         var filter = FXML.load(FilterCtrl.class, "client", "filter.fxml");
         // ADDED FOR SHOPPING LIST FEATURE
         var shoppingList = FXML.load(ShoppingListCtrl.class, "client", "shoppingList.fxml");
+        var shopIngredients = FXML.load(ShopIngredientsCtrl.class, "client", "ShopIngredientsPopup.fxml");
 
         var primary = INJECTOR.getInstance(PrimaryCtrl.class);
         primary.init(primaryStage,
                 login, main, signUp, order, filter, userManager,
                 recipePopup, addRecipe, ingredientManager, addIngredient,
-                shoppingList);
+                shoppingList,shopIngredients);
 
         primaryStage.show();
     }

@@ -356,6 +356,22 @@ public class MainSceneCtrl {
         System.out.println("Filtering recipes");
         primaryCtrl.showFilter();
     }
+    @FXML
+    public void shop(){
+        RecipeDTO selected = recipeList
+                .getSelectionModel()
+                .getSelectedItem();
+
+        if (selected == null) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setHeaderText("No recipe selected");
+            alert.setContentText("Please select a recipe first.");
+            alert.show();
+            return;
+        }
+
+        primaryCtrl.openShopping(selected);
+    }
 
 
     public void handleDelete(ActionEvent actionEvent) {

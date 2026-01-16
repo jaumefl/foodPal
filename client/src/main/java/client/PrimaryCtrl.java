@@ -1,5 +1,7 @@
 package client;
 
+import client.utils.ServerUtils;
+import com.google.inject.Inject;
 import commons.LoginData;
 import commons.dto.RecipeDTO;
 import client.model.RecipeIngredientDraft;
@@ -32,6 +34,13 @@ public class PrimaryCtrl {
     private Scene shoppingListScene;
     private ShoppingListCtrl shoppingListCtrl;
     public AddRecipeCtrl addRecipeCtrl;
+    public ShopIngredientsCtrl shopIngredientsCtrl;
+    public Scene shopIngredients;
+
+
+    private ServerUtils serverUtils;
+
+
     public RecipeDTO currentRecipeToAdd = new RecipeDTO();
     public List<RecipeIngredientDraft> currentIngredientsToAdd = new ArrayList<>();
     //I need this to not get comilation erros. This is to add.
@@ -67,7 +76,11 @@ public class PrimaryCtrl {
                      Pair<AddRecipeCtrl, Parent> addRecipe,
                      Pair<IngredientManagerCtrl, Parent> ingredientManager,
                      Pair<AddIngredientCtrl, Parent> addIngredient,
-                     Pair<ShoppingListCtrl, Parent> shoppingList) {
+                     Pair<ShoppingListCtrl, Parent> shoppingList,
+                     Pair<ShopIngredientsCtrl, Parent> shopIngredients
+                     ) {
+
+
 
         this.stage = stage;
         this.loginScene = new Scene(login.getValue());
@@ -86,7 +99,8 @@ public class PrimaryCtrl {
         // SHOPPING LIST SCENE SETUP
         this.shoppingListScene = new Scene(shoppingList.getValue());
         this.shoppingListCtrl = shoppingList.getKey();
-
+        this.shopIngredients=new Scene(shopIngredients.getValue());
+        this.shopIngredientsCtrl = shopIngredients.getKey();
         showLogin();
         stage.show();
     }
@@ -166,5 +180,16 @@ public class PrimaryCtrl {
             shoppingListCtrl.addItemFromRecipe(ingredientDescription);
         }
     }
+
+    public void openShopping(RecipeDTO recipeDTO) {
+        shopIngredientsCtrl.setRecipe(recipeDTO);
+
+        Stage popupStage = new Stage();
+        popupStage.setTitle("Shopping");
+        popupStage.setScene(shopIngredients);
+        popupStage.initOwner(stage);
+        popupStage.show();
+    }
+
 
 }

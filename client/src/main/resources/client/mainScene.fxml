@@ -44,7 +44,7 @@
                     <children>
                         <HBox alignment="CENTER_LEFT" prefHeight="32.0" prefWidth="335.0" spacing="10.0">
                             <Label fx:id="recipeTitleLabel" prefHeight="32.0" prefWidth="287.0" style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Select a recipe" />
-                     <Button fx:id="shopBtn" mnemonicParsing="false" prefHeight="25.0" prefWidth="66.0" text="Shop" />
+                     <Button fx:id="shopBtn" mnemonicParsing="false" prefHeight="25.0" prefWidth="66.0" text="Shop" onAction="#shop"  />
                         </HBox>
 
                         <Label style="-fx-font-weight: bold;" text="Ingredients:" />
