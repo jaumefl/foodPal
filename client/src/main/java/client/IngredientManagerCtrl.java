@@ -29,14 +29,10 @@ public class IngredientManagerCtrl {
     @FXML private Label proteinLabel;
     @FXML private Label fatLabel;
     @FXML private Label descriptionLabel;
-    @FXML private Label locationLabel;
     @FXML private Label carbsLabel;
     @FXML private Label caloriesLabel;
     @FXML private Label notSelected;
 
-    @FXML private CheckBox veganCheck;
-    @FXML private CheckBox vegetarianCheck;
-    @FXML private CheckBox allergenCheck;
 
     /**
      * constructor
@@ -100,12 +96,8 @@ public class IngredientManagerCtrl {
                 fatLabel.setText("Fat per 100g: "+String.valueOf(selected.fat));
                 caloriesLabel.setText("Calories per 100g: "+String.valueOf(selected.calories));
 
-                veganCheck.setSelected(selected.vegan);
-                vegetarianCheck.setSelected(selected.vegetarian);
-                allergenCheck.setSelected(selected.allergen);
 
                 descriptionLabel.setText("Description: "+selected.description);
-                locationLabel.setText("Locations available: "+selected.locations);
 
             }
         });

@@ -6,6 +6,7 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Config;
 import commons.dto.RecipeDTO;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
@@ -29,13 +30,21 @@ public class MainSceneCtrl {
     private Config config;
     private DownloadRecipeService downloadService;
 
+    //show recipes in the mainScene
+    @FXML public ListView<RecipeDTO> recipeList;
+
+    //recipe title popup
+    @FXML public Label recipeTitleLabel;
+
+    //ingredients in the popup
+    @FXML public ListView<String> detailIngredientList;
+
+    //steps in the popup
+    @FXML public ListView<String> detailStepsList;
+
     //Field for recipe search
     @FXML
     private TextField searchField;
-
-    //Shown recipes in the app
-    @FXML
-    private ListView<String> recipeList;
 
     @FXML
     private Label downloadFailedLabel;
@@ -120,6 +129,29 @@ public class MainSceneCtrl {
                 //One Click: Popup recipe
                 System.out.println("Clicked recipe: " + selectedRecipe.name);
                 // TO DO: add popup
+            }
+        });
+
+        //new initialize logic to process a recipe dto instead of a string
+        recipeList.setCellFactory(param -> new javafx.scene.control.ListCell<>() {
+            @Override
+            public void updateItem(RecipeDTO r, boolean empty) {
+                super.updateItem(r, empty);
+                if (empty || r == null) {
+                    setText(null);
+                } else {
+                    String star = favorites.contains(r.id) ? "⭐ " : "";
+                    String creator = (r.createdBy != null && r.createdBy.username != null)
+                            ? r.createdBy.username : "Unknown";
+                    setText(star + r.name + " (by " + creator + ")");
+                }
+            }
+        });
+
+        //update the listener to call the detail logic
+        recipeList.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null) {
+                showRecipeDetails(newVal);
             }
         });
     }
@@ -213,20 +245,42 @@ public class MainSceneCtrl {
     public void refreshFilteredRecipes() {
         filteredRecipes = new ArrayList<>(allRecipes);
     }
+
     /**
      * Clears and re-adds the recipes, also adding a star
      * if favourite.
      * @param recipes that will be shown
      */
     private void render(List<RecipeDTO> recipes) {
-        recipeList.getItems().clear();
-        for (RecipeDTO r : recipes) {
-            String star = favorites.contains(r.id) ? "⭐ " : "";
-            String creator = (r.createdBy != null && r.createdBy.username != null)
-                    ? r.createdBy.username
-                    : "Unknown";
+        recipeList.getItems().setAll(recipes); //set the object, not strings anymore
+    }
 
-            recipeList.getItems().add(star + r.name + " (by " + creator + ")");
+    /**
+     * Puts the data of a recipe on the right side of the mainScene.fxml
+     * title, ingredients and steps are included
+     * @param recipe that will get displayed
+     */
+    private void showRecipeDetails(RecipeDTO recipe) {
+        //title
+        recipeTitleLabel.setText(recipe.name);
+
+        //ingredient list
+        detailIngredientList.getItems().clear();
+        if (recipe.ingredients != null) {
+            for (var ri : recipe.ingredients) {
+                String ingredientDisplay = String.format("%.2f %s %s",
+                        ri.amount,  //fetch amount
+                        ri.unit != null ? ri.unit.toString().toLowerCase() : "",    //fetch unit
+                        ri.name != null ? ri.name : "Unknown Ingredient"); //fetch name
+
+                detailIngredientList.getItems().add(ingredientDisplay);
+            }
+        }
+
+        //clear list
+        detailStepsList.getItems().clear();
+        if (recipe.steps != null) {
+            detailStepsList.getItems().setAll(recipe.steps);
         }
     }
 
@@ -373,5 +427,9 @@ public class MainSceneCtrl {
     public void clearDownloadRecipeData(){
         downloadFailedLabel.setVisible(false);
         downloadService.clearRecipe();
+    }
+
+    public void handleDelete(ActionEvent actionEvent) {
+        //not yet working, unsure how to deal with deleting yet
     }
 }

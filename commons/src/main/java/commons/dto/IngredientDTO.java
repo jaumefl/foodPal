@@ -11,13 +11,7 @@ public class IngredientDTO {
     public Integer fat;
     public Integer carbs;
     public Integer calories;
-
-    public boolean allergen;
-    public boolean vegetarian;
-    public boolean vegan;
-
     public String description;
-    public String locations;
 
     /**
      * Empty constructor for JSON serialization.

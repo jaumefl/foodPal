@@ -99,52 +99,8 @@ public class Recipe implements Comparable<Recipe> {
         }
         return calories;
     }
-    /**
-     * Tells you if recipe solely contains vegetarian ingredients.
-     * @return true if vegetarian, false if not.
-     */
-    public boolean isVegeterian(){
-        boolean flag=true;
-        for (Recipe_Ingredient ri : ingredients){
-            if(!ri.ingredient.vegetarian){
-                flag=false;
-                break;
-            }
-        }
-        return flag;
-    }
 
-    /**
-     * Returns if it's vegan or not.
-     * @return true if it doesn't contain any animal products, false if it does.
-     */
-    public boolean isVegan(){
-        boolean flag=true;
-        for (Recipe_Ingredient ri : ingredients){
-            if(!ri.ingredient.vegan){
-                flag=false;
-                break;
-            }
-        }
-        return flag;
-    }
 
-    /**
-     * Searches for allergens.
-     * @return returns empty list if no allergens, else returns the allergens.
-     */
-    public List<Ingredient> allergens(){
-        List<Ingredient> ingredient=new ArrayList<>();
-        for(Recipe_Ingredient ri :ingredients){
-            if(ri.ingredient.allergen){
-                ingredient.add(ri.ingredient);
-            }
-        }
-        if(ingredient.size()==0){
-            return new ArrayList<>();
-        }
-        else return ingredient;
-    }
     public String getName() {
         return name;
     }

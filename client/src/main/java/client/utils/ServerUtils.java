@@ -23,16 +23,15 @@ import java.util.Arrays;
 import java.util.List;
 
 
+import com.google.inject.Inject;
 import commons.LoginData;
 import commons.Config;
 import commons.Unit;
 import commons.dto.AddIngredientToRecipeRequest;
-//import jakarta.ws.rs.client.Client;
 import commons.dto.CreateRecipeRequest;
 import commons.dto.IngredientDTO;
 import commons.dto.RecipeDTO;
 import jakarta.ws.rs.core.MediaType;
-//import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.client.ClientConfig;
 
 import jakarta.ws.rs.ProcessingException;
@@ -42,24 +41,35 @@ import jakarta.ws.rs.client.Entity;
 
 public class ServerUtils {
 
-    private static String server;
+    private String server;
 
-    private static ConfigUtils configUtils = new ConfigUtils();
-    private static Config config = configUtils.read();
+    private ConfigUtils configUtils;
+    private Config config;
 
     /**
-     * Static block that loads the URL when the code starts
-     * it's like a constructor for the class, not for a specific object
+     * Constructs a new ServerUtils instance and
+     * initializes the server connection settings.
+     * It reads the server configuration from the disk and
+     * ensures the server URL is formatted correctly.
+     *
+     * @param configUtils The utility used for reading and writing configuration files,
+     * injected by Guice.
      */
-    static {
+    @Inject
+    public ServerUtils(ConfigUtils configUtils) {
+        this.configUtils = configUtils;
+        this.config = configUtils.read();
+
+        // Initialization logic moved from static block to constructor
         if (config.serverUrl == null || config.serverUrl.isEmpty()) {
-            server = "http://localhost:8080/";
-            config.serverUrl = server;
+            this.server = "http://localhost:8080/";
         } else {
-            server = config.serverUrl;
+            this.server = config.serverUrl;
         }
-        // Ensure trailing slash
-        if (!server.endsWith("/")) server += "/";
+
+        if (!server.endsWith("/")) {
+            server += "/";
+        }
     }
 
     /**
@@ -74,8 +84,8 @@ public class ServerUtils {
     public boolean setServerAddress(String serverIP) {
         if (!serverIP.endsWith("/")) serverIP += "/";
 
-        String tempServer = ServerUtils.server;
-        ServerUtils.server = serverIP;
+        String tempServer = this.server;
+        this.server = serverIP;
 
         if (isServerAvailable()) {    //Checks if the address that was put in is valid
             config.serverUrl = serverIP;    //saves address to disk
