@@ -11,7 +11,6 @@
       <PasswordField fx:id="passwordField" layoutX="226.0" layoutY="139.0" />
       <TextField fx:id="usernameField" layoutX="226.0" layoutY="96.0" />
       <Text layoutX="265.0" layoutY="50.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign up page" />
-      <Text layoutX="92.0" layoutY="273.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Perhaps implement a sign up with google and so on and so forth if youŕe fiening for that 10" />
       <PasswordField fx:id="confirmField" layoutX="226.0" layoutY="229.0" />
       <Text layoutX="253.0" layoutY="205.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Confirm password" />
       <Button layoutX="271.0" layoutY="304.0" mnemonicParsing="false" onAction="#signUp" text="Sign up!" />

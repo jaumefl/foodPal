@@ -13,13 +13,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class OrderingTest {
 
      static Ingredient first = new Ingredient(50,0,0,
-            false,false,false,
             "abc","","");
     static Ingredient second = new Ingredient(50,0,0,
-            false,false, false,
             "abcd","","");
     static Ingredient third = new Ingredient(0,0,100,
-            false,false,false,
             "abcef","","");
 
     List<String> cook = new ArrayList<>();

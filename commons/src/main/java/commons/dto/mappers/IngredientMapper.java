@@ -22,9 +22,6 @@ public class IngredientMapper {
         dto.carbs = ingredient.carbs;
         dto.calories = ingredient.calories;
 
-        dto.allergen = ingredient.allergen;
-        dto.vegetarian = ingredient.vegetarian;
-        dto.vegan = ingredient.vegan;
 
         dto.description = ingredient.description;
         dto.locations = ingredient.locations;
@@ -44,9 +41,6 @@ public class IngredientMapper {
                 dto.protein,
                 dto.carbs,
                 dto.fat,
-                dto.allergen,
-                dto.vegan,
-                dto.vegetarian,
                 dto.name,
                 dto.description,
                 dto.locations

@@ -27,14 +27,7 @@ public class AddIngredientCtrl {
     private TextField locationField;
     @FXML
     private TextArea descriptionField;
-    @FXML
-    private CheckBox veganCheck;
 
-    @FXML
-    private CheckBox vegetarianCheck;
-
-    @FXML
-    private CheckBox allergenCheck;
 
     @FXML
     private Label proteinError;
@@ -63,10 +56,6 @@ public class AddIngredientCtrl {
     @FXML
     public void addIngredient(){
 
-        //Get Diet Type.
-        boolean isVegan = veganCheck.isSelected();
-        boolean isVegetarian = vegetarianCheck.isSelected();
-        boolean hasAllergen = allergenCheck.isSelected();
 
         //Get nameType.
         String name = nameField.getText().trim();
@@ -104,9 +93,6 @@ public class AddIngredientCtrl {
         dto.carbs = carbs;
         dto.fat = fat;
         dto.calories = calories;
-        dto.allergen = hasAllergen;
-        dto.vegan = isVegan;
-        dto.vegetarian = isVegetarian;
         dto.description = description;
         dto.locations = locations;
 
