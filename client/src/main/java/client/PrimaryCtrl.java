@@ -106,6 +106,7 @@ public class PrimaryCtrl {
         stage.setTitle("Main Menu");
         stage.setScene(mainScene);
         mainSceneCtrl.refreshRecipes("");
+        mainSceneCtrl.clearDownloadRecipeData();
     }
 
     public void showSignup() {

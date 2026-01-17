@@ -1,5 +1,6 @@
 package client;
 
+import client.services.DownloadRecipeService;
 import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
@@ -12,6 +13,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.*;
 
 public class MainSceneCtrl {
@@ -21,6 +28,7 @@ public class MainSceneCtrl {
     private Set<Long> favorites;
     private ConfigUtils configUtils;
     private Config config;
+    private DownloadRecipeService downloadService;
 
     //show recipes in the mainScene
     @FXML public ListView<RecipeDTO> recipeList;
@@ -49,12 +57,19 @@ public class MainSceneCtrl {
      * @param primaryCtrl as the main controller.
      * @param server for server-side API communication.
      * @param configUtils to manage local client configuration.
+     * @param downloadService service used for downloading recipes.
      */
     @Inject
-    public MainSceneCtrl(PrimaryCtrl primaryCtrl, ServerUtils server, ConfigUtils configUtils) {
+    public MainSceneCtrl(
+            PrimaryCtrl primaryCtrl,
+            ServerUtils server,
+            ConfigUtils configUtils,
+            DownloadRecipeService downloadService
+    ) {
         this.server = server;
         this.primaryCtrl = primaryCtrl;
         this.configUtils = configUtils;
+        this.downloadService = downloadService;
     }
 
 
@@ -241,6 +256,9 @@ public class MainSceneCtrl {
      * @param recipe that will get displayed
      */
     private void showRecipeDetails(RecipeDTO recipe) {
+        //Used for downloading recipes
+        downloadService.setRecipe(recipe);
+
         //title
         recipeTitleLabel.setText(recipe.name);
 
@@ -351,12 +369,62 @@ public class MainSceneCtrl {
         System.out.println("Ordering the list of recipes.");
         primaryCtrl.showOrder();
     }
+
     @FXML
-    public void Filter(){
+    public void Filter() {
         System.out.println("Filtering recipes");
         primaryCtrl.showFilter();
     }
 
+    @FXML
+    public void downloadRecipe() {
+        System.out.println("Downloading Recipe:\n" + downloadService.getRecipeContents());
+
+        if(downloadService.getRecipeContents() == null){
+            System.out.println("This can theoretically never happen, " +
+                    "but if it does, you somehow selected a recipe that doesn't exist");
+            return;
+        }
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Download Recipe");
+
+        //Set default directory to the user's documents directory
+        String documentsPath = System.getProperty("user.home") + File.separator + "Documents";
+        File documentsDir = new File(documentsPath);
+
+        if(documentsDir.exists() && documentsDir.isDirectory()){
+            fileChooser.setInitialDirectory(documentsDir);
+        }else{
+            //If Documents doesn't exist, use home directory instead
+            fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+            System.out.println("Could not find documents directory; now using home instead");
+        }
+
+        //Set initial file name to the recipe's name
+        fileChooser.setInitialFileName(downloadService.getRecipeName() + ".txt");
+
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files","*.txt"));
+
+        Stage stage = new Stage();
+
+        File file = fileChooser.showSaveDialog(stage);
+
+        if (file != null){
+            try(FileWriter writer = new FileWriter(file)){
+                String content = downloadService.getRecipeContents();
+                writer.write(content);
+                System.out.println("Saved file at: " + file.getAbsolutePath());
+            }catch(IOException e){
+                System.out.println("Error when selecting file");
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public void clearDownloadRecipeData(){
+        downloadService.clearRecipe();
+    }
 
     public void handleDelete(ActionEvent actionEvent) {
         //not yet working, unsure how to deal with deleting yet
