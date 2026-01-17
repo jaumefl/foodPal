@@ -106,6 +106,7 @@ public class PrimaryCtrl {
         stage.setTitle("Main Menu");
         stage.setScene(mainScene);
         mainSceneCtrl.refreshRecipes("");
+        mainSceneCtrl.clearDownloadRecipeData();
     }
 
     public void showSignup() {
@@ -139,6 +140,11 @@ public class PrimaryCtrl {
     public void showAddRecipe() {
         stage.setTitle("Adding recipe");
         stage.setScene(addRecipeScene);
+    }
+
+    public void showAddRecipe(RecipeDTO recipeToEdit) {
+        addRecipeCtrl.setEditMode(recipeToEdit);
+        showAddRecipe(); // whatever you already have to switch scenes
     }
 
     public void showIngredientManager() {
