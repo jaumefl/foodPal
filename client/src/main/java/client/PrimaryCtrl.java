@@ -142,6 +142,11 @@ public class PrimaryCtrl {
         stage.setScene(addRecipeScene);
     }
 
+    public void showAddRecipe(RecipeDTO recipeToEdit) {
+        addRecipeCtrl.setEditMode(recipeToEdit);
+        showAddRecipe(); // whatever you already have to switch scenes
+    }
+
     public void showIngredientManager() {
         stage.setTitle("Looking at ingredient overview");
         stage.setScene(ingredientManagerScene);

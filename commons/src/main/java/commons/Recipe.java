@@ -3,6 +3,8 @@ package commons;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -30,6 +32,8 @@ public class Recipe implements Comparable<Recipe> {
     public List<Recipe_Ingredient> ingredients = new ArrayList<>();
 
     @ManyToOne
+    @JoinColumn(name = "created_by_id", nullable = true)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     public LoginData createdBy; //do I have to add this to LoginData later?
 
     @ElementCollection

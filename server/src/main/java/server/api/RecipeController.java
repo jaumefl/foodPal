@@ -8,6 +8,7 @@ import commons.dto.RecipeDTO;
 import commons.dto.mappers.RecipeMapper;
 import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import server.SearchRecipeService;
@@ -34,6 +35,40 @@ public class RecipeController {
         this.recipeIngredientRepo = recipeIngredientRepo;
         this.searchService = searchService;
     }
+
+    /**
+     * removes the ingredient from the recipe list
+     * @param recipeId - recipe that you want to remove the ingredient from
+     * @param ingredientId - ingredient that you want to remove.
+     * @return - returns the specific status code of the operation (e.g. 204 instead of 200)
+     */
+    @DeleteMapping("/{recipeId}/ingredients/{ingredientId}")
+    @Transactional
+    public ResponseEntity<Void> removeIngredientFromRecipe(
+            @PathVariable long recipeId,
+            @PathVariable long ingredientId
+    ) {
+        // Ensure recipe exists (optional but gives cleaner 404)
+        recipeRepo.findById(recipeId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Recipe Not Found: " + recipeId
+                ));
+
+        // Find the join entity row
+        Recipe_Ingredient ri = recipeIngredientRepo
+                .findByRecipeIdAndIngredientId(recipeId, ingredientId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Ingredient " + ingredientId + " not found in recipe " + recipeId
+                ));
+
+        recipeIngredientRepo.delete(ri);
+        recipeIngredientRepo.flush(); // optional but consistent with your delete()
+
+        return ResponseEntity.noContent().build();
+    }
+
+
 
     /**
      * Sends a get request to server which is then processed in server utils.
@@ -72,6 +107,55 @@ public class RecipeController {
         return RecipeMapper.toDTO(saved);
     }
 
+    /**
+     * searches for the id of a Recipe
+     * @param id - the id of the said recipe
+     * @return - returns the http status code of the operation
+     */
+    @DeleteMapping("/{id}")
+    @Transactional
+    public ResponseEntity<Void> delete(@PathVariable long id) {
+        Recipe r = recipeRepo.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        r.createdBy = null; // breaks FK in the DB
+        recipeRepo.saveAndFlush(r);
+
+        recipeRepo.delete(r);
+        recipeRepo.flush();
+
+        return ResponseEntity.noContent().build();
+    }
+
+
+    /**
+     * deletes a recipe
+     * @param id - the id of the recipe
+     * @param request - the type of request
+     * @return - returns a RecipeDto
+     */
+    @PutMapping("/{id}")
+    @Transactional
+    public RecipeDTO updateRecipe(@PathVariable long id,
+                                  @RequestBody CreateRecipeRequest request) {
+
+        Recipe r = recipeRepo.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Recipe Not Found: " + id
+                ));
+
+        r.name = request.name;
+        r.steps = request.steps;
+
+        if (request.loginData != null) {
+            r.createdBy = request.loginData;
+        }
+
+        Recipe saved = recipeRepo.save(r);
+        return RecipeMapper.toDTO(saved);
+    }
+
+
     @Transactional
     @PostMapping("/{recipeId}/ingredients")
     public Recipe_Ingredient addIngredientToRecipe(
@@ -106,5 +190,6 @@ public class RecipeController {
 
         return recipeIngredientRepo.save(ri);
     }
+
 
 }
