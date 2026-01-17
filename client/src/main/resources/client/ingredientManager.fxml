@@ -30,10 +30,17 @@
 
                     <ListView fx:id="ingredientList" VBox.vgrow="ALWAYS"/>
 
-                    <Button text="Add ingredient to list" onAction="#addIngredient"/>
+                    <Button text="Add ingredient to list"
+                            onAction="#addIngredient"/>
+
+                    <Button text="Delete ingredient"
+                            fx:id="deleteIngredientButton"
+                            onAction="#deleteIngredient"/>
+
                 </VBox>
             </children>
         </AnchorPane>
+
         <AnchorPane>
             <children>
                 <VBox spacing="14.0"
@@ -41,20 +48,26 @@
                       AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0">
 
                     <Text text="Ingredient details"/>
+
                     <HBox spacing="10.0">
                         <VBox spacing="6.0">
                             <Label text="Amount"/>
-                            <TextField fx:id="amountField" promptText="e.g. 100" prefWidth="200.0"/>
+                            <TextField fx:id="amountField"
+                                       promptText="e.g. 100"
+                                       prefWidth="200.0"/>
                         </VBox>
 
                         <VBox spacing="6.0">
                             <Label text="Unit"/>
-                            <ChoiceBox fx:id="unitChoice" prefWidth="200.0"/>
+                            <ChoiceBox fx:id="unitChoice"
+                                       prefWidth="200.0"/>
                         </VBox>
 
                         <Region HBox.hgrow="ALWAYS"/>
 
-                        <Label fx:id="notSelected" text="Not selected" textFill="RED"/>
+                        <Label fx:id="notSelected"
+                               text="Not selected"
+                               textFill="RED"/>
                     </HBox>
 
                     <VBox spacing="10.0">
@@ -63,7 +76,9 @@
                         <Label fx:id="proteinLabel" text="—"/>
                         <Label fx:id="fatLabel" text="—"/>
                         <Label fx:id="carbsLabel" text="—"/>
-                        <Label fx:id="descriptionLabel" text="—" wrapText="true"/>
+                        <Label fx:id="descriptionLabel"
+                               text="—"
+                               wrapText="true"/>
                     </VBox>
 
                     <Region VBox.vgrow="ALWAYS"/>

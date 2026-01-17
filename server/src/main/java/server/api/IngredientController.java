@@ -42,4 +42,9 @@ public class IngredientController {
                 .map(IngredientMapper::toDTO)
                 .toList();
     }
+
+    @DeleteMapping("/{id}")
+    public void deleteIngredient(@PathVariable long id) {
+        ingredientRepo.deleteById(id);
+    }
 }
