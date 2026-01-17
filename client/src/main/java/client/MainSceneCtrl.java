@@ -153,6 +153,35 @@ public class MainSceneCtrl {
 
     private boolean favoritesOnlyMode = false;
 
+
+    @FXML
+    public void deleteRecipe() {
+        RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            return;
+        }
+
+        try {
+            server.deleteRecipe(selected.id);
+
+            // update favorites config
+            favorites.remove(selected.id);
+            config.favoriteRecipeIds = new ArrayList<>(favorites);
+            configUtils.write(config);
+
+            // clear details panel
+            recipeTitleLabel.setText("");
+            detailIngredientList.getItems().clear();
+            detailStepsList.getItems().clear();
+
+            bigRefresh();
+
+        } catch (Exception e) {
+            new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+        }
+    }
+
     /**
      * Makes it such that you can only
      * see favourite recipes or all.
@@ -304,7 +333,6 @@ public class MainSceneCtrl {
         } else {
             filteredRecipes = serverRecipes;
         }
-
         render(filteredRecipes);
     }
 
@@ -341,7 +369,7 @@ public class MainSceneCtrl {
                 System.out.println("Invalid option");
         }
         recipes.forEach(r -> System.out.println(r.name));
-
+        filteredRecipes = recipes;
         render(recipes);
     }
 
@@ -350,6 +378,7 @@ public class MainSceneCtrl {
     public void refreshFilterByCalories(Integer min, Integer max) {
         List<RecipeDTO> recipes = filteredRecipes.stream()
                 .filter(x -> x.calories >= min && x.calories <=max ).toList();
+        filteredRecipes = recipes;
         render(recipes);
     }
 
@@ -363,6 +392,17 @@ public class MainSceneCtrl {
         System.out.println("adding recipe");
         primaryCtrl.showAddRecipe();
     }
+
+    @FXML
+    public void editRecipe() {
+        RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            return;
+        }
+        primaryCtrl.showAddRecipe(selected); // overloaded method
+    }
+
 
     @FXML
     public void Order() {
