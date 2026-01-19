@@ -41,7 +41,6 @@ public class Ingredient {
 
 
     @OneToMany(mappedBy = "ingredient")
-    @JsonIgnore
     public List<Recipe_Ingredient> recipes = new ArrayList<>();
     // Read-only navigation: relationships are managed via Recipe_Ingredient only
 

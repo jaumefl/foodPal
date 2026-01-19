@@ -30,7 +30,6 @@ public class Recipe implements Comparable<Recipe> {
             orphanRemoval = true
     )
 
-    @JsonIgnore //TODO: CHANGE
     public List<Recipe_Ingredient> ingredients = new ArrayList<>();
 
     @ManyToOne

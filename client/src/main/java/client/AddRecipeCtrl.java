@@ -24,6 +24,7 @@ public class AddRecipeCtrl {
 
     // true = edit mode, false = create mode
     private boolean editMode = false;
+    private boolean cloneMode = false;
     private Long editingId;
     private final Set<Long> originalIngredientIds = new HashSet<>();
 
@@ -81,6 +82,37 @@ public class AddRecipeCtrl {
         if (recipe.ingredients != null) {
             for (var ri : recipe.ingredients) {
                 originalIngredientIds.add(ri.ingredientId);
+                RecipeIngredientDraft d = new RecipeIngredientDraft();
+                d.ingredientName = ri.name;
+                d.ingredientId = ri.ingredientId;
+                d.amount = (int) ri.amount;
+                d.unit = ri.unit;
+                primaryCtrl.currentIngredientsToAdd.add(d);
+            }
+        }
+
+        refreshIngredientsList();
+    }
+
+    public void setCloneMode(RecipeDTO recipe) {
+        cloneMode = true;
+        editMode = false;
+        editingId = null;
+
+        nameField.setText(
+                recipe.name != null ? recipe.name + " - cloned" : ""
+        );
+        stepsField.setText(
+                (recipe.steps == null || recipe.steps.isEmpty())
+                        ? ""
+                        : recipe.steps.get(0)
+        );
+
+        primaryCtrl.currentIngredientsToAdd.clear();
+        originalIngredientIds.clear();
+
+        if (recipe.ingredients != null) {
+            for (var ri : recipe.ingredients) {
                 RecipeIngredientDraft d = new RecipeIngredientDraft();
                 d.ingredientName = ri.name;
                 d.ingredientId = ri.ingredientId;

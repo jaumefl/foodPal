@@ -21,7 +21,6 @@ public class Recipe_Ingredient {
     public long id;
 
     @ManyToOne(optional = false)
-    @JsonIgnore
     public Recipe recipe;
 
     @ManyToOne(optional = false)
