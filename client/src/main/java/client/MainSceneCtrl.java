@@ -445,6 +445,16 @@ public class MainSceneCtrl {
         primaryCtrl.showAddRecipe(selected); // overloaded method
     }
 
+    @FXML
+    public void cloneRecipe() {
+        RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            return;
+        }
+        primaryCtrl.showAddRecipeClone(selected);
+    }
+
 
     @FXML
     public void Order() {
