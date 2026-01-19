@@ -33,6 +33,8 @@ public class IngredientManagerCtrl {
     @FXML private Label caloriesLabel;
     @FXML private Label notSelected;
 
+    @FXML
+    private Button deleteIngredientButton;
 
     /**
      * constructor
@@ -62,6 +64,20 @@ public class IngredientManagerCtrl {
         System.out.println("adding ingredient");
         primaryCtrl.showAddIngredient();
     }
+
+    @FXML
+    public void deleteIngredient() {
+        IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            notSelected.setText("Please select an ingredient first!");
+            return;
+        }
+
+        server.deleteIngredient(selected.id);
+        refreshIngredients();
+    }
+
+
 
     /**
      * initializes list view with ingredients and when you click on the list view it changes the labels. Very nice.

@@ -355,4 +355,21 @@ public class ServerUtils {
             );
         }
     }
+
+    public void deleteIngredient(long id) {
+        var response = ClientBuilder.newClient()
+                .target(server + "api/ingredients/" + id)
+                .request()
+                .delete();
+
+        if (response.getStatus() < 200 || response.getStatus() >= 300) {
+            String body = "";
+            try {
+                body = response.readEntity(String.class);
+            } catch (Exception ignored) {}
+            throw new RuntimeException(
+                    "Delete ingredient failed: HTTP " + response.getStatus() + "\n" + body
+            );
+        }
+    }
 }

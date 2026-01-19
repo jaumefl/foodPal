@@ -1,7 +1,6 @@
-package server;
+package server.service;
 
 import commons.Recipe;
-import commons.Recipe_Ingredient;
 import org.springframework.stereotype.Service;
 import server.database.RecipeRepository;
 

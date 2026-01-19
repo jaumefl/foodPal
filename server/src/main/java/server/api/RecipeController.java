@@ -11,7 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-import server.SearchRecipeService;
+import server.service.SearchRecipeService;
 import server.database.RecipeRepository;
 import server.database.IngredientRepository;
 import commons.dto.AddIngredientToRecipeRequest;
@@ -56,7 +56,7 @@ public class RecipeController {
 
         // Find the join entity row
         Recipe_Ingredient ri = recipeIngredientRepo
-                .findByRecipeIdAndIngredientId(recipeId, ingredientId)
+                .findByRecipe_IdAndIngredient_Id(recipeId, ingredientId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Ingredient " + ingredientId + " not found in recipe " + recipeId
