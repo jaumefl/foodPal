@@ -105,9 +105,9 @@ public class MainSceneCtrl {
     private void updateLanguageMenuText(String langCode) {
         String display;
         switch (langCode.toLowerCase()) {
-            case "nl" -> display = "🇳🇱 Dutch";
-            case "de" -> display = "🇩🇪 German";
-            default -> display = "🇺🇸 English";
+            case "nl" -> display = "Dutch";
+            case "de" -> display = "German";
+            default -> display = "English";
         }
         languageMenu.setText(display);
     }

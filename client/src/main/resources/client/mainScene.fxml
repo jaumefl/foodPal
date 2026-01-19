@@ -13,6 +13,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <BorderPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.MainSceneCtrl">
 
     <top>
@@ -36,9 +38,33 @@
 
                 <MenuButton fx:id="languageMenu" mnemonicParsing="false" prefHeight="25.0" prefWidth="94.0" text="Language">
                     <items>
-                        <MenuItem mnemonicParsing="false" onAction="#switchLanguageEn" text="🇺🇸 English" />
-                        <MenuItem mnemonicParsing="false" onAction="#switchLanguageNl" text="🇳🇱 Dutch" />
-                        <MenuItem mnemonicParsing="false" onAction="#switchLanguageDe" text="🇩🇪 German" />
+                        <MenuItem mnemonicParsing="false" onAction="#switchLanguageEn" text="English">
+                            <graphic>
+                                <ImageView fitHeight="32" fitWidth="32" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@/images/us_flag.png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </MenuItem>
+                        <MenuItem mnemonicParsing="false" onAction="#switchLanguageNl" text="Dutch">
+                            <graphic>
+                                <ImageView fitHeight="32" fitWidth="32" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@/images/dutch_flag.png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </MenuItem>
+                        <MenuItem mnemonicParsing="false" onAction="#switchLanguageDe" text="German">
+                            <graphic>
+                                <ImageView fitHeight="32" fitWidth="32" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@/images/german_flag.png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </MenuItem>
                     </items>
                 </MenuButton>
             </children>
