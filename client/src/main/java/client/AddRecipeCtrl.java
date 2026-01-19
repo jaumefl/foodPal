@@ -5,8 +5,10 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.dto.CreateRecipeRequest;
 import commons.dto.RecipeDTO;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -29,6 +31,9 @@ public class AddRecipeCtrl {
     private TextField nameField;
 
     @FXML
+    private ChoiceBox<String> languageField;
+
+    @FXML
     private TextArea stepsField;
 
     @FXML
@@ -42,6 +47,7 @@ public class AddRecipeCtrl {
 
     @FXML
     public void initialize() {
+        languageField.setItems(FXCollections.observableArrayList("English", "Dutch", "German"));
         refreshIngredientsList();
     }
 
@@ -50,6 +56,7 @@ public class AddRecipeCtrl {
         editingId = null;
         originalIngredientIds.clear();
         nameField.clear();
+        languageField.setValue(null);
         stepsField.clear();
         primaryCtrl.currentIngredientsToAdd.clear();
         refreshIngredientsList();
@@ -62,6 +69,7 @@ public class AddRecipeCtrl {
         editingId = recipe.id;
 
         nameField.setText(recipe.name != null ? recipe.name : "");
+        languageField.setValue(recipe.language != null ? recipe.language : "");
         stepsField.setText(
                 (recipe.steps == null || recipe.steps.isEmpty())
                         ? ""
@@ -127,10 +135,16 @@ public class AddRecipeCtrl {
     @FXML
     public void Save() {
         String name = nameField.getText();
+        String language = languageField.getValue();
         String stepsText = stepsField.getText();
 
         if (name == null || name.isBlank()) {
             alert("Recipe has no name.");
+            return;
+        }
+
+        if (language == null || language.isBlank()) {
+            alert("Recipe has no language.");
             return;
         }
 
@@ -146,6 +160,7 @@ public class AddRecipeCtrl {
 
         CreateRecipeRequest req = new CreateRecipeRequest();
         req.name = name.trim();
+        req.language = language.trim();
         req.steps = List.of(stepsText);
         req.loginData = primaryCtrl.loggedInUser;
 
@@ -182,6 +197,7 @@ public class AddRecipeCtrl {
         originalIngredientIds.clear();
         primaryCtrl.currentIngredientsToAdd.clear();
         nameField.clear();
+        languageField.setValue(null);
         stepsField.clear();
         ingredientsList.getItems().clear();
     }

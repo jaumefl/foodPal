@@ -76,13 +76,22 @@ public class RecipeController {
      * @return list of recipes in server.
      */
     @GetMapping("/")
-    public List<RecipeDTO> getAllRecipes(@RequestParam(name = "query", required = false) String query) {
+    public List<RecipeDTO> getAllRecipes(@RequestParam(name = "query", required = false) String query,
+                                         @RequestParam(name = "languages", required = false) List<String> languages) {
         List<Recipe> recipes;
 
         if (query == null || query.isBlank()) {
-            recipes = recipeRepo.findAll();
+            if (languages == null || languages.isEmpty()) {
+                recipes = recipeRepo.findAll();
+            } else {
+                recipes = recipeRepo.findByLanguageInIgnoreCase(languages);
+            }
         } else {
-            recipes = searchService.searchByQuery(query);
+            if (languages == null || languages.isEmpty()) {
+                recipes = searchService.searchByQuery(query);
+            } else {
+                recipes = searchService.searchByQueryAndLanguage(query, languages);
+            }
         }
 
         return recipes.stream()
@@ -95,6 +104,7 @@ public class RecipeController {
 
         Recipe recipe = new Recipe();
         recipe.name = request.name;
+        recipe.language = request.language;
         recipe.steps = request.steps;
 
         if (request.loginData != null) {
@@ -145,6 +155,7 @@ public class RecipeController {
                 ));
 
         r.name = request.name;
+        r.language = request.language;
         r.steps = request.steps;
 
         if (request.loginData != null) {

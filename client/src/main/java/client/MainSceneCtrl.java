@@ -17,6 +17,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class MainSceneCtrl {
 
@@ -32,6 +33,8 @@ public class MainSceneCtrl {
 
     //recipe title popup
     @FXML public Label recipeTitleLabel;
+
+    @FXML public Label languageLabel;
 
     //ingredients in the popup
     @FXML public ListView<String> detailIngredientList;
@@ -55,6 +58,15 @@ public class MainSceneCtrl {
     @FXML private Button favFilterBtn;
 
     @FXML private MenuButton languageMenu;
+
+    @FXML private MenuButton languageFilterMenu;
+
+    @FXML private CheckMenuItem englishFilter;
+    @FXML private CheckMenuItem dutchFilter;
+    @FXML private CheckMenuItem germanFilter;
+
+
+    private List<String> selectedLanguages = new ArrayList<>();
 
     //Inherits from all recipes.
     private List<RecipeDTO> filteredRecipes;
@@ -133,8 +145,12 @@ public class MainSceneCtrl {
         if (config.favoriteRecipeIds == null) {
             config.favoriteRecipeIds = new ArrayList<>();
         }
+        if (config.languageFilter != null) {
+            selectedLanguages = new ArrayList<>(config.languageFilter);
+        }
         this.favorites = new HashSet<>(config.favoriteRecipeIds);
         updateLanguageMenuText(config.language);
+        updateLanguageFilterCheckboxes();
 
         //Use the esc button to clear search
         searchField.setOnKeyPressed(e -> {
@@ -191,6 +207,15 @@ public class MainSceneCtrl {
         });
     }
 
+    private void updateLanguageFilterCheckboxes() {
+        Set<String> lowerCaseSelected = selectedLanguages.stream()
+                .map(String::toLowerCase)
+                .collect(Collectors.toSet());
+        englishFilter.setSelected(lowerCaseSelected.contains("english"));
+        dutchFilter.setSelected(lowerCaseSelected.contains("dutch"));
+        germanFilter.setSelected(lowerCaseSelected.contains("german"));
+    }
+
     private boolean favoritesOnlyMode = false;
 
 
@@ -207,6 +232,7 @@ public class MainSceneCtrl {
 
             // clear details panel
             recipeTitleLabel.setText("");
+            languageLabel.setText("");
             detailIngredientList.getItems().clear();
             detailStepsList.getItems().clear();
 
@@ -247,7 +273,7 @@ public class MainSceneCtrl {
      * so the recipe can be mourned.
      */
     public void refreshAllRecipes() {
-        List<RecipeDTO> listRecipes = server.getAllRecipes("");;
+        List<RecipeDTO> listRecipes = server.getAllRecipes("", selectedLanguages);;
         checkForDeletedFavorites(listRecipes);
         this.allRecipes = listRecipes;
     }
@@ -332,6 +358,7 @@ public class MainSceneCtrl {
 
         //title
         recipeTitleLabel.setText(recipe.name);
+        languageLabel.setText(recipe.language);
 
         //ingredient list
         detailIngredientList.getItems().clear();
@@ -365,7 +392,7 @@ public class MainSceneCtrl {
         System.out.println("Refreshing recipes with query: " + query);
 
         // Get the latest recipes from the server as DTOs
-        List<RecipeDTO> serverRecipes = server.getAllRecipes(query);
+        List<RecipeDTO> serverRecipes = server.getAllRecipes(query, selectedLanguages);
 
         if (favoritesOnlyMode) {
             // Filter the server results by your local favorites list
@@ -510,5 +537,23 @@ public class MainSceneCtrl {
 
     public void handleDelete(ActionEvent actionEvent) {
         //not yet working, unsure how to deal with deleting yet
+    }
+
+    @FXML
+    public void toggleLanguageFilter(ActionEvent event) {
+        CheckMenuItem source = (CheckMenuItem) event.getSource();
+        String language = source.getText().toLowerCase();
+
+        if (source.isSelected()) {
+            if (!selectedLanguages.contains(language)) {
+                selectedLanguages.add(language);
+            }
+        } else {
+            selectedLanguages.remove(language);
+        }
+
+        config.languageFilter = selectedLanguages;
+        configUtils.write(config);
+        refreshRecipes(searchField.getText());
     }
 }

@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.CheckMenuItem?>
 
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -35,6 +36,14 @@
                 <Button mnemonicParsing="false" onAction="#Order" text="Order" />
 
                 <TextField fx:id="searchField" prefHeight="25.0" prefWidth="161.0" promptText="Search recipes…" />
+
+                <MenuButton fx:id="languageFilterMenu" mnemonicParsing="false" prefHeight="25.0" prefWidth="120.0" text="Filter Languages">
+                    <items>
+                        <CheckMenuItem fx:id="englishFilter" mnemonicParsing="false" onAction="#toggleLanguageFilter" text="English" />
+                        <CheckMenuItem fx:id="dutchFilter" mnemonicParsing="false" onAction="#toggleLanguageFilter" text="Dutch" />
+                        <CheckMenuItem fx:id="germanFilter" mnemonicParsing="false" onAction="#toggleLanguageFilter" text="German" />
+                    </items>
+                </MenuButton>
 
                 <MenuButton fx:id="languageMenu" mnemonicParsing="false" prefHeight="25.0" prefWidth="94.0" text="Language">
                     <items>
@@ -80,7 +89,8 @@
                     <children>
                         <HBox alignment="CENTER_LEFT" prefHeight="32.0" prefWidth="335.0" spacing="10.0">
                             <Label fx:id="recipeTitleLabel" prefHeight="32.0" prefWidth="287.0" style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Select a recipe" />
-                     <Button fx:id="shopBtn" mnemonicParsing="false" prefHeight="25.0" prefWidth="66.0" text="Shop" />
+                            <Label fx:id="languageLabel" alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="32.0" prefWidth="100.0" style="-fx-font-style: italic;" text="" />
+                            <Button fx:id="shopBtn" mnemonicParsing="false" prefHeight="25.0" prefWidth="66.0" text="Shop" />
                         </HBox>
 
                         <Label style="-fx-font-weight: bold;" text="Ingredients:" />

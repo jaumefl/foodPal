@@ -51,4 +51,32 @@ public class SearchRecipeService {
         }
         return filteredRepo;
     }
+
+    /**
+     * Searches the recipes in the full list by either
+     * <ul>
+     *     name
+     *     ingredients
+     *     instructions
+     * </ul>
+     * and by language
+     * @param query the terms entered
+     * @param languages the languages to filter by
+     * @return the list of recipes filtered
+     */
+    public List<Recipe> searchByQueryAndLanguage(String query, List<String> languages){
+        String[] finalQuery = query.toLowerCase().split(" ");
+        List<Recipe> filteredRepo = repo.findByLanguageInIgnoreCase(languages);
+
+        for(String term : finalQuery){
+            filteredRepo = filteredRepo.stream()
+                    .filter(r -> r.name.toLowerCase().contains(term) ||
+                            r.ingredients.stream().map(ri -> ri.ingredient)
+                                    .anyMatch(i -> i.name
+                                    .toLowerCase().contains(term)) ||
+                            r.steps.stream().anyMatch(s -> s.toLowerCase().contains(term)))
+                    .toList();
+        }
+        return filteredRepo;
+    }
 }
