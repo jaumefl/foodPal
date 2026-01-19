@@ -31,7 +31,7 @@ public class RecipePdfExporter {
             int i = 1;
             for (var step : recipe.steps) {
                 writer.write(i++ + ". " + step + "\n");
-            } //TODO: Change if we want to turn steps into a string.
+            }
 
         } catch (IOException e) {
             System.err.println("Could not export recipe: " + e.getMessage());

@@ -99,7 +99,6 @@ public class LoginTest {
      * @deprecated
      * The following test doesn't actually work correctly due to the way the function for
      server address validation works.
-    //TODO:
      *
     */
     /*
