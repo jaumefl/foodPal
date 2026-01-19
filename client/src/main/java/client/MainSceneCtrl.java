@@ -8,10 +8,7 @@ import commons.Config;
 import commons.dto.RecipeDTO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
@@ -46,6 +43,19 @@ public class MainSceneCtrl {
     @FXML
     private TextField searchField;
 
+    @FXML
+    private void switchLanguageEn() { changeLanguage("en"); }
+
+    @FXML
+    private void switchLanguageNl() { changeLanguage("nl"); }
+
+    @FXML
+    private void switchLanguageDe() { changeLanguage("de"); }
+
+    @FXML private Button favFilterBtn;
+
+    @FXML private MenuButton languageMenu;
+
     //Inherits from all recipes.
     private List<RecipeDTO> filteredRecipes;
 
@@ -72,6 +82,35 @@ public class MainSceneCtrl {
         this.downloadService = downloadService;
     }
 
+    /**
+     * Changes the language toggled from mainScene
+     * it then sends a language to restart the pages
+     * with that language.
+     * @param langCode the language selected
+     */
+    private void changeLanguage(String langCode) {
+        config.language = langCode;
+        configUtils.write(config);
+
+        updateLanguageMenuText(langCode);
+
+        //live switching requires reloading the FXML with the new bundle.
+        //this method should be in PrimaryCtrl
+        //primaryCtrl.reloadMainScene(langCode);
+    }
+
+    /**
+     * Updates the flag and text on the dropdown button itself
+     */
+    private void updateLanguageMenuText(String langCode) {
+        String display;
+        switch (langCode.toLowerCase()) {
+            case "nl" -> display = "🇳🇱 Dutch";
+            case "de" -> display = "🇩🇪 German";
+            default -> display = "🇺🇸 English";
+        }
+        languageMenu.setText(display);
+    }
 
     @FXML
     public void goToUserManagement() {
@@ -95,6 +134,7 @@ public class MainSceneCtrl {
             config.favoriteRecipeIds = new ArrayList<>();
         }
         this.favorites = new HashSet<>(config.favoriteRecipeIds);
+        updateLanguageMenuText(config.language);
 
         //Use the esc button to clear search
         searchField.setOnKeyPressed(e -> {
@@ -189,6 +229,11 @@ public class MainSceneCtrl {
     @FXML
     public void toggleFavoritesFilter() {
         favoritesOnlyMode = !favoritesOnlyMode;
+        if (favoritesOnlyMode) {
+            favFilterBtn.setStyle("-fx-background-color: #ffca28; -fx-text-fill: black;"); // Gold highlight
+        } else {
+            favFilterBtn.setStyle(""); // Reset to default
+        }
         refreshRecipes(searchField.getText());
     }
 
@@ -229,6 +274,8 @@ public class MainSceneCtrl {
         }
         config.favoriteRecipeIds = new ArrayList<>(favorites);
         configUtils.write(config);
+        refreshRecipes(searchField.getText());
+        recipeList.refresh();
         render(filteredRecipes);
     }
 
