@@ -165,11 +165,6 @@ public class MainSceneCtrl {
         try {
             server.deleteRecipe(selected.id);
 
-            // update favorites config
-            favorites.remove(selected.id);
-            config.favoriteRecipeIds = new ArrayList<>(favorites);
-            configUtils.write(config);
-
             // clear details panel
             recipeTitleLabel.setText("");
             detailIngredientList.getItems().clear();
