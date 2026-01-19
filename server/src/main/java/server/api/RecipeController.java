@@ -73,6 +73,7 @@ public class RecipeController {
     /**
      * Sends a get request to server which is then processed in server utils.
      * @param query terms used for searching
+     * @param languages languages to filter by
      * @return list of recipes in server.
      */
     @GetMapping("/")

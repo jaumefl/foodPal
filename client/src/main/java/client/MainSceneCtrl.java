@@ -57,10 +57,6 @@ public class MainSceneCtrl {
 
     @FXML private Button favFilterBtn;
 
-    @FXML private MenuButton languageMenu;
-
-    @FXML private MenuButton languageFilterMenu;
-
     @FXML private CheckMenuItem englishFilter;
     @FXML private CheckMenuItem dutchFilter;
     @FXML private CheckMenuItem germanFilter;
@@ -103,25 +99,6 @@ public class MainSceneCtrl {
     private void changeLanguage(String langCode) {
         config.language = langCode;
         configUtils.write(config);
-
-        updateLanguageMenuText(langCode);
-
-        //live switching requires reloading the FXML with the new bundle.
-        //this method should be in PrimaryCtrl
-        //primaryCtrl.reloadMainScene(langCode);
-    }
-
-    /**
-     * Updates the flag and text on the dropdown button itself
-     */
-    private void updateLanguageMenuText(String langCode) {
-        String display;
-        switch (langCode.toLowerCase()) {
-            case "nl" -> display = "Dutch";
-            case "de" -> display = "German";
-            default -> display = "English";
-        }
-        languageMenu.setText(display);
     }
 
     @FXML
@@ -149,7 +126,6 @@ public class MainSceneCtrl {
             selectedLanguages = new ArrayList<>(config.languageFilter);
         }
         this.favorites = new HashSet<>(config.favoriteRecipeIds);
-        updateLanguageMenuText(config.language);
         updateLanguageFilterCheckboxes();
 
         //Use the esc button to clear search
@@ -542,7 +518,7 @@ public class MainSceneCtrl {
     @FXML
     public void toggleLanguageFilter(ActionEvent event) {
         CheckMenuItem source = (CheckMenuItem) event.getSource();
-        String language = source.getText().toLowerCase();
+        String language = source.getText().toLowerCase().replace("show ", "").replace(" recipes", "");
 
         if (source.isSelected()) {
             if (!selectedLanguages.contains(language)) {

@@ -190,9 +190,9 @@ public class ServerUtils {
      * Contacts server and asks for list of recipes.
      *
      * @param query the terms used for searching
+     * @param languages the languages to filter by; when null or empty, no language filter is applied
      * @return - returns a list of all the recipes inside the database.
      */
-
     public List<RecipeDTO> getAllRecipes(String query, List<String> languages) {
         WebTarget target = ClientBuilder.newClient()
                 .target(server + "api/recipes/")
