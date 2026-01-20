@@ -5,4 +5,6 @@ public class ShoppingListEntry {
     public double amount;
     public Unit unit;
     public Long recipeId;
+    public long ingredientId;
+
 }
