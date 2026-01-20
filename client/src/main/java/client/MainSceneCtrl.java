@@ -5,7 +5,10 @@ import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Config;
+import commons.ShoppingListEntry;
 import commons.dto.RecipeDTO;
+import commons.dto.RecipeIngredientDTO;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -67,7 +70,7 @@ public class MainSceneCtrl {
     //Inherits from all recipes.
     private List<RecipeDTO> filteredRecipes;
 
-    //To stop calling server every time, i get everything once, and then refresh it if it gets messed up.
+    //To stop calling server every time, I get everything once, and then refresh it if it gets messed up.
     private List<RecipeDTO> allRecipes;
 
     /**
@@ -361,29 +364,6 @@ public class MainSceneCtrl {
     }
 
 
-    /**
-     * Refreshes recipes each time a new one is added.
-     * The recipes are also filtered.
-     * Now checks if we are in favorite mode, if we are,
-     * then it filters by the config fav list.
-     * @param query filters list by terms (each term is separated by space)
-     */
-    public void refreshRecipes(String query) {
-        System.out.println("Refreshing recipes with query: " + query);
-
-        // Get the latest recipes from the server as DTOs
-        List<RecipeDTO> serverRecipes = server.getAllRecipes(query, selectedLanguages);
-
-        if (favoritesOnlyMode) {
-            // Filter the server results by your local favorites list
-            filteredRecipes = serverRecipes.stream()
-                    .filter(r -> favorites.contains(r.id))
-                    .toList();
-        } else {
-            filteredRecipes = serverRecipes;
-        }
-        render(filteredRecipes);
-    }
 
     /**
      * Sort the lists by what the user chooses
@@ -424,26 +404,30 @@ public class MainSceneCtrl {
 
 
 
-    public void filterByCaloriesAndPantry(Integer min, Integer max, List<String> pantryItems, boolean onlyMode) {
-        List<RecipeDTO> recipes = server.getAllRecipes("");
-        // calories
-        if (min != null) {
-            recipes = recipes.stream()
-                    .filter(r -> r.calories >= min)
-                    .toList();
-        }
-        if (max != null) {
-            recipes = recipes.stream()
-                    .filter(r -> r.calories <= max)
-                    .toList();
-        }
+//    public void filterByCaloriesAndPantry(Integer min, Integer max, List<String> pantryItems, boolean onlyMode) {
+//        List<RecipeDTO> recipes = server.getAllRecipes("");
+//        // calories
+//        if (min != null) {
+//            recipes = recipes.stream()
+//                    .filter(r -> r.calories >= min)
+//                    .toList();
+//        }
+//        if (max != null) {
+//            recipes = recipes.stream()
+//                    .filter(r -> r.calories <= max)
+//                    .toList();
+//        }
+//
+//        if (!pantryItems.isEmpty()) {
+//            recipes = recipes.stream().filter(r -> matchesPantry(r, pantryItems, onlyMode)).toList();
+//        }
+//
+//        render(recipes);
+//    }
 
-        if (!pantryItems.isEmpty()) {
-            recipes = recipes.stream().filter(r -> matchesPantry(r, pantryItems, onlyMode)).toList();
-        }
 
-        render(recipes);
-    }
+
+
     private boolean matchesPantry(
             RecipeDTO recipe,
             java.util.List<String> pantry,
@@ -598,4 +582,111 @@ public class MainSceneCtrl {
         configUtils.write(config);
         refreshRecipes(searchField.getText());
     }
+    private boolean pantryFilterActive = false;
+    private Integer filterMinCalories = null;
+    private Integer filterMaxCalories = null;
+    private List<String> filterSelectedPantry = List.of();
+    private boolean filterOnlyMode = false;
+
+
+
+
+
+
+
+    public void filterByCaloriesAndPantry(
+            Integer minCalories,
+            Integer maxCalories,
+            ObservableList<String> selectedIngredients,
+            boolean onlyMode
+    ) {
+        pantryFilterActive = true;
+        filterMinCalories = minCalories;
+        filterMaxCalories = maxCalories;
+        filterSelectedPantry = new ArrayList<>(selectedIngredients);
+        filterOnlyMode = onlyMode;
+
+        // apply using the same query + language filters currently on screen
+        refreshRecipes(searchField.getText());
+    }
+    public void clearPantryFilters() {
+        pantryFilterActive = false;
+        filterMinCalories = null;
+        filterMaxCalories = null;
+        filterSelectedPantry = List.of();
+        filterOnlyMode = false;
+    }
+    public void refreshRecipes(String query) {
+
+        List<RecipeDTO> serverRecipes = server.getAllRecipes(query, selectedLanguages);
+
+        // favorites mode (keep your existing behavior)
+        if (favoritesOnlyMode) {
+            serverRecipes = serverRecipes.stream()
+                    .filter(r -> favorites.contains(r.id))
+                    .toList();
+        }
+
+        // pantry filter mode (NEW)
+        if (pantryFilterActive) {
+
+            Map<String, ShoppingListEntry> pantry = pantryByName();
+
+            serverRecipes = serverRecipes.stream()
+                    .filter(r -> filterMinCalories == null || r.calories >= filterMinCalories)
+                    .filter(r -> filterMaxCalories == null || r.calories <= filterMaxCalories)
+                    .filter(r -> pantryTextMatch(r, filterSelectedPantry, filterOnlyMode))
+                    //.filter(r -> pantryCanCook(r, pantry)) TODO: precise qunatitys.
+                    .toList();
+        }
+
+        filteredRecipes = serverRecipes;     // IMPORTANT
+        render(filteredRecipes);
+    }
+    private boolean pantryTextMatch(RecipeDTO r, List<String> selected, boolean onlyMode) {
+        if (selected == null || selected.isEmpty()) return true;
+        if (r.ingredients == null) return false;
+
+        var recipeNames = r.ingredients.stream()
+                .map(i -> i.name == null ? "" : i.name.trim().toLowerCase())
+                .toList();
+
+        var selectedNorm = selected.stream()
+                .map(s -> s == null ? "" : s.trim().toLowerCase())
+                .toList();
+
+        if (onlyMode) {
+            // recipe ⊆ selected
+            return recipeNames.stream().allMatch(selectedNorm::contains);
+        } else {
+            // selected ⊆ recipe
+            return selectedNorm.stream().allMatch(recipeNames::contains);
+        }
+    }
+    private Map<String, ShoppingListEntry> pantryByName() {
+        Config config = configUtils.read();
+
+        Map<String, ShoppingListEntry> map = new HashMap<>();
+        for (ShoppingListEntry e : config.pantryList) {
+            if (e.ingredientName == null) continue;
+            map.put(e.ingredientName.trim().toLowerCase(), e);
+        }
+        return map;
+    }
+
+    private boolean pantryCanCook(RecipeDTO recipe, Map<String, ShoppingListEntry> pantry) { //TODO.
+        if (recipe.ingredients == null) return false;
+
+        for (RecipeIngredientDTO req : recipe.ingredients) {
+            if (req.name == null) return false;
+
+            ShoppingListEntry have = pantry.get(req.name.trim().toLowerCase());
+            if (have == null) return false;
+
+            if (have.unit != req.unit) return false;
+            if (have.amount < req.amount) return false;
+        }
+        return true;
+    }
+
 }

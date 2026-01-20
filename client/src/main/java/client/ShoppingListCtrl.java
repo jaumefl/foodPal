@@ -123,14 +123,43 @@ public class ShoppingListCtrl {
                 if (entry == null) return;
 
                 Config config = configUtils.read();
+
+                // Remove from shopping list
                 config.shoppingList.remove(entry);
 
-                entry.recipeId = null; // IMPORTANT
-                config.pantryList.add(entry);
+                String nameKey = entry.ingredientName.trim().toLowerCase();
+                Unit unit = entry.unit;
+
+                // Try to find an existing pantry entry
+                ShoppingListEntry existing = null;
+                for (ShoppingListEntry p : config.pantryList) {
+                    if (p.ingredientName != null
+                            && p.unit == unit
+                            && p.ingredientName.trim().toLowerCase().equals(nameKey)) {
+                        existing = p;
+                        break;
+                    }
+                }
+
+                if (existing != null) {
+                    // Merge amounts
+                    existing.amount += entry.amount;
+                } else {
+                    // Create new pantry entry
+                    ShoppingListEntry pantryEntry = new ShoppingListEntry();
+                    pantryEntry.ingredientName = entry.ingredientName;
+                    pantryEntry.amount = entry.amount;
+                    pantryEntry.unit = entry.unit;
+                    pantryEntry.recipeId = null;
+
+                    config.pantryList.add(pantryEntry);
+                }
 
                 configUtils.write(config);
                 refresh();
             }
+
+
             private void deleteItem() {
                 ShoppingListEntry entry = getItem();
                 if (entry == null) return;
@@ -208,6 +237,7 @@ public class ShoppingListCtrl {
             private final TextField amountField = new TextField();
             private final ComboBox<Unit> unitBox = new ComboBox<>();
             private final Button deleteBtn = new Button("delete");
+            private final Button saveBtn = new Button("Save");
 
             private final HBox container = new HBox(10);
 
@@ -220,6 +250,9 @@ public class ShoppingListCtrl {
                 );
 
                 deleteBtn.setOnAction(e -> deleteFromPantry());
+                container.getChildren().add(saveBtn);
+                saveBtn.setOnAction(e -> savePantry());
+
             }
 
             private void deleteFromPantry() {
@@ -227,10 +260,36 @@ public class ShoppingListCtrl {
                 if (entry == null) return;
 
                 Config config = configUtils.read();
-                config.pantryList.remove(entry);
+
+                config.pantryList.removeIf(e ->
+                        e.ingredientName.equals(entry.ingredientName)
+                                && e.unit == entry.unit
+                                && Double.compare(e.amount, entry.amount) == 0
+                );
+
                 configUtils.write(config);
                 refresh();
             }
+
+            private void savePantry() {
+                ShoppingListEntry entry = getItem();
+                if (entry == null) return;
+
+                try {
+                    entry.amount = Double.parseDouble(amountField.getText().replace(',', '.'));
+                    entry.unit = unitBox.getValue();
+
+                    if (entry.unit == null) throw new IllegalArgumentException();
+
+                    Config config = configUtils.read();
+                    configUtils.write(config);
+                    pantryListView.refresh();
+
+                } catch (Exception e) {
+                    new Alert(Alert.AlertType.ERROR, "Invalid values").show();
+                }
+            }
+
 
             @Override
             protected void updateItem(ShoppingListEntry item, boolean empty) {
@@ -276,7 +335,7 @@ public class ShoppingListCtrl {
         Config config = configUtils.read();
         config.pantryList.clear();
         configUtils.write(config);
-        shoppingListView.getItems().clear();
+        pantryListView.getItems().clear();
     }
 
 

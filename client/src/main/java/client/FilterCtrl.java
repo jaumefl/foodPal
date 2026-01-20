@@ -4,11 +4,16 @@ import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Config;
+import commons.ShoppingListEntry;
+import commons.dto.RecipeDTO;
+import commons.dto.RecipeIngredientDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TextField;
+
+import java.util.Map;
 
 public class FilterCtrl {
 
@@ -70,21 +75,28 @@ public class FilterCtrl {
     }
 
 
-    @FXML
-    private void onResetFilters() {
-            primaryCtrl.mainSceneCtrl.bigRefresh();
+    public void onResetFilters() {
+        primaryCtrl.mainSceneCtrl.clearPantryFilters();
+        primaryCtrl.mainSceneCtrl.bigRefresh();
     }
+
     @FXML
     public void initialize() {
-        Config config = configUtils.read();
-
-        pantryIngredientList.getItems().setAll(
-                config.pantryList.stream().map(e -> e.ingredientName).distinct().sorted().toList()
-        );
-
         pantryIngredientList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-        includeRadio.setSelected(true); // default
+
+        includeRadio.setSelected(true);
+
+        loadPantryIngredients();
     }
+
+
+    public void loadPantryIngredients() {
+        Config config = configUtils.read();
+        pantryIngredientList.getItems().setAll(config.pantryList.stream().map(e -> e.ingredientName).distinct().sorted().toList());
+    }
+
+
+
 
 }
 

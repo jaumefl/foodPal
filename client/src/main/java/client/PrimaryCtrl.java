@@ -1,7 +1,6 @@
 package client;
 
 import client.utils.ServerUtils;
-import com.google.inject.Inject;
 import commons.LoginData;
 import commons.dto.RecipeDTO;
 import client.model.RecipeIngredientDraft;
@@ -21,6 +20,7 @@ public class PrimaryCtrl {
     private Scene signUpScene;
     private Scene orderScene;
     private Scene filterScene;
+    private FilterCtrl filterCtrl;
     private Scene userMangerScene;
     public LoginData loggedInUser; //Current user logged in.
     public Scene recipePopupScene;
@@ -94,6 +94,7 @@ public class PrimaryCtrl {
         this.ingredientManagerScene = new Scene(ingredientManager.getValue());
         this.addIngredientScene = new Scene(addIngredient.getValue());
         this.addRecipeCtrl=addRecipe.getKey();
+        this.filterCtrl=filter.getKey();
         // SHOPPING LIST SCENE SETUP
         this.shoppingListScene = new Scene(shoppingList.getValue());
         this.shoppingListCtrl = shoppingList.getKey();
@@ -136,6 +137,7 @@ public class PrimaryCtrl {
         Stage popupStage = new Stage();
         popupStage.setTitle("Filter");
         popupStage.setScene(filterScene);
+        filterCtrl.loadPantryIngredients();
         popupStage.show();
     }
 
@@ -192,6 +194,7 @@ public class PrimaryCtrl {
         popupStage.initOwner(stage);
         popupStage.show();
     }
+
 
 
 }
