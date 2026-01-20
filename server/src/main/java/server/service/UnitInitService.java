@@ -18,11 +18,11 @@ public class UnitInitService {
     public void init() {
         seed("g", "MASS", 1.0);
         seed("kg", "MASS", 1000.0);
-        seed("pcs", "COUNT", null);
-        seed("pinch", "OTHER", null);
-        seed("teaspoon", "OTHER", null);
-        seed("tablespoon", "OTHER", null);
-        seed("cup", "OTHER", null);
+        seed("pcs", "COUNT", 100);
+        seed("pinch", "OTHER", 0.3);
+        seed("teaspoon", "OTHER", 5);
+        seed("tablespoon", "OTHER", 15);
+        seed("cup", "OTHER", 250);
     }
 
     private void seed(String name, String category, Double gramsFactor) {
