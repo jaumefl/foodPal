@@ -382,4 +382,13 @@ public class ServerUtils {
             );
         }
     }
+
+    public RecipeDTO getRecipeById(long id) {
+        return ClientBuilder.newClient()
+                .target(server)
+                .path("api/recipes/" + id)
+                .request()
+                .get(RecipeDTO.class);
+    }
+
 }
