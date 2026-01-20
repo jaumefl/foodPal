@@ -43,7 +43,8 @@ public class ShoppingListCtrl {
 
     @FXML
     public void initialize() {
-        setupCellFactory();
+        setupShoppingCellFactory();
+        setupPantryCellFactory();
         refresh();
     }
 
@@ -61,12 +62,13 @@ public class ShoppingListCtrl {
 
             }
         }
+        pantryListView.getItems().setAll(config.pantryList);
         shoppingListView.getItems().setAll(config.shoppingList);
     }
 
 
 
-    private void setupCellFactory() {
+    private void setupShoppingCellFactory() {
         shoppingListView.setCellFactory(list -> new ListCell<>() {
 
             private final Label displayLabel = new Label();   // shows "Ingredient (Recipe)" or just "Ingredient"
@@ -198,15 +200,81 @@ public class ShoppingListCtrl {
         });
     }
 
+
+    private void setupPantryCellFactory() {
+        pantryListView.setCellFactory(list -> new ListCell<>() {
+
+            private final Label label = new Label();
+            private final TextField amountField = new TextField();
+            private final ComboBox<Unit> unitBox = new ComboBox<>();
+            private final Button deleteBtn = new Button("delete");
+
+            private final HBox container = new HBox(10);
+
+            {
+                unitBox.getItems().setAll(Unit.values());
+                amountField.setPrefWidth(70);
+
+                container.getChildren().addAll(
+                        label, amountField, unitBox, deleteBtn
+                );
+
+                deleteBtn.setOnAction(e -> deleteFromPantry());
+            }
+
+            private void deleteFromPantry() {
+                ShoppingListEntry entry = getItem();
+                if (entry == null) return;
+
+                Config config = configUtils.read();
+                config.pantryList.remove(entry);
+                configUtils.write(config);
+                refresh();
+            }
+
+            @Override
+            protected void updateItem(ShoppingListEntry item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setGraphic(null);
+                    return;
+                }
+
+                label.setText(item.ingredientName);
+                amountField.setText(String.format("%.2f", item.amount));
+                unitBox.setValue(item.unit);
+
+                setGraphic(container);
+            }
+        });
+    }
+    @FXML
+    private void downloadShopping() {
+        downloadList("shopping.txt", configUtils.read().shoppingList, true);
+    }
+
+    @FXML
+    private void downloadPantry() {
+        downloadList("pantry.txt", configUtils.read().pantryList, false);
+    }
+
 //    @FXML
 //    private void addManualItem() {
 //
 //    }
 
     @FXML
-    private void resetList() {
+    private void resetShopping() {
         Config config = configUtils.read();
         config.shoppingList.clear();
+        configUtils.write(config);
+        shoppingListView.getItems().clear();
+    }
+    @FXML
+    private void resetPantry() {
+        Config config = configUtils.read();
+        config.pantryList.clear();
         configUtils.write(config);
         shoppingListView.getItems().clear();
     }
@@ -217,49 +285,36 @@ public class ShoppingListCtrl {
         primaryCtrl.showMainMenu();
     }
 
-    @FXML
-    private void downloadShoppingList() {
-        Config config = configUtils.read();
+    private void downloadList(String filename, java.util.List<ShoppingListEntry> list, boolean showRecipe) {
 
-        if (config.shoppingList.isEmpty()) {
-            new Alert(Alert.AlertType.INFORMATION, "Shopping list is empty").show();
+        if (list.isEmpty()) {
+            new Alert(Alert.AlertType.INFORMATION, "List is empty").show();
             return;
         }
 
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Save Shopping List");
-        fileChooser.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("Text file (*.txt)", "*.txt")
-        );
-        fileChooser.setInitialFileName("shopping-list.txt");
+        FileChooser chooser = new FileChooser();
+        chooser.setInitialFileName(filename);
 
-        File file = fileChooser.showSaveDialog(
+        File file = chooser.showSaveDialog(
                 shoppingListView.getScene().getWindow()
         );
 
         if (file == null) return;
 
-        try (PrintWriter writer = new PrintWriter(file)) {
-            for (ShoppingListEntry entry : config.shoppingList) {
+        try (PrintWriter w = new PrintWriter(file)) {
+            for (ShoppingListEntry e : list) {
+                String line = e.ingredientName + " - " + e.amount + " " + e.unit;
 
-                String line = entry.ingredientName +
-                        " - " + entry.amount + " " + entry.unit;
-
-                if (entry.recipeId != null) {
+                if (showRecipe && e.recipeId != null) {
                     try {
-                        String recipeName =
-                                server.getRecipeById(entry.recipeId).name;
-                        line += " (from " + recipeName + ")";
-                    } catch (Exception ignored) {
-                        // recipe deleted → ignore
-                    }
+                        line += " (" + server.getRecipeById(e.recipeId).name + ")";
+                    } catch (Exception ignored) {}
                 }
 
-                writer.println(line);
+                w.println(line);
             }
         } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR, "Failed to save file").show();
+            new Alert(Alert.AlertType.ERROR, "Failed to save").show();
         }
     }
-
 }

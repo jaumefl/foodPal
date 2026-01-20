@@ -336,18 +336,6 @@ public class ServerUtils {
         return response.readEntity(LoginData.class);
     }
 
-    /**
-     * Adds to shopping list
-     * @param dto the shooping list item to add.
-     * @return the response of server request.
-     */
-    public ShoppingListItemDTO addShoppingListItem(ShoppingListItemDTO dto) {
-        return ClientBuilder.newClient()
-                .target(server)
-                .path("api/shoppingList")
-                .request()
-                .post(Entity.json(dto), ShoppingListItemDTO.class);
-    }
     public void removeIngredientFromRecipe(long recipeId, long ingredientId) {
         var response = ClientBuilder.newClient()
                 .target(server + "api/recipes/" + recipeId + "/ingredients/" + ingredientId)
