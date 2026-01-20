@@ -191,5 +191,16 @@ public class RecipeController {
         return recipeIngredientRepo.save(ri);
     }
 
+    @GetMapping("/{id}")
+    public RecipeDTO getById(@PathVariable long id) {
+        Recipe recipe = recipeRepo.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Recipe Not Found: " + id
+                ));
+
+        return RecipeMapper.toDTO(recipe);
+    }
+
+
 
 }

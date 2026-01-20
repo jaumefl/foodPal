@@ -42,6 +42,9 @@
             <HBox>
                 <Button text="← Back"
                         onAction="#goBack"/>
+                <Button text="Download shopping list"
+                        onAction="#downloadShoppingList"/>
+
             </HBox>
 
         </VBox>

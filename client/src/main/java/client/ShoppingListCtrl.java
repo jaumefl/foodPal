@@ -11,7 +11,10 @@ import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.concurrent.Task;
 import javafx.application.Platform;
+import javafx.stage.FileChooser;
 
+import java.io.File;
+import java.io.PrintWriter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -197,4 +200,50 @@ public class ShoppingListCtrl {
     private void goBack() {
         primaryCtrl.showMainMenu();
     }
+
+    @FXML
+    private void downloadShoppingList() {
+        Config config = configUtils.read();
+
+        if (config.shoppingList.isEmpty()) {
+            new Alert(Alert.AlertType.INFORMATION, "Shopping list is empty").show();
+            return;
+        }
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save Shopping List");
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Text file (*.txt)", "*.txt")
+        );
+        fileChooser.setInitialFileName("shopping-list.txt");
+
+        File file = fileChooser.showSaveDialog(
+                shoppingListView.getScene().getWindow()
+        );
+
+        if (file == null) return;
+
+        try (PrintWriter writer = new PrintWriter(file)) {
+            for (ShoppingListEntry entry : config.shoppingList) {
+
+                String line = entry.ingredientName +
+                        " - " + entry.amount + " " + entry.unit;
+
+                if (entry.recipeId != null) {
+                    try {
+                        String recipeName =
+                                server.getRecipeById(entry.recipeId).name;
+                        line += " (from " + recipeName + ")";
+                    } catch (Exception ignored) {
+                        // recipe deleted → ignore
+                    }
+                }
+
+                writer.println(line);
+            }
+        } catch (Exception e) {
+            new Alert(Alert.AlertType.ERROR, "Failed to save file").show();
+        }
+    }
+
 }
