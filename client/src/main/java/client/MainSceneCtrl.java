@@ -585,30 +585,21 @@ public class MainSceneCtrl {
     private boolean pantryFilterActive = false;
     private Integer filterMinCalories = null;
     private Integer filterMaxCalories = null;
-    private List<String> filterSelectedPantry = List.of();
+    private List<ShoppingListEntry> filterSelectedPantry = List.of();
+
     private boolean filterOnlyMode = false;
-
-
-
-
-
-
-
-    public void filterByCaloriesAndPantry(
-            Integer minCalories,
-            Integer maxCalories,
-            ObservableList<String> selectedIngredients,
-            boolean onlyMode
-    ) {
+    public void filterByCaloriesAndPantry(Integer minCalories, Integer maxCalories,
+                                          List<ShoppingListEntry> selectedPantry,
+                                          boolean onlyMode) {
         pantryFilterActive = true;
         filterMinCalories = minCalories;
         filterMaxCalories = maxCalories;
-        filterSelectedPantry = new ArrayList<>(selectedIngredients);
+        filterSelectedPantry = (selectedPantry == null) ? List.of() : new ArrayList<>(selectedPantry);
         filterOnlyMode = onlyMode;
 
-        // apply using the same query + language filters currently on screen
         refreshRecipes(searchField.getText());
     }
+
     public void clearPantryFilters() {
         pantryFilterActive = false;
         filterMinCalories = null;
@@ -643,26 +634,29 @@ public class MainSceneCtrl {
         filteredRecipes = serverRecipes;     // IMPORTANT
         render(filteredRecipes);
     }
-    private boolean pantryTextMatch(RecipeDTO r, List<String> selected, boolean onlyMode) {
+    private boolean pantryTextMatch(RecipeDTO r, List<ShoppingListEntry> selected, boolean onlyMode) {
         if (selected == null || selected.isEmpty()) return true;
         if (r.ingredients == null) return false;
 
         var recipeNames = r.ingredients.stream()
                 .map(i -> i.name == null ? "" : i.name.trim().toLowerCase())
+                .filter(s -> !s.isBlank())
                 .toList();
 
-        var selectedNorm = selected.stream()
-                .map(s -> s == null ? "" : s.trim().toLowerCase())
+        // treat selection as a set of ingredient names (ignore amount/unit for now)
+        var selectedNames = selected.stream()
+                .map(e -> e.ingredientName == null ? "" : e.ingredientName.trim().toLowerCase())
+                .filter(s -> !s.isBlank())
+                .distinct()
                 .toList();
 
         if (onlyMode) {
-            // recipe ⊆ selected
-            return recipeNames.stream().allMatch(selectedNorm::contains);
+            return recipeNames.stream().allMatch(selectedNames::contains);
         } else {
-            // selected ⊆ recipe
-            return selectedNorm.stream().allMatch(recipeNames::contains);
+            return selectedNames.stream().allMatch(recipeNames::contains);
         }
     }
+
     private Map<String, ShoppingListEntry> pantryByName() {
         Config config = configUtils.read();
 

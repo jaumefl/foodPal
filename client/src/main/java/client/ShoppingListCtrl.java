@@ -11,7 +11,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.concurrent.Task;
 import javafx.stage.FileChooser;
-
 import java.io.File;
 import java.io.PrintWriter;
 import java.util.HashMap;
@@ -133,9 +132,7 @@ public class ShoppingListCtrl {
                 // Try to find an existing pantry entry
                 ShoppingListEntry existing = null;
                 for (ShoppingListEntry p : config.pantryList) {
-                    if (p.ingredientName != null
-                            && p.unit == unit
-                            && p.ingredientName.trim().toLowerCase().equals(nameKey)) {
+                    if (p.ingredientName != null && p.unit == unit && p.ingredientName.trim().toLowerCase().equals(nameKey)) {
                         existing = p;
                         break;
                     }
@@ -161,15 +158,17 @@ public class ShoppingListCtrl {
 
 
             private void deleteItem() {
-                ShoppingListEntry entry = getItem();
-                if (entry == null) return;
+                int idx = getIndex();
+                if (idx < 0) return;
 
                 Config config = configUtils.read();
-                config.shoppingList.remove(entry);
-                configUtils.write(config);
-
-                shoppingListView.getItems().remove(entry);
+                if (idx >= 0 && idx < config.shoppingList.size()) {
+                    config.shoppingList.remove(idx);
+                    configUtils.write(config);
+                }
+                shoppingListView.getItems().remove(idx);
             }
+
 
             @Override
             protected void updateItem(ShoppingListEntry item, boolean empty) {
@@ -256,20 +255,19 @@ public class ShoppingListCtrl {
             }
 
             private void deleteFromPantry() {
-                ShoppingListEntry entry = getItem();
-                if (entry == null) return;
+                int idx = getIndex();
+                if (idx < 0) return;
 
                 Config config = configUtils.read();
 
-                config.pantryList.removeIf(e ->
-                        e.ingredientName.equals(entry.ingredientName)
-                                && e.unit == entry.unit
-                                && Double.compare(e.amount, entry.amount) == 0
-                );
+                if (idx >= 0 && idx < config.pantryList.size()) {
+                    config.pantryList.remove(idx);
+                    configUtils.write(config);
+                }
 
-                configUtils.write(config);
                 refresh();
             }
+
 
             private void savePantry() {
                 ShoppingListEntry entry = getItem();
@@ -282,15 +280,21 @@ public class ShoppingListCtrl {
                     if (entry.unit == null) throw new IllegalArgumentException();
 
                     Config config = configUtils.read();
-                    configUtils.write(config);
+                    int idx = getIndex();
+                    if (idx >= 0 && idx < config.pantryList.size()) {
+                        // Keep ingredientName + recipeId as-is; only update amount/unit
+                        ShoppingListEntry stored = config.pantryList.get(idx);
+                        stored.amount = entry.amount;
+                        stored.unit = entry.unit;
+                        configUtils.write(config);
+                    }
+
                     pantryListView.refresh();
 
                 } catch (Exception e) {
                     new Alert(Alert.AlertType.ERROR, "Invalid values").show();
                 }
             }
-
-
             @Override
             protected void updateItem(ShoppingListEntry item, boolean empty) {
                 super.updateItem(item, empty);
@@ -299,7 +303,6 @@ public class ShoppingListCtrl {
                     setGraphic(null);
                     return;
                 }
-
                 label.setText(item.ingredientName);
                 amountField.setText(String.format("%.2f", item.amount));
                 unitBox.setValue(item.unit);
@@ -354,9 +357,7 @@ public class ShoppingListCtrl {
         FileChooser chooser = new FileChooser();
         chooser.setInitialFileName(filename);
 
-        File file = chooser.showSaveDialog(
-                shoppingListView.getScene().getWindow()
-        );
+        File file = chooser.showSaveDialog(shoppingListView.getScene().getWindow());
 
         if (file == null) return;
 
@@ -369,7 +370,6 @@ public class ShoppingListCtrl {
                         line += " (" + server.getRecipeById(e.recipeId).name + ")";
                     } catch (Exception ignored) {}
                 }
-
                 w.println(line);
             }
         } catch (Exception e) {

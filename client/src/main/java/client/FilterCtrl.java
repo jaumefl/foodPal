@@ -5,14 +5,11 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Config;
 import commons.ShoppingListEntry;
-import commons.dto.RecipeDTO;
-import commons.dto.RecipeIngredientDTO;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
-import javafx.scene.control.ListView;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.SelectionMode;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
+import java.util.List;
 import java.util.Map;
 
 public class FilterCtrl {
@@ -23,7 +20,7 @@ public class FilterCtrl {
     private TextField maxCaloriesField;
 
     @FXML
-    private ListView<String> pantryIngredientList;
+    private ListView<ShoppingListEntry> pantryIngredientList;
 
     @FXML
     private RadioButton includeRadio;
@@ -65,8 +62,8 @@ public class FilterCtrl {
         Integer min = readIntOrNull(minCaloriesField);
         Integer max = readIntOrNull(maxCaloriesField);
 
-        var selectedPantry =
-                pantryIngredientList.getSelectionModel().getSelectedItems();
+        var selectedPantry = List.copyOf(pantryIngredientList.getSelectionModel().getSelectedItems());
+
 
         boolean onlyMode = onlyRadio.isSelected();
 
@@ -82,21 +79,68 @@ public class FilterCtrl {
 
     @FXML
     public void initialize() {
-        pantryIngredientList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        pantryIngredientList.getSelectionModel()
+                .setSelectionMode(SelectionMode.MULTIPLE);
 
         includeRadio.setSelected(true);
 
         loadPantryIngredients();
+
+        pantryIngredientList.setCellFactory(list ->
+                new ListCell<>() {
+
+                    private final CheckBox checkBox = new CheckBox();
+
+                    {
+                        checkBox.setOnAction(e -> {
+                            if (checkBox.isSelected()) {
+                                pantryIngredientList.getSelectionModel()
+                                        .select(getItem());
+                            } else {
+                                pantryIngredientList.getSelectionModel()
+                                        .clearSelection(getIndex());
+                            }
+                        });
+                    }
+
+                    @Override
+                    protected void updateItem(ShoppingListEntry item, boolean empty) {
+                        super.updateItem(item, empty);
+
+                        if (empty || item == null) {
+                            setGraphic(null);
+                            return;
+                        }
+
+                        checkBox.setText(
+                                item.ingredientName + " – " +
+                                        String.format("%.2f", item.amount) + " " + item.unit
+                        );
+
+                        checkBox.setSelected(
+                                pantryIngredientList.getSelectionModel()
+                                        .getSelectedItems()
+                                        .contains(item)
+                        );
+
+                        setGraphic(checkBox);
+                    }
+                }
+        );
+
+        pantryIngredientList.getSelectionModel()
+                .getSelectedItems()
+                .addListener((ListChangeListener<ShoppingListEntry>) c ->
+                        pantryIngredientList.refresh()
+                );
     }
+
 
 
     public void loadPantryIngredients() {
         Config config = configUtils.read();
-        pantryIngredientList.getItems().setAll(config.pantryList.stream().map(e -> e.ingredientName).distinct().sorted().toList());
+        pantryIngredientList.getItems().setAll(config.pantryList);
     }
-
-
-
 
 }
 
