@@ -23,8 +23,6 @@ public class RecipeMapper {
         dto.id = recipe.id;
         dto.name = recipe.name;
         dto.language = recipe.language;
-
-        dto.cookingTools = recipe.cookingTools;
         dto.steps = recipe.steps;
 
         dto.calories = recipe.getCalories();
@@ -50,7 +48,6 @@ public class RecipeMapper {
 
         Recipe recipe = new Recipe(
                 dto.name,
-                dto.cookingTools,
                 dto.steps,
                 creator   // inject LoginData separately, just in case it is deleted later
         );

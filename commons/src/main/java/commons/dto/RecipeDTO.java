@@ -13,8 +13,6 @@ public class RecipeDTO {
 
     public String language;
 
-    //This should be changed into the actual object instead of strings
-    public List<String> cookingTools;
     public List<RecipeIngredientDTO> ingredients;
     public List<String> steps;
 
