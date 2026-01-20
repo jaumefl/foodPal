@@ -28,10 +28,7 @@ import com.google.inject.Inject;
 import commons.LoginData;
 import commons.Config;
 import commons.Unit;
-import commons.dto.AddIngredientToRecipeRequest;
-import commons.dto.CreateRecipeRequest;
-import commons.dto.IngredientDTO;
-import commons.dto.RecipeDTO;
+import commons.dto.*;
 import jakarta.ws.rs.core.MediaType;
 import org.glassfish.jersey.client.ClientConfig;
 
@@ -175,6 +172,18 @@ public class ServerUtils {
 
     }
 
+
+    public List<UnitDTO> getAllUnits() {
+        UnitDTO[] array = ClientBuilder.newClient()
+                .target(server + "api/units/")
+                .request(MediaType.APPLICATION_JSON)
+                .get(UnitDTO[].class);
+
+        return Arrays.asList(array);
+    }
+
+
+
     /**
      * Contacts server and asks for list of recipes.
      *
@@ -256,27 +265,25 @@ public class ServerUtils {
      * @param recipeId ID of the recipe
      * @param ingredientId ID of the ingredient
      * @param amount Quantity of the ingredient in the recipe
-     * @param unit Measuring unit of the quantity.
+     * @param unitId Measuring unit of the quantity.
      */
     public void addIngredientToRecipe(long recipeId, long ingredientId,
-                                      int amount, Unit unit) {
+                                      double amount, long unitId) {
         System.out.println(">>> Calling addIngredientToRecipe REST endpoint");
-        AddIngredientToRecipeRequest request =
-                new AddIngredientToRecipeRequest();
+        AddIngredientToRecipeRequest request = new AddIngredientToRecipeRequest();
         request.ingredientId = ingredientId;
-        request.amount = amount;
-        request.unit = unit;
+        request.amount = (int)amount;
+        request.unitId = unitId;
 
         var response = ClientBuilder.newClient()
                 .target(server + "api/recipes/" + recipeId + "/ingredients")
                 .request(MediaType.APPLICATION_JSON)
-                .post(Entity.json(request)); //Converts DTO into JSON
+                .post(Entity.json(request));
 
         if (response.getStatus() < 200 || response.getStatus() >= 300) {
             throw new RuntimeException(
                     "Add ingredient failed: HTTP " + response.getStatus());
         }
-
     }
 
     /**

@@ -3,6 +3,7 @@ package server.api;
 import commons.Ingredient;
 import commons.Recipe;
 import commons.Recipe_Ingredient;
+import commons.Unit;
 import commons.dto.CreateRecipeRequest;
 import commons.dto.RecipeDTO;
 import commons.dto.mappers.RecipeMapper;
@@ -11,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import server.database.UnitRepository;
 import server.service.SearchRecipeService;
 import server.database.RecipeRepository;
 import server.database.IngredientRepository;
@@ -27,13 +29,16 @@ public class RecipeController {
     private final IngredientRepository ingredientRepo;
     private final RecipeIngredientRepository recipeIngredientRepo;
     private final SearchRecipeService searchService;
+    private final UnitRepository unitRepo;
 
     public RecipeController(RecipeRepository recipeRepo, IngredientRepository ingredientRepo,
-                            RecipeIngredientRepository recipeIngredientRepo, SearchRecipeService searchService) {
+                            RecipeIngredientRepository recipeIngredientRepo, SearchRecipeService searchService,
+                            UnitRepository unitRepo) {
         this.recipeRepo = recipeRepo;
         this.ingredientRepo = ingredientRepo;
         this.recipeIngredientRepo = recipeIngredientRepo;
         this.searchService = searchService;
+        this.unitRepo = unitRepo;
     }
 
     /**
@@ -173,36 +178,36 @@ public class RecipeController {
     @PostMapping("/{recipeId}/ingredients")
     public Recipe_Ingredient addIngredientToRecipe(
             @PathVariable long recipeId,
-            @RequestBody AddIngredientToRecipeRequest request){
-        System.out.println(">>> addIngredientToRecipe called");
-        System.out.println(">>> recipeId: " + recipeId);
-
-        /**
-         * When assigning ingredients to recipes, recipes need to be SAVED FIRST
-         * in order for them to have a valid id. This should help remind us.
-         */
-        Recipe recipe = recipeRepo.findById(recipeId).
-                orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Recipe Not Found:  " + recipeId
+            @RequestBody AddIngredientToRecipeRequest request
+    ) {
+        Recipe recipe = recipeRepo.findById(recipeId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Recipe Not Found: " + recipeId
                 ));
-        Ingredient ingredient = ingredientRepo.findById(request.ingredientId).orElseThrow();
+
+        Ingredient ingredient = ingredientRepo.findById(request.ingredientId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Ingredient Not Found: " + request.ingredientId
+                ));
+
+        Unit unit = unitRepo.findById(request.unitId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Unit Not Found: " + request.unitId
+                ));
 
         if (request.amount <= 0) {
             throw new IllegalArgumentException("Amount must be positive");
-        }
-
-        if (request.unit == null) {
-            throw new IllegalArgumentException("Unit is required");
         }
 
         Recipe_Ingredient ri = new Recipe_Ingredient();
         ri.recipe = recipe;
         ri.ingredient = ingredient;
         ri.amount = request.amount;
-        ri.unit = request.unit;
+        ri.unit = unit;
 
         return recipeIngredientRepo.save(ri);
     }
+
 
 
 }

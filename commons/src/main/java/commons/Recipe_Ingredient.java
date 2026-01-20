@@ -28,7 +28,7 @@ public class Recipe_Ingredient {
 
     public double amount;
 
-    @Enumerated(EnumType.STRING)
+    @ManyToOne(optional = true)
     public Unit unit;
 
 

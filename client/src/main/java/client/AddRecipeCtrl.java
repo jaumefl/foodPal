@@ -56,6 +56,7 @@ public class AddRecipeCtrl {
 
     public void setCreateMode() {
         editMode = false;
+        cloneMode = false;
         editingId = null;
         originalIngredientIds.clear();
 
@@ -70,6 +71,7 @@ public class AddRecipeCtrl {
     public void setEditMode(RecipeDTO recipe) {
         if (recipe == null) return;
 
+        cloneMode = false;
         editMode = true;
         editingId = recipe.id;
 
@@ -83,14 +85,19 @@ public class AddRecipeCtrl {
 
         primaryCtrl.currentIngredientsToAdd.clear();
         originalIngredientIds.clear();
+
         if (recipe.ingredients != null) {
             for (var ri : recipe.ingredients) {
                 originalIngredientIds.add(ri.ingredientId);
+
                 RecipeIngredientDraft d = new RecipeIngredientDraft();
                 d.ingredientName = ri.name;
                 d.ingredientId = ri.ingredientId;
                 d.amount = (int) ri.amount;
-                d.unit = ri.unit;
+
+                d.unitId = ri.unitId;
+                d.unitName = ri.unitName;
+
                 primaryCtrl.currentIngredientsToAdd.add(d);
             }
         }
@@ -102,6 +109,7 @@ public class AddRecipeCtrl {
         cloneMode = true;
         editMode = false;
         editingId = null;
+        originalIngredientIds.clear();
 
         nameField.setText(recipe.name != null ? recipe.name + " - cloned" : "");
 
@@ -111,7 +119,6 @@ public class AddRecipeCtrl {
         }
 
         primaryCtrl.currentIngredientsToAdd.clear();
-        originalIngredientIds.clear();
 
         if (recipe.ingredients != null) {
             for (var ri : recipe.ingredients) {
@@ -119,7 +126,10 @@ public class AddRecipeCtrl {
                 d.ingredientName = ri.name;
                 d.ingredientId = ri.ingredientId;
                 d.amount = (int) ri.amount;
-                d.unit = ri.unit;
+
+                d.unitId = ri.unitId;
+                d.unitName = ri.unitName;
+
                 primaryCtrl.currentIngredientsToAdd.add(d);
             }
         }
@@ -240,6 +250,17 @@ public class AddRecipeCtrl {
             return;
         }
 
+        for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
+            if (d.amount <= 0) {
+                alert("Ingredient amount must be positive.");
+                return;
+            }
+            if (d.unitId <= 0) {
+                alert("Ingredient unit is missing.");
+                return;
+            }
+        }
+
         CreateRecipeRequest req = new CreateRecipeRequest();
         req.name = name.trim();
         req.language = language.trim();
@@ -250,14 +271,13 @@ public class AddRecipeCtrl {
             if (!editMode) {
                 RecipeDTO saved = server.addRecipe(req);
                 for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
-                    server.addIngredientToRecipe(saved.id, d.ingredientId, d.amount, d.unit);
+                    server.addIngredientToRecipe(saved.id, d.ingredientId, d.amount, d.unitId);
                 }
             } else {
                 server.updateRecipe(editingId, req);
                 for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
                     if (!originalIngredientIds.contains(d.ingredientId)) {
-                        server.addIngredientToRecipe(editingId, d.ingredientId, d.amount, d.unit);
-                        // so if user hits Save twice, it won't try to add again
+                        server.addIngredientToRecipe(editingId, d.ingredientId, d.amount, d.unitId);
                         originalIngredientIds.add(d.ingredientId);
                     }
                 }
@@ -275,6 +295,7 @@ public class AddRecipeCtrl {
 
     private void reset() {
         editMode = false;
+        cloneMode = false;
         editingId = null;
         originalIngredientIds.clear();
         primaryCtrl.currentIngredientsToAdd.clear();

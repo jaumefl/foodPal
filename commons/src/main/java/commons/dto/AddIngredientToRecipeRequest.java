@@ -6,7 +6,7 @@ public class AddIngredientToRecipeRequest {
 
     public long ingredientId;
     public int amount;
-    public Unit unit;
+    public long unitId;
 
     // Constructor required for JSON deserialization
     public AddIngredientToRecipeRequest() {}
