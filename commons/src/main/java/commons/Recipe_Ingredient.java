@@ -21,7 +21,6 @@ public class Recipe_Ingredient {
     public long id;
 
     @ManyToOne(optional = false)
-    @JsonIgnore
     public Recipe recipe;
 
     @ManyToOne(optional = false)
@@ -41,6 +40,7 @@ public class Recipe_Ingredient {
         this.amount = amount;
         this.unit = unit;
     }
+
 
     public String toString() {
         return this.ingredient.toString();

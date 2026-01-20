@@ -6,6 +6,8 @@ import commons.Recipe_Ingredient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import server.database.RecipeRepository;
+import server.service.SearchRecipeService;
+
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

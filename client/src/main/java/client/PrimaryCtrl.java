@@ -44,9 +44,6 @@ public class PrimaryCtrl {
     public RecipeDTO currentRecipeToAdd = new RecipeDTO();
     public List<RecipeIngredientDraft> currentIngredientsToAdd = new ArrayList<>();
     //I need this to not get comilation erros. This is to add.
-    // TODO: attribute is a problem. We are using a JPA entity as UI state. It forces us to create
-    // invalid entities (UI logic should not be coupled to persistance logic). We should implement
-    // some kind of RecipeDraft class that was used to create recipes and when done turn it into a Recipe.
 
     /**
      * Initializes the primary controller with all scenes.
@@ -121,6 +118,7 @@ public class PrimaryCtrl {
         stage.setTitle("Main Menu");
         stage.setScene(mainScene);
         mainSceneCtrl.refreshRecipes("");
+        mainSceneCtrl.clearDownloadRecipeData();
     }
 
     public void showSignup() {
@@ -154,6 +152,17 @@ public class PrimaryCtrl {
     public void showAddRecipe() {
         stage.setTitle("Adding recipe");
         stage.setScene(addRecipeScene);
+    }
+
+    public void showAddRecipeClone(RecipeDTO recipe) {
+        stage.setTitle("Cloning recipe");
+        addRecipeCtrl.setCloneMode(recipe);
+        showAddRecipe();
+    }
+
+    public void showAddRecipe(RecipeDTO recipeToEdit) {
+        addRecipeCtrl.setEditMode(recipeToEdit);
+        showAddRecipe(); // whatever you already have to switch scenes
     }
 
     public void showIngredientManager() {

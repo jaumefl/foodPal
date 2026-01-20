@@ -6,17 +6,25 @@ import com.google.inject.Inject;
 import commons.dto.CreateRecipeRequest;
 import commons.dto.RecipeDTO;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
+import java.util.HashSet;
 import java.util.List;
-
-//import static commons.Unit.PCS;
+import java.util.Set;
 
 public class AddRecipeCtrl {
+
     private final PrimaryCtrl primaryCtrl;
     private final ServerUtils server;
+
+    // true = edit mode, false = create mode
+    private boolean editMode = false;
+    private boolean cloneMode = false;
+    private Long editingId;
+    private final Set<Long> originalIngredientIds = new HashSet<>();
 
     @FXML
     private TextField nameField;
@@ -27,130 +35,194 @@ public class AddRecipeCtrl {
     @FXML
     private ListView<RecipeIngredientDraft> ingredientsList;
 
-    /**
-     * A constructor
-     * @param primaryCtrl this allows for changing between scenes and so on and so forth
-     * @param server This allows for you to interact with server
-     */
     @Inject
     public AddRecipeCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
-        this.server = server;
         this.primaryCtrl = primaryCtrl;
+        this.server = server;
     }
 
-    /**
-     * opens recipie FXML for the purpose of adding one.
-     */
+    @FXML
+    public void initialize() {
+        refreshIngredientsList();
+    }
+
+    public void setCreateMode() {
+        editMode = false;
+        editingId = null;
+        originalIngredientIds.clear();
+        nameField.clear();
+        stepsField.clear();
+        primaryCtrl.currentIngredientsToAdd.clear();
+        refreshIngredientsList();
+    }
+
+    public void setEditMode(RecipeDTO recipe) {
+        if (recipe == null) return;
+
+        editMode = true;
+        editingId = recipe.id;
+
+        nameField.setText(recipe.name != null ? recipe.name : "");
+        stepsField.setText(
+                (recipe.steps == null || recipe.steps.isEmpty())
+                        ? ""
+                        : recipe.steps.get(0)
+        );
+
+        primaryCtrl.currentIngredientsToAdd.clear();
+        originalIngredientIds.clear();
+        if (recipe.ingredients != null) {
+            for (var ri : recipe.ingredients) {
+                originalIngredientIds.add(ri.ingredientId);
+                RecipeIngredientDraft d = new RecipeIngredientDraft();
+                d.ingredientName = ri.name;
+                d.ingredientId = ri.ingredientId;
+                d.amount = (int) ri.amount;
+                d.unit = ri.unit;
+                primaryCtrl.currentIngredientsToAdd.add(d);
+            }
+        }
+
+        refreshIngredientsList();
+    }
+
+    public void setCloneMode(RecipeDTO recipe) {
+        cloneMode = true;
+        editMode = false;
+        editingId = null;
+
+        nameField.setText(
+                recipe.name != null ? recipe.name + " - cloned" : ""
+        );
+        stepsField.setText(
+                (recipe.steps == null || recipe.steps.isEmpty())
+                        ? ""
+                        : recipe.steps.get(0)
+        );
+
+        primaryCtrl.currentIngredientsToAdd.clear();
+        originalIngredientIds.clear();
+
+        if (recipe.ingredients != null) {
+            for (var ri : recipe.ingredients) {
+                RecipeIngredientDraft d = new RecipeIngredientDraft();
+                d.ingredientName = ri.name;
+                d.ingredientId = ri.ingredientId;
+                d.amount = (int) ri.amount;
+                d.unit = ri.unit;
+                primaryCtrl.currentIngredientsToAdd.add(d);
+            }
+        }
+
+        refreshIngredientsList();
+    }
+
     @FXML
     public void GoToMain() {
-        System.out.println("go to main");
         primaryCtrl.showMainMenu();
     }
 
-    /**
-     * Changes scenes to add ingredients.
-     */
     @FXML
     public void addIngredient() {
-        System.out.println("add ingredients");
         primaryCtrl.showIngredientManager();
     }
 
+    /**
+     * if it is in edit mode, then i want to also delete the existing ingredient
+     * if it is in create mode , just delete it.
+     */
+    @FXML
+    public void removeIngredient() {
+        RecipeIngredientDraft selected = ingredientsList.getSelectionModel().getSelectedItem();
+        if (selected == null) return;
+
+        if (editMode) {
+            server.removeIngredientFromRecipe(editingId, selected.ingredientId);
+            originalIngredientIds.remove(selected.ingredientId);
+        }
+
+        primaryCtrl.currentIngredientsToAdd.remove(selected);
+        refreshIngredientsList();
+    }
 
     /**
-     * A button that saves the recipe onto the server.
+     * this has become rather complicated.
+     * first of all i want to check so that nothing is null.
+     * then i create a recipe request without the ingredients, grabbing stuff only from the fields
+     * if im not in edit mode , i just add the recipes and then the ingredients
+     * if i am in edit mode, things change:
+     * i have to first call the server update recipe
+     * then for all the ingredients that haven't already been added
+     * That is, the ones that are not in that HashSet with original ID's above
+     * I add them to the server.
      */
     @FXML
     public void Save() {
-
         String name = nameField.getText();
-        String steps = stepsField.getText();
+        String stepsText = stepsField.getText();
 
-        if (steps == null || steps.isBlank()) {
-            System.out.println("Step field is blank!");
+        if (name == null || name.isBlank()) {
+            alert("Recipe has no name.");
             return;
         }
 
-
-        if (name == null ||name.isBlank()) {
-            System.out.println("Recipe has no name.");
+        if (stepsText == null || stepsText.isBlank()) {
+            alert("Steps are blank.");
             return;
         }
 
         if (primaryCtrl.currentIngredientsToAdd.isEmpty()) {
-            System.out.println("Recipe has no ingredients.");
+            alert("Recipe has no ingredients.");
             return;
         }
 
-
-        CreateRecipeRequest request = new CreateRecipeRequest();
-        request.name = nameField.getText();
-        request.steps = List.of(stepsField.getText());
-        request.loginData = primaryCtrl.loggedInUser;
-
-
+        CreateRecipeRequest req = new CreateRecipeRequest();
+        req.name = name.trim();
+        req.steps = List.of(stepsText);
+        req.loginData = primaryCtrl.loggedInUser;
 
         try {
-            RecipeDTO savedRecipe = server.addRecipe(request);
-
-            for (RecipeIngredientDraft draft : primaryCtrl.currentIngredientsToAdd) {
-                server.addIngredientToRecipe(
-                        savedRecipe.id,
-                        draft.ingredientId,
-                        draft.amount,
-                        draft.unit
-
-                );
+            if (!editMode) {
+                RecipeDTO saved = server.addRecipe(req);
+                for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
+                    server.addIngredientToRecipe(saved.id, d.ingredientId, d.amount, d.unit);
+                }
+            } else {
+                server.updateRecipe(editingId, req);
+                for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
+                    if (!originalIngredientIds.contains(d.ingredientId)) {
+                        server.addIngredientToRecipe(editingId, d.ingredientId, d.amount, d.unit);
+                        // so if user hits Save twice, it won't try to add again
+                        originalIngredientIds.add(d.ingredientId);
+                    }
+                }
             }
 
-            primaryCtrl.currentIngredientsToAdd.clear();
-            nameField.clear();
-            stepsField.clear();
-            ingredientsList.getItems().clear();
-            //Once the recipe has been successfully saved to the server, this
-            //draft is no longer valid and should be reset.
-
-
-            primaryCtrl.showMainMenu();
+            reset();
             primaryCtrl.mainSceneCtrl.bigRefresh();
-
-            System.out.println("Recipe saved!");
+            primaryCtrl.showMainMenu();
 
         } catch (Exception e) {
-            System.out.println("Error saving recipe: " + e.getMessage());
             e.printStackTrace();
+            alert("Error saving recipe:\n" + e.getMessage());
         }
     }
 
-    public void removeIngredient(){
-        System.out.println("remove ingredient");
-        RecipeIngredientDraft selected = ingredientsList.getSelectionModel().getSelectedItem();
-        if (selected == null) System.out.println("Selected ingredient is null!");
-        primaryCtrl.currentIngredientsToAdd.remove(selected);
-        refreshIngredientsList();
-        System.out.println("Removed ingredient!");
-        /**
-         * TODO: I believe that after my change, this only deletes an ingredient from the draft
-         * of a Recipe (so a not saved recipe). When editing recipes, this might need a
-         * change.
-         */
-
+    private void reset() {
+        editMode = false;
+        editingId = null;
+        originalIngredientIds.clear();
+        primaryCtrl.currentIngredientsToAdd.clear();
+        nameField.clear();
+        stepsField.clear();
+        ingredientsList.getItems().clear();
     }
 
-    /**
-     * opens recipe FXML for the purpose of adding one.
-     */
-    @FXML
-    public void initialize() {
-//        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
-//                .toList());
-        refreshIngredientsList();
+    private void alert(String msg) {
+        new Alert(Alert.AlertType.INFORMATION, msg).showAndWait();
     }
 
     public void refreshIngredientsList() {
         ingredientsList.getItems().setAll(primaryCtrl.currentIngredientsToAdd);
-//        ingredientsList.getItems().setAll(primaryCtrl.currentRecipeToAdd.ingredients.stream()
-//                .toList());
     }
-
 }

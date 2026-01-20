@@ -274,17 +274,47 @@ public class ServerUtils {
      * @param request new recipe to override it with
      * @return the recipe.
      */
-    public RecipeDTO updateRecipe(long id, CreateRecipeRequest request) {
-        return ClientBuilder.newClient()
-                .target(server +"api/recipes/" + id)
+    public void updateRecipe(long id, CreateRecipeRequest request) {
+        var response = ClientBuilder.newClient()
+                .target(server + "api/recipes/" + id)
                 .request(MediaType.APPLICATION_JSON)
-                .put(Entity.json(request))
-                .readEntity(RecipeDTO.class);
-        /**
-         * TODO: this method has no usages. When implementing the editing of recipes
-         *         take it into account.
-         */
+                .put(Entity.json(request));
 
+        if (response.getStatus() < 200 || response.getStatus() >= 300) {
+            String body = "";
+            try {
+                body = response.readEntity(String.class);
+            } catch (Exception ignored) {}
+            throw new RuntimeException(
+                    "Update recipe failed: HTTP " + response.getStatus() + "\n" + body
+            );
+        }
+    }
+
+    /**
+     * Deletes the recipe by searching for its id in the database.
+     * @param id - the id of the recipe.
+     */
+    public void deleteRecipe(long id) {
+        // the url that it needs to access
+        String url = server + "api/recipes/" + id;
+        System.out.println("CLIENT DELETE " + url);
+
+        // the actual delete
+        var response = ClientBuilder.newClient()
+                .target(url)
+                .request()
+                .delete();
+
+        System.out.println("CLIENT STATUS " + response.getStatus());
+        // if it didn't work then:
+        if (response.getStatus() < 200 || response.getStatus() >= 300) {
+            String body = "";
+            try {
+                body = response.readEntity(String.class);
+            } catch (Exception ignored) {}
+            throw new RuntimeException("Delete recipe failed: HTTP " + response.getStatus() + "\n" + body);
+        }
     }
 
     /**
@@ -318,5 +348,38 @@ public class ServerUtils {
                 .path("api/shoppingList")
                 .request()
                 .post(Entity.json(dto), ShoppingListItemDTO.class);
+    }
+    public void removeIngredientFromRecipe(long recipeId, long ingredientId) {
+        var response = ClientBuilder.newClient()
+                .target(server + "api/recipes/" + recipeId + "/ingredients/" + ingredientId)
+                .request()
+                .delete();
+
+        if (response.getStatus() < 200 || response.getStatus() >= 300) {
+            String body = "";
+            try {
+                body = response.readEntity(String.class);
+            } catch (Exception ignored) {}
+            throw new RuntimeException(
+                    "Remove ingredient from recipe failed: HTTP " + response.getStatus() + "\n" + body
+            );
+        }
+    }
+
+    public void deleteIngredient(long id) {
+        var response = ClientBuilder.newClient()
+                .target(server + "api/ingredients/" + id)
+                .request()
+                .delete();
+
+        if (response.getStatus() < 200 || response.getStatus() >= 300) {
+            String body = "";
+            try {
+                body = response.readEntity(String.class);
+            } catch (Exception ignored) {}
+            throw new RuntimeException(
+                    "Delete ingredient failed: HTTP " + response.getStatus() + "\n" + body
+            );
+        }
     }
 }

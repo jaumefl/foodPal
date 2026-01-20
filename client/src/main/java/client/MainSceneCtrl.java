@@ -1,5 +1,6 @@
 package client;
 
+import client.services.DownloadRecipeService;
 import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
@@ -7,11 +8,14 @@ import commons.Config;
 import commons.dto.RecipeDTO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.*;
 
 public class MainSceneCtrl {
@@ -21,6 +25,7 @@ public class MainSceneCtrl {
     private Set<Long> favorites;
     private ConfigUtils configUtils;
     private Config config;
+    private DownloadRecipeService downloadService;
 
     //show recipes in the mainScene
     @FXML public ListView<RecipeDTO> recipeList;
@@ -38,6 +43,19 @@ public class MainSceneCtrl {
     @FXML
     private TextField searchField;
 
+    @FXML
+    private void switchLanguageEn() { changeLanguage("en"); }
+
+    @FXML
+    private void switchLanguageNl() { changeLanguage("nl"); }
+
+    @FXML
+    private void switchLanguageDe() { changeLanguage("de"); }
+
+    @FXML private Button favFilterBtn;
+
+    @FXML private MenuButton languageMenu;
+
     //Inherits from all recipes.
     private List<RecipeDTO> filteredRecipes;
 
@@ -49,14 +67,50 @@ public class MainSceneCtrl {
      * @param primaryCtrl as the main controller.
      * @param server for server-side API communication.
      * @param configUtils to manage local client configuration.
+     * @param downloadService service used for downloading recipes.
      */
     @Inject
-    public MainSceneCtrl(PrimaryCtrl primaryCtrl, ServerUtils server, ConfigUtils configUtils) {
+    public MainSceneCtrl(
+            PrimaryCtrl primaryCtrl,
+            ServerUtils server,
+            ConfigUtils configUtils,
+            DownloadRecipeService downloadService
+    ) {
         this.server = server;
         this.primaryCtrl = primaryCtrl;
         this.configUtils = configUtils;
+        this.downloadService = downloadService;
     }
 
+    /**
+     * Changes the language toggled from mainScene
+     * it then sends a language to restart the pages
+     * with that language.
+     * @param langCode the language selected
+     */
+    private void changeLanguage(String langCode) {
+        config.language = langCode;
+        configUtils.write(config);
+
+        updateLanguageMenuText(langCode);
+
+        //live switching requires reloading the FXML with the new bundle.
+        //this method should be in PrimaryCtrl
+        //primaryCtrl.reloadMainScene(langCode);
+    }
+
+    /**
+     * Updates the flag and text on the dropdown button itself
+     */
+    private void updateLanguageMenuText(String langCode) {
+        String display;
+        switch (langCode.toLowerCase()) {
+            case "nl" -> display = "🇳🇱 Dutch";
+            case "de" -> display = "🇩🇪 German";
+            default -> display = "🇺🇸 English";
+        }
+        languageMenu.setText(display);
+    }
 
     @FXML
     public void goToUserManagement() {
@@ -80,6 +134,7 @@ public class MainSceneCtrl {
             config.favoriteRecipeIds = new ArrayList<>();
         }
         this.favorites = new HashSet<>(config.favoriteRecipeIds);
+        updateLanguageMenuText(config.language);
 
         //Use the esc button to clear search
         searchField.setOnKeyPressed(e -> {
@@ -138,6 +193,30 @@ public class MainSceneCtrl {
 
     private boolean favoritesOnlyMode = false;
 
+
+    @FXML
+    public void deleteRecipe() {
+        RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            return;
+        }
+
+        try {
+            server.deleteRecipe(selected.id);
+
+            // clear details panel
+            recipeTitleLabel.setText("");
+            detailIngredientList.getItems().clear();
+            detailStepsList.getItems().clear();
+
+            bigRefresh();
+
+        } catch (Exception e) {
+            new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+        }
+    }
+
     /**
      * Makes it such that you can only
      * see favourite recipes or all.
@@ -145,6 +224,11 @@ public class MainSceneCtrl {
     @FXML
     public void toggleFavoritesFilter() {
         favoritesOnlyMode = !favoritesOnlyMode;
+        if (favoritesOnlyMode) {
+            favFilterBtn.setStyle("-fx-background-color: #ffca28; -fx-text-fill: black;"); // Gold highlight
+        } else {
+            favFilterBtn.setStyle(""); // Reset to default
+        }
         refreshRecipes(searchField.getText());
     }
 
@@ -185,6 +269,8 @@ public class MainSceneCtrl {
         }
         config.favoriteRecipeIds = new ArrayList<>(favorites);
         configUtils.write(config);
+        refreshRecipes(searchField.getText());
+        recipeList.refresh();
         render(filteredRecipes);
     }
 
@@ -241,6 +327,9 @@ public class MainSceneCtrl {
      * @param recipe that will get displayed
      */
     private void showRecipeDetails(RecipeDTO recipe) {
+        //Used for downloading recipes
+        downloadService.setRecipe(recipe);
+
         //title
         recipeTitleLabel.setText(recipe.name);
 
@@ -286,7 +375,6 @@ public class MainSceneCtrl {
         } else {
             filteredRecipes = serverRecipes;
         }
-
         render(filteredRecipes);
     }
 
@@ -323,7 +411,7 @@ public class MainSceneCtrl {
                 System.out.println("Invalid option");
         }
         recipes.forEach(r -> System.out.println(r.name));
-
+        filteredRecipes = recipes;
         render(recipes);
     }
 
@@ -332,6 +420,7 @@ public class MainSceneCtrl {
     public void refreshFilterByCalories(Integer min, Integer max) {
         List<RecipeDTO> recipes = filteredRecipes.stream()
                 .filter(x -> x.calories >= min && x.calories <=max ).toList();
+        filteredRecipes = recipes;
         render(recipes);
     }
 
@@ -347,12 +436,34 @@ public class MainSceneCtrl {
     }
 
     @FXML
+    public void editRecipe() {
+        RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            return;
+        }
+        primaryCtrl.showAddRecipe(selected); // overloaded method
+    }
+
+    @FXML
+    public void cloneRecipe() {
+        RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            return;
+        }
+        primaryCtrl.showAddRecipeClone(selected);
+    }
+
+
+    @FXML
     public void Order() {
         System.out.println("Ordering the list of recipes.");
         primaryCtrl.showOrder();
     }
+
     @FXML
-    public void Filter(){
+    public void Filter() {
         System.out.println("Filtering recipes");
         primaryCtrl.showFilter();
     }
@@ -373,6 +484,55 @@ public class MainSceneCtrl {
         primaryCtrl.openShopping(selected);
     }
 
+    @FXML
+    public void downloadRecipe() {
+        System.out.println("Downloading Recipe:\n" + downloadService.getRecipeContents());
+
+        if(downloadService.getRecipeContents() == null){
+            System.out.println("This can theoretically never happen, " +
+                    "but if it does, you somehow selected a recipe that doesn't exist");
+            return;
+        }
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Download Recipe");
+
+        //Set default directory to the user's documents directory
+        String documentsPath = System.getProperty("user.home") + File.separator + "Documents";
+        File documentsDir = new File(documentsPath);
+
+        if(documentsDir.exists() && documentsDir.isDirectory()){
+            fileChooser.setInitialDirectory(documentsDir);
+        }else{
+            //If Documents doesn't exist, use home directory instead
+            fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+            System.out.println("Could not find documents directory; now using home instead");
+        }
+
+        //Set initial file name to the recipe's name
+        fileChooser.setInitialFileName(downloadService.getRecipeName() + ".txt");
+
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files","*.txt"));
+
+        Stage stage = new Stage();
+
+        File file = fileChooser.showSaveDialog(stage);
+
+        if (file != null){
+            try(FileWriter writer = new FileWriter(file)){
+                String content = downloadService.getRecipeContents();
+                writer.write(content);
+                System.out.println("Saved file at: " + file.getAbsolutePath());
+            }catch(IOException e){
+                System.out.println("Error when selecting file");
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public void clearDownloadRecipeData(){
+        downloadService.clearRecipe();
+    }
 
     public void handleDelete(ActionEvent actionEvent) {
         //not yet working, unsure how to deal with deleting yet
