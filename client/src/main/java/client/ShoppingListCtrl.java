@@ -29,6 +29,9 @@ public class ShoppingListCtrl {
     private ListView<ShoppingListEntry> shoppingListView;
 
     @FXML
+    private ListView<ShoppingListEntry> pantryListView;
+
+    @FXML
     private TextField manualItemField;
 
     @Inject
@@ -71,6 +74,7 @@ public class ShoppingListCtrl {
             private final ComboBox<Unit> unitBox = new ComboBox<>();
             private final Button saveBtn = new Button("Save");
             private final Button deleteBtn = new Button("Delete");
+            private final Button toPantryBtn = new Button("to Pantry");
 
             private final HBox container = new HBox(10);
 
@@ -83,6 +87,7 @@ public class ShoppingListCtrl {
 
                 saveBtn.setOnAction(e -> saveChanges());
                 deleteBtn.setOnAction(e -> deleteItem());
+                toPantryBtn.setOnAction(e -> moveToPantry());
             }
 
             private void saveChanges() {
@@ -111,7 +116,19 @@ public class ShoppingListCtrl {
                     new Alert(Alert.AlertType.ERROR, "Invalid values").show();
                 }
             }
+            private void moveToPantry() {
+                ShoppingListEntry entry = getItem();
+                if (entry == null) return;
 
+                Config config = configUtils.read();
+                config.shoppingList.remove(entry);
+
+                entry.recipeId = null; // IMPORTANT
+                config.pantryList.add(entry);
+
+                configUtils.write(config);
+                refresh();
+            }
             private void deleteItem() {
                 ShoppingListEntry entry = getItem();
                 if (entry == null) return;
@@ -181,10 +198,10 @@ public class ShoppingListCtrl {
         });
     }
 
-    @FXML
-    private void addManualItem() {
-
-    }
+//    @FXML
+//    private void addManualItem() {
+//
+//    }
 
     @FXML
     private void resetList() {

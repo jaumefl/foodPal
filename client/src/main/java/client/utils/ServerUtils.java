@@ -272,7 +272,6 @@ public class ServerUtils {
      * Overwrites a recipe with a new recipe. Basically edits it.
      * @param id id of recipe to edit
      * @param request new recipe to override it with
-     * @return the recipe.
      */
     public void updateRecipe(long id, CreateRecipeRequest request) {
         var response = ClientBuilder.newClient()

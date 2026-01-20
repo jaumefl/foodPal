@@ -1,53 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/17"
+<BorderPane xmlns="http://javafx.com/javafx/25"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="client.ShoppingListCtrl"
-            prefHeight="400.0"
-            prefWidth="600.0">
+            fx:controller="client.ShoppingAndPantryCtrl">
 
-    <children>
-        <VBox spacing="15"
-              AnchorPane.topAnchor="15"
-              AnchorPane.bottomAnchor="15"
-              AnchorPane.leftAnchor="15"
-              AnchorPane.rightAnchor="15">
+    <center>
+        <SplitPane dividerPositions="0.5">
 
-            <!-- Shopping list -->
-            <ListView fx:id="shoppingListView"
-                      VBox.vgrow="ALWAYS"/>
+            <!-- SHOPPING LIST -->
+            <VBox spacing="10" padding="10">
+                <Label text="Shopping List" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
 
-            <!-- Add item row -->
-            <HBox spacing="10">
-                <TextField fx:id="manualItemField"
-                           promptText="Add item..."
-                           HBox.hgrow="ALWAYS"/>
+                <ListView fx:id="shoppingListView"/>
 
-                <Button text="Add"
-                        onAction="#addManualItem"/>
+                <HBox spacing="10">
+                    <Button text="Download" onAction="#downloadShopping"/>
+                    <Button text="Clear" onAction="#resetShopping"/>
+                </HBox>
+            </VBox>
 
-                <Button text="Clear"
-                        onAction="#resetList"/>
-            </HBox>
+            <!-- PANTRY -->
+            <VBox spacing="10" padding="10">
+                <Label text="Pantry" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
 
-            <!-- Bottom navigation -->
-            <HBox>
-                <Button text="← Back"
-                        onAction="#goBack"/>
-                <Button text="Download shopping list"
-                        onAction="#downloadShoppingList"/>
+                <ListView fx:id="pantryListView"/>
 
-            </HBox>
+                <HBox spacing="10">
+                    <Button text="Download" onAction="#downloadPantry"/>
+                </HBox>
+            </VBox>
 
-        </VBox>
-    </children>
+        </SplitPane>
+    </center>
 
-</AnchorPane>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" padding="10">
+            <Button text="Back" onAction="#goBack"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
