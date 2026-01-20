@@ -40,7 +40,8 @@ public class Recipe implements Comparable<Recipe> {
     @ElementCollection
     public List<String> steps = new ArrayList<>();
 
-    public Recipe() {}
+    public Recipe() {
+    }
 
     public void removeIngredient(Recipe_Ingredient ingredient) {
         ingredients.remove(ingredient);
@@ -51,7 +52,7 @@ public class Recipe implements Comparable<Recipe> {
                   List<String> steps,
                   LoginData createdBy) {
         this.name = name;
-        this.createdBy=createdBy;
+        this.createdBy = createdBy;
         this.steps = steps;
     }
 
@@ -61,13 +62,14 @@ public class Recipe implements Comparable<Recipe> {
                   LoginData createdBy) {
         this.name = name;
         this.language = language;
-        this.createdBy=createdBy;
+        this.createdBy = createdBy;
         this.steps = steps;
     }
 
     /**
      * Equals methods.
-     * @param o   the reference object with which to compare.
+     *
+     * @param o the reference object with which to compare.
      * @return true if its equal and false if it isn't.
      */
     @Override
@@ -77,8 +79,10 @@ public class Recipe implements Comparable<Recipe> {
         return Objects.equals(name, recipe.name) && Objects.equals(language, recipe.language) && Objects.equals(ingredients, recipe.ingredients) &&
                 Objects.equals(steps, recipe.steps);
     }
+
     /**
      * Returns unique hash for ingredient.
+     *
      * @return the int hash.
      */
     @Override
@@ -88,6 +92,7 @@ public class Recipe implements Comparable<Recipe> {
 
     /**
      * Since this implements comparable it needs something to compare to. This is needed to sort by name.
+     *
      * @param o recipe to compare with
      * @return integer value from comparable.
      */
@@ -109,6 +114,7 @@ public class Recipe implements Comparable<Recipe> {
     public int getIngredientCount() {
         return this.ingredients.size();
     }
+
     @Override
     public String toString() {
         String s = name + " (created by ";
@@ -119,6 +125,7 @@ public class Recipe implements Comparable<Recipe> {
 
     /**
      * to Grams function, transforming the unit to 100g.
+     *
      * @param ri = the recipe ingredient i am to transform to grams
      * @return - the number of grams.
      */
@@ -161,44 +168,54 @@ public class Recipe implements Comparable<Recipe> {
     }
 
 
-    /**
-     * Gets total protein per 100g.
-     * @return total protein
-     */
-    public int totalProtein(){
-        int protein=0;
-        for (Recipe_Ingredient ri: ingredients){
-            if(ri.ingredient.protein!=null){
-                protein+=ri.ingredient.protein;
-            }
-        }
-        return protein;
+    private static double scaledPer100g(double grams, Integer per100g) {
+        if (per100g == null) return 0.0;
+        return (grams / 100.0) * per100g;
     }
-    /**
-     * find total carbs from recipe.
-     * @return total carbs/
-     */
-    public int totalCarbs(){
-        int carbs =0;
-        for (Recipe_Ingredient ri: ingredients){
-            if(ri.ingredient.carbs!=null){
-                carbs += ri.ingredient.carbs;
-            }
+
+    public int totalProtein() {
+        if (ingredients == null) return 0;
+
+        double total = 0;
+        for (Recipe_Ingredient ri : ingredients) {
+            if (ri == null || ri.ingredient == null) continue;
+
+            double grams = toGrams(ri);
+            if (Double.isNaN(grams)) continue;
+
+            total += scaledPer100g(grams, ri.ingredient.protein);
         }
-        return carbs;
+        return (int) Math.round(total);
     }
-    /**
-     * Gets total fat from recipe.
-     * @return total fat.
-     */
-    public int totalFat(){
-        int fat =0;
-        for (Recipe_Ingredient ri: ingredients){
-            if(ri.ingredient.fat!=null){
-                fat += ri.ingredient.fat;
-            }
+
+    public int totalCarbs() {
+        if (ingredients == null) return 0;
+
+        double total = 0;
+        for (Recipe_Ingredient ri : ingredients) {
+            if (ri == null || ri.ingredient == null) continue;
+
+            double grams = toGrams(ri);
+            if (Double.isNaN(grams)) continue;
+
+            total += scaledPer100g(grams, ri.ingredient.carbs);
         }
-        return fat;
+        return (int) Math.round(total);
+    }
+
+    public int totalFat() {
+        if (ingredients == null) return 0;
+
+        double total = 0;
+        for (Recipe_Ingredient ri : ingredients) {
+            if (ri == null || ri.ingredient == null) continue;
+
+            double grams = toGrams(ri);
+            if (Double.isNaN(grams)) continue;
+
+            total += scaledPer100g(grams, ri.ingredient.fat);
+        }
+        return (int) Math.round(total);
     }
 //Alternative sortings.
 
