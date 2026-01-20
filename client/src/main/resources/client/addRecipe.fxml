@@ -5,11 +5,9 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.SplitPane?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.ChoiceBox?>
@@ -42,8 +40,27 @@
     </VBox>
 
     <VBox spacing="6.0" VBox.vgrow="ALWAYS">
-        <Label text="Methods"/>
-        <TextArea fx:id="stepsField" wrapText="true" VBox.vgrow="ALWAYS"/>
+        <Label text="Steps"/>
+
+        <BorderPane VBox.vgrow="ALWAYS">
+            <center>
+                <ListView fx:id="stepsList"/>
+            </center>
+
+            <bottom>
+                <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                    <padding>
+                        <Insets top="10"/>
+                    </padding>
+
+                    <Button text="Up" onAction="#moveStepUp" prefWidth="110.0"/>
+                    <Button text="Down" onAction="#moveStepDown" prefWidth="110.0"/>
+
+                    <Button text="Add" onAction="#addStep" prefWidth="110.0"/>
+                    <Button text="Remove" onAction="#removeStep" prefWidth="110.0"/>
+                </HBox>
+            </bottom>
+        </BorderPane>
     </VBox>
 
     <SplitPane orientation="VERTICAL" dividerPositions="0.65" VBox.vgrow="ALWAYS">

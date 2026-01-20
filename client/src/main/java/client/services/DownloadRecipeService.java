@@ -1,11 +1,8 @@
 package client.services;
 
-import com.sun.jdi.ArrayReference;
 import commons.dto.RecipeDTO;
 import commons.dto.RecipeIngredientDTO;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -61,14 +58,12 @@ public class DownloadRecipeService {
         if(recipe.steps.isEmpty()){ fileContent.append("(This recipe has no Instructions)\n");}
         else{
 
-            String instructions = recipe.steps.getFirst();
-            List<String> list = List.of(instructions.split("\n"));
-
-            for (int i = 1; i < list.size() + 1; i++){
+            List<String> list = recipe.steps;
+            for(int i=0 ; i< list.size() ; i++){
                 fileContent.append("   ")
-                        .append(i)
+                        .append(i+1)
                         .append(". ")
-                        .append(list.get(i - 1))
+                        .append(list.get(i))
                         .append("\n");
             }
         }

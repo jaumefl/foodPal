@@ -10,11 +10,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputDialog;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class AddRecipeCtrl {
@@ -34,8 +35,9 @@ public class AddRecipeCtrl {
     @FXML
     private ChoiceBox<String> languageField;
 
+    // changed from TextArea to ListView<String>
     @FXML
-    private TextArea stepsField;
+    private ListView<String> stepsList;
 
     @FXML
     private ListView<RecipeIngredientDraft> ingredientsList;
@@ -56,9 +58,11 @@ public class AddRecipeCtrl {
         editMode = false;
         editingId = null;
         originalIngredientIds.clear();
+
         nameField.clear();
         languageField.setValue(null);
-        stepsField.clear();
+        stepsList.getItems().clear();
+
         primaryCtrl.currentIngredientsToAdd.clear();
         refreshIngredientsList();
     }
@@ -71,11 +75,11 @@ public class AddRecipeCtrl {
 
         nameField.setText(recipe.name != null ? recipe.name : "");
         languageField.setValue(recipe.language != null ? recipe.language : "");
-        stepsField.setText(
-                (recipe.steps == null || recipe.steps.isEmpty())
-                        ? ""
-                        : recipe.steps.get(0)
-        );
+
+        stepsList.getItems().clear();
+        if (recipe.steps != null) {
+            stepsList.getItems().addAll(recipe.steps);
+        }
 
         primaryCtrl.currentIngredientsToAdd.clear();
         originalIngredientIds.clear();
@@ -99,14 +103,12 @@ public class AddRecipeCtrl {
         editMode = false;
         editingId = null;
 
-        nameField.setText(
-                recipe.name != null ? recipe.name + " - cloned" : ""
-        );
-        stepsField.setText(
-                (recipe.steps == null || recipe.steps.isEmpty())
-                        ? ""
-                        : recipe.steps.get(0)
-        );
+        nameField.setText(recipe.name != null ? recipe.name + " - cloned" : "");
+
+        stepsList.getItems().clear();
+        if (recipe.steps != null) {
+            stepsList.getItems().addAll(recipe.steps);
+        }
 
         primaryCtrl.currentIngredientsToAdd.clear();
         originalIngredientIds.clear();
@@ -153,6 +155,54 @@ public class AddRecipeCtrl {
         refreshIngredientsList();
     }
 
+    @FXML
+    public void addStep() {
+        TextInputDialog dialog = new TextInputDialog();
+        Optional<String> res = dialog.showAndWait();
+        if (res.isEmpty()) return;
+
+        String step = res.get().trim();
+        if (step.isEmpty()) return;
+
+        stepsList.getItems().add(step);
+    }
+
+    @FXML
+    public void removeStep() {
+        int i = stepsList.getSelectionModel().getSelectedIndex();
+        if (i < 0) return;
+
+        stepsList.getItems().remove(i);
+    }
+
+    @FXML
+    public void moveStepUp() {
+        int i = stepsList.getSelectionModel().getSelectedIndex();
+        if (i <= 0) return;
+
+        var items = stepsList.getItems();
+        String cur = items.get(i);
+        items.set(i, items.get(i - 1));
+        items.set(i - 1, cur);
+
+        stepsList.getSelectionModel().select(i - 1);
+    }
+
+    @FXML
+    public void moveStepDown() {
+        int i = stepsList.getSelectionModel().getSelectedIndex();
+        if (i < 0) return;
+
+        var items = stepsList.getItems();
+        if (i >= items.size() - 1) return;
+
+        String cur = items.get(i);
+        items.set(i, items.get(i + 1));
+        items.set(i + 1, cur);
+
+        stepsList.getSelectionModel().select(i + 1);
+    }
+
     /**
      * this has become rather complicated.
      * first of all i want to check so that nothing is null.
@@ -168,7 +218,7 @@ public class AddRecipeCtrl {
     public void Save() {
         String name = nameField.getText();
         String language = languageField.getValue();
-        String stepsText = stepsField.getText();
+        List<String> steps = stepsList.getItems();
 
         if (name == null || name.isBlank()) {
             alert("Recipe has no name.");
@@ -180,7 +230,7 @@ public class AddRecipeCtrl {
             return;
         }
 
-        if (stepsText == null || stepsText.isBlank()) {
+        if (steps == null || steps.isEmpty()) {
             alert("Steps are blank.");
             return;
         }
@@ -193,7 +243,7 @@ public class AddRecipeCtrl {
         CreateRecipeRequest req = new CreateRecipeRequest();
         req.name = name.trim();
         req.language = language.trim();
-        req.steps = List.of(stepsText);
+        req.steps = List.copyOf(steps);
         req.loginData = primaryCtrl.loggedInUser;
 
         try {
@@ -228,9 +278,10 @@ public class AddRecipeCtrl {
         editingId = null;
         originalIngredientIds.clear();
         primaryCtrl.currentIngredientsToAdd.clear();
+
         nameField.clear();
         languageField.setValue(null);
-        stepsField.clear();
+        stepsList.getItems().clear();
         ingredientsList.getItems().clear();
     }
 
