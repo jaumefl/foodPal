@@ -424,12 +424,47 @@ public class MainSceneCtrl {
 
 
 
-    public void refreshFilterByCalories(Integer min, Integer max) {
-        List<RecipeDTO> recipes = filteredRecipes.stream()
-                .filter(x -> x.calories >= min && x.calories <=max ).toList();
-        filteredRecipes = recipes;
+    public void filterByCaloriesAndPantry(Integer min, Integer max, List<String> pantryItems, boolean onlyMode) {
+        List<RecipeDTO> recipes = server.getAllRecipes("");
+        // calories
+        if (min != null) {
+            recipes = recipes.stream()
+                    .filter(r -> r.calories >= min)
+                    .toList();
+        }
+        if (max != null) {
+            recipes = recipes.stream()
+                    .filter(r -> r.calories <= max)
+                    .toList();
+        }
+
+        if (!pantryItems.isEmpty()) {
+            recipes = recipes.stream().filter(r -> matchesPantry(r, pantryItems, onlyMode)).toList();
+        }
+
         render(recipes);
     }
+    private boolean matchesPantry(
+            RecipeDTO recipe,
+            java.util.List<String> pantry,
+            boolean onlyMode
+    ) {
+        var recipeIngredients = recipe.ingredients.stream()
+                .map(i -> i.name)
+                .toList();
+
+        if (onlyMode) {
+            // recipe may ONLY contain pantry items
+            return recipeIngredients.stream()
+                    .allMatch(pantry::contains);
+        } else {
+            // recipe must INCLUDE all selected pantry items
+            return pantry.stream()
+                    .allMatch(recipeIngredients::contains);
+        }
+    }
+
+
 
 
 

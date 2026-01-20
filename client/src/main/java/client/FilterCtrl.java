@@ -1,31 +1,45 @@
 package client;
 
+import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
+import commons.Config;
 import javafx.fxml.FXML;
+import javafx.scene.control.ListView;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TextField;
 
 public class FilterCtrl {
-
-    private final PrimaryCtrl primaryCtrl;
-    private final ServerUtils server;
 
     @FXML
     private TextField minCaloriesField;
     @FXML
     private TextField maxCaloriesField;
 
-    /**
-     * Injects the current primaryCTRL and Server inside of the controller.
-     *
-     * @param primaryCtrl = primary controller
-     * @param server      = current server we're running on.
-     */
+    @FXML
+    private ListView<String> pantryIngredientList;
+
+    @FXML
+    private RadioButton includeRadio;
+
+    @FXML
+    private RadioButton onlyRadio;
+
+
+    private final PrimaryCtrl primaryCtrl;
+    private final ServerUtils server;
+    private final ConfigUtils configUtils;
+
     @Inject
-    public FilterCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
+    public FilterCtrl(PrimaryCtrl primaryCtrl,
+                      ServerUtils server,
+                      ConfigUtils configUtils) {
         this.primaryCtrl = primaryCtrl;
         this.server = server;
+        this.configUtils = configUtils;
     }
+
 
     private Integer readIntOrNull(TextField field) {
         String s = field.getText();
@@ -42,13 +56,35 @@ public class FilterCtrl {
 
     @FXML
     private void onApplyFilters() {
-        System.out.println("Applying filters." + readIntOrNull(minCaloriesField) + " " + readIntOrNull(maxCaloriesField) + '\n');
-        primaryCtrl.mainSceneCtrl.refreshFilterByCalories(readIntOrNull(minCaloriesField),
-                readIntOrNull(maxCaloriesField));
+
+        Integer min = readIntOrNull(minCaloriesField);
+        Integer max = readIntOrNull(maxCaloriesField);
+
+        var selectedPantry =
+                pantryIngredientList.getSelectionModel().getSelectedItems();
+
+        boolean onlyMode = onlyRadio.isSelected();
+
+        primaryCtrl.mainSceneCtrl.filterByCaloriesAndPantry(min, max, selectedPantry, onlyMode);
+
     }
+
 
     @FXML
     private void onResetFilters() {
-        primaryCtrl.mainSceneCtrl.bigRefresh();
+            primaryCtrl.mainSceneCtrl.bigRefresh();
     }
+    @FXML
+    public void initialize() {
+        Config config = configUtils.read();
+
+        pantryIngredientList.getItems().setAll(
+                config.pantryList.stream().map(e -> e.ingredientName).distinct().sorted().toList()
+        );
+
+        pantryIngredientList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        includeRadio.setSelected(true); // default
+    }
+
 }
+
