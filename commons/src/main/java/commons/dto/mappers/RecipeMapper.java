@@ -25,13 +25,13 @@ public class RecipeMapper {
         dto.language = recipe.language;
         dto.steps = recipe.steps;
 
-        dto.calories = recipe.getCalories();
 
 
         dto.ingredients = recipe.ingredients.stream()
                 .map(RecipeMapper::toIngredientDTO)
                 .collect(Collectors.toList());
 
+        dto.calories = recipe.getCalories();
         dto.createdBy = (recipe.createdBy == null ? null : recipe.createdBy);
 
         return dto;
@@ -52,7 +52,6 @@ public class RecipeMapper {
                 creator   // inject LoginData separately, just in case it is deleted later
         );
         recipe.language = dto.language;
-
         recipe.id = dto.id;
 
         return recipe;
@@ -64,6 +63,12 @@ public class RecipeMapper {
         dto.name = ri.ingredient.name;
         dto.amount = ri.amount;
         dto.unit = ri.unit;
+
+        dto.calories = ri.ingredient.getCalories();
+        dto.protein = ri.ingredient.protein;
+        dto.carbs = ri.ingredient.carbs;
+        dto.fat = ri.ingredient.fat;
+
         return dto;
     }
 }

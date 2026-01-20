@@ -5,7 +5,9 @@ import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Config;
+import commons.Unit;
 import commons.dto.RecipeDTO;
+import commons.dto.mappers.RecipeMapper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -18,6 +20,9 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
+
+import static commons.Unit.g;
+import static commons.Unit.kg;
 
 public class MainSceneCtrl {
 
@@ -60,6 +65,11 @@ public class MainSceneCtrl {
     @FXML private CheckMenuItem englishFilter;
     @FXML private CheckMenuItem dutchFilter;
     @FXML private CheckMenuItem germanFilter;
+
+    @FXML private Label caloriesLabel;
+    @FXML private Label proteinLabel;
+    @FXML private Label carbsLabel;
+    @FXML private Label fatLabel;
 
 
     private List<String> selectedLanguages = new ArrayList<>();
@@ -159,6 +169,8 @@ public class MainSceneCtrl {
             } else {
                 //One Click: Popup recipe
                 System.out.println("Clicked recipe: " + selectedRecipe.name);
+                System.out.println(selectedRecipe.calories);
+
                 // TO DO: add popup
             }
         });
@@ -215,6 +227,7 @@ public class MainSceneCtrl {
             languageLabel.setText("");
             detailIngredientList.getItems().clear();
             detailStepsList.getItems().clear();
+            clearNutritionLabels();
 
             bigRefresh();
 
@@ -300,6 +313,27 @@ public class MainSceneCtrl {
         }
     }
 
+    private static double toGrams(double amount, Unit unit) {
+        if (unit == null) return Double.NaN;
+        return switch (unit) {
+            case g -> amount;
+            case kg -> amount * 1000.0;
+            default -> Double.NaN;
+        };
+    }
+
+    private static double contrib(double grams, Integer per100g) {
+        if (per100g == null) return 0.0;
+        return (grams / 100.0) * per100g;
+    }
+
+    private void clearNutritionLabels() {
+        caloriesLabel.setText("-");
+        proteinLabel.setText("-");
+        carbsLabel.setText("-");
+        fatLabel.setText("-");
+    }
+
     /**
      * Displays a window to the user
      * to mourn a lost recipe.
@@ -333,27 +367,46 @@ public class MainSceneCtrl {
      * @param recipe that will get displayed
      */
     private void showRecipeDetails(RecipeDTO recipe) {
-        //Used for downloading recipes
         downloadService.setRecipe(recipe);
 
-        //title
         recipeTitleLabel.setText(recipe.name);
         languageLabel.setText(recipe.language);
 
-        //ingredient list
+        double totalKcal = 0, totalP = 0, totalC = 0, totalF = 0;
+
         detailIngredientList.getItems().clear();
         if (recipe.ingredients != null) {
             for (var ri : recipe.ingredients) {
                 String ingredientDisplay = String.format("%.2f %s %s",
-                        ri.amount,  //fetch amount
-                        ri.unit != null ? ri.unit.toString().toLowerCase() : "",    //fetch unit
-                        ri.name != null ? ri.name : "Unknown Ingredient"); //fetch name
-
+                        ri.amount,
+                        ri.unit != null ? ri.unit.toString().toLowerCase() : "",
+                        ri.name != null ? ri.name : "Unknown Ingredient");
                 detailIngredientList.getItems().add(ingredientDisplay);
+
+                double grams = toGrams(ri.amount, ri.unit);
+                if (Double.isNaN(grams)) continue;
+
+                totalKcal += contrib(grams, ri.calories);
+                totalP += contrib(grams, ri.protein);
+                totalC += contrib(grams, ri.carbs);
+                totalF += contrib(grams, ri.fat);
+                System.out.println(
+                        "DTO ri: name=" + ri.name +
+                                " amount=" + ri.amount +
+                                " unit=" + ri.unit +
+                                " kcal=" + ri.calories +
+                                " p=" + ri.protein +
+                                " c=" + ri.carbs +
+                                " f=" + ri.fat
+                );
             }
         }
 
-        //clear list
+        caloriesLabel.setText(String.valueOf((int) Math.round(totalKcal)));
+        proteinLabel.setText(String.valueOf((int) Math.round(totalP)));
+        carbsLabel.setText(String.valueOf((int) Math.round(totalC)));
+        fatLabel.setText(String.valueOf((int) Math.round(totalF)));
+
         detailStepsList.getItems().clear();
         if (recipe.steps != null) {
             detailStepsList.getItems().setAll(recipe.steps);

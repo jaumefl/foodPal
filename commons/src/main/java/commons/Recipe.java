@@ -52,7 +52,7 @@ public class Recipe implements Comparable<Recipe> {
                   LoginData createdBy) {
         this.name = name;
         this.createdBy=createdBy;
-        if (steps != null) this.steps = steps;
+        this.steps = steps;
     }
 
     public Recipe(String name,
@@ -62,7 +62,7 @@ public class Recipe implements Comparable<Recipe> {
         this.name = name;
         this.language = language;
         this.createdBy=createdBy;
-        if (steps != null) this.steps = steps;
+        this.steps = steps;
     }
 
     /**
@@ -95,20 +95,6 @@ public class Recipe implements Comparable<Recipe> {
     public int compareTo(Recipe o) {
         return this.name.compareTo(o.name);
     }
-    /**
-     * Gets total Calories from recipe.
-     * @return total Calories.
-     */
-    public int getCalories() {
-        int calories = 0;
-        if(ingredients == null){
-            return 0;
-        }
-        for(Recipe_Ingredient ri : ingredients){
-            calories += ri.ingredient.calories;
-        }
-        return calories;
-    }
 
 
     public String getName() {
@@ -130,6 +116,51 @@ public class Recipe implements Comparable<Recipe> {
         s += ")";
         return s;
     }
+
+    /**
+     * to Grams function, transforming the unit to 100g.
+     * @param ri = the recipe ingredient i am to transform to grams
+     * @return - the number of grams.
+     */
+    private static double toGrams(Recipe_Ingredient ri) {
+        if (ri == null) return Double.NaN;
+
+        double amount = ri.amount;
+        Unit unit = ri.unit;
+
+        if (unit == null) return Double.NaN;
+
+        return switch (unit) {
+            case g -> amount;
+            case kg -> amount * 1000.0;
+
+            // informal / not safely convertible (for now)
+            case pinch, PCS, mL, L, tablespoon, teaspoon, cup -> Double.NaN;
+        };
+    }
+
+    public int getCalories() {
+        if (ingredients == null) return 0;
+
+        double total = 0;
+
+        for (Recipe_Ingredient ri : ingredients) {
+            if (ri == null || ri.ingredient == null) continue;
+            System.out.println("RI: " + ri.ingredient.name + " " + ri.amount + " " + ri.unit);
+            double grams = toGrams(ri);
+            if (Double.isNaN(grams)) {
+                // ignore informal / non-convertible units for now
+                continue;
+            }
+
+            int kcalPer100g = ri.ingredient.getCalories();
+            total += (grams / 100.0) * kcalPer100g;
+        }
+
+        return (int) Math.round(total);
+    }
+
+
     /**
      * Gets total protein per 100g.
      * @return total protein

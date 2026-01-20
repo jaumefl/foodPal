@@ -13,7 +13,8 @@ class CommonsTest {
     void testIngredientCalorieCalculation() {
         Integer protein = 10, carbs = 20, fat = 5;
         Integer expected = (10 * 4) + (20 * 4) + (5 * 9);
-        assertEquals(expected, Ingredient.calculateCalories(protein, carbs, fat));
+        Ingredient ingr = new Ingredient(protein, carbs ,fat, null ,null);
+        assertEquals(expected, ingr.getCalories());
     }
 
     @Test
