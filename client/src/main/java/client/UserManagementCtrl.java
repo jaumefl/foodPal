@@ -56,10 +56,12 @@ public class UserManagementCtrl {
         }
     }
 
-    // ADDED FOR SHOPPING LIST FEATURE
+    /**
+     * Goes to shopping list.
+     */
     @FXML
     public void goToShoppingList() {
-        System.out.println("Going to shopping list");
         primaryCtrl.showShoppingList();
     }
+
 }

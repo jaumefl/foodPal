@@ -20,10 +20,13 @@ public class ShopIngredientsCtrl {
 
 
     private ServerUtils server;
+    private PrimaryCtrl primaryCtrl;
+
 
     @Inject
-    public ShopIngredientsCtrl(ServerUtils server) {
+    public ShopIngredientsCtrl(ServerUtils server, PrimaryCtrl primaryCtrl) {
         this.server = server;
+        this.primaryCtrl = primaryCtrl;
     }
 
     @FXML
@@ -75,6 +78,7 @@ public class ShopIngredientsCtrl {
                     }
 
                     ShoppingListItemDTO dto = new ShoppingListItemDTO();
+                    dto.userId = primaryCtrl.loggedInUser.id;
                     dto.ingredientId = ingredient.ingredientId; // IMPORTANT
                     dto.ingredientName = ingredient.name;
                     dto.amount = amount;

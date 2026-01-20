@@ -31,13 +31,10 @@ public class ShoppingListController {
     private LoginDataRepository loginRepo;
 
     @PostMapping
-    public ShoppingListItem add(@RequestBody ShoppingListItemDTO dto) {
+    public ShoppingListItemDTO add(@RequestBody ShoppingListItemDTO dto) {
 
-        LoginData user = loginRepo.findById(dto.userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
-        Ingredient ingredient = ingredientRepo.findById(dto.ingredientId)
-                .orElseThrow(() -> new RuntimeException("Ingredient not found"));
+        LoginData user = loginRepo.findById(dto.userId).orElseThrow();
+        Ingredient ingredient = ingredientRepo.findById(dto.ingredientId).orElseThrow();
 
         Recipe recipe = dto.recipeId != null
                 ? recipeRepo.findById(dto.recipeId).orElse(null)
@@ -51,6 +48,18 @@ public class ShoppingListController {
         item.unit = dto.unit;
         item.inShoppingList = true;
 
-        return shoppingListRepo.save(item);
+        ShoppingListItem saved = shoppingListRepo.save(item);
+
+        ShoppingListItemDTO result = new ShoppingListItemDTO();
+        result.id = saved.id;
+        result.userId = user.id;
+        result.ingredientId = ingredient.id;
+        result.ingredientName = ingredient.name;
+        result.amount = saved.amount;
+        result.unit = saved.unit;
+        result.recipeId = recipe != null ? recipe.id : null;
+
+        return result;
     }
+
 }
