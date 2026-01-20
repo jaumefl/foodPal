@@ -19,6 +19,7 @@ public class ShopIngredientsCtrl {
     @FXML
     private ListView<RecipeIngredientDTO> ingredientListView;
 
+
     private RecipeDTO currentRecipe;
     private final ConfigUtils configUtils;
 
