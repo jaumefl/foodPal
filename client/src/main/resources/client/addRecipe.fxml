@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ChoiceBox?>
 
 <VBox prefHeight="400.0" prefWidth="600.0"
       spacing="10.0"
@@ -33,6 +34,11 @@
     <VBox spacing="6.0">
         <Label text="Name"/>
         <TextField fx:id="nameField" prefHeight="30.0" />
+    </VBox>
+
+    <VBox spacing="6.0">
+        <Label text="Language"/>
+        <ChoiceBox fx:id="languageField" prefWidth="150.0" />
     </VBox>
 
     <VBox spacing="6.0" VBox.vgrow="ALWAYS">
