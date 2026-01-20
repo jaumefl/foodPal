@@ -16,6 +16,7 @@ import java.util.List;
 public class Config {
     public String serverUrl = "";
     public String language = "";
+    public List<String> languageFilter;
 
     public List<Long> favoriteRecipeIds;
     public List<ShoppingListEntry> shoppingList = new ArrayList<>();

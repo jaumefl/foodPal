@@ -4,6 +4,7 @@ import commons.Recipe;
 import org.springframework.stereotype.Service;
 import server.database.RecipeRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -37,8 +38,30 @@ public class SearchRecipeService {
      * @return the list of recipes filtered
      */
     public List<Recipe> searchByQuery(String query){
+        return searchByQueryAndLanguage(query, new ArrayList<>());
+    }
+
+    /**
+     * Searches the recipes in the full list by either
+     * <ul>
+     *     name
+     *     ingredients
+     *     instructions
+     * </ul>
+     * and by language
+     * @param query the terms entered
+     * @param languages the languages to filter by
+     * @return the list of recipes filtered
+     */
+    public List<Recipe> searchByQueryAndLanguage(String query, List<String> languages){
         String[] finalQuery = query.toLowerCase().split(" ");
-        List<Recipe> filteredRepo = repo.findAll();
+        List<Recipe> filteredRepo;
+        if(languages.isEmpty()){
+            filteredRepo = repo.findAll();
+        }else{
+            filteredRepo = repo.findByLanguageInIgnoreCase(languages);
+        }
+
 
         for(String term : finalQuery){
             filteredRepo = filteredRepo.stream()

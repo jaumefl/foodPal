@@ -22,6 +22,8 @@ public class Recipe implements Comparable<Recipe> {
 
     public String name;
 
+    public String language;
+
     @OneToMany(
             mappedBy = "recipe",
             cascade = CascadeType.ALL,
@@ -36,9 +38,6 @@ public class Recipe implements Comparable<Recipe> {
     public LoginData createdBy; //do I have to add this to LoginData later?
 
     @ElementCollection
-    public List<String> cookingTools= new ArrayList<>();
-
-    @ElementCollection
     public List<String> steps = new ArrayList<>();
 
     public Recipe() {}
@@ -49,12 +48,20 @@ public class Recipe implements Comparable<Recipe> {
 
 
     public Recipe(String name,
-                  List<String> cookingTools,
                   List<String> steps,
                   LoginData createdBy) {
         this.name = name;
         this.createdBy=createdBy;
-        if (cookingTools != null) this.cookingTools = cookingTools;
+        if (steps != null) this.steps = steps;
+    }
+
+    public Recipe(String name,
+                  String language,
+                  List<String> steps,
+                  LoginData createdBy) {
+        this.name = name;
+        this.language = language;
+        this.createdBy=createdBy;
         if (steps != null) this.steps = steps;
     }
 
@@ -67,8 +74,8 @@ public class Recipe implements Comparable<Recipe> {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Recipe recipe = (Recipe) o;
-        return Objects.equals(name, recipe.name) && Objects.equals(ingredients, recipe.ingredients) &&
-                Objects.equals(cookingTools, recipe.cookingTools) && Objects.equals(steps, recipe.steps);
+        return Objects.equals(name, recipe.name) && Objects.equals(language, recipe.language) && Objects.equals(ingredients, recipe.ingredients) &&
+                Objects.equals(steps, recipe.steps);
     }
     /**
      * Returns unique hash for ingredient.
@@ -76,7 +83,7 @@ public class Recipe implements Comparable<Recipe> {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(name, ingredients, cookingTools, steps);
+        return Objects.hash(name, language, ingredients, steps);
     }
 
     /**

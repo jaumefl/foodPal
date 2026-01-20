@@ -85,7 +85,7 @@ public class ShoppingListCtrl {
                 amountField.setPrefWidth(70);
 
                 container.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
-                container.getChildren().addAll(displayLabel, amountField, unitBox, saveBtn, deleteBtn);
+                container.getChildren().addAll(displayLabel, amountField, unitBox, saveBtn, deleteBtn,toPantryBtn);
 
                 saveBtn.setOnAction(e -> saveChanges());
                 deleteBtn.setOnAction(e -> deleteItem());
