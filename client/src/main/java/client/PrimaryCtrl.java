@@ -178,18 +178,10 @@ public class PrimaryCtrl {
     // NEW: SHOW SHOPPING LIST
     public void showShoppingList() {
         stage.setTitle("Shopping List");
+        shoppingListCtrl.refresh();
         stage.setScene(shoppingListScene);
     }
-    /**
-     * Adds an ingredient description to the shopping list scene.
-     *
-     * @param ingredientDescription the description of the ingredient to add
-     */
-    public void addIngredientToShoppingList(String ingredientDescription) {
-        if (shoppingListCtrl != null) {
-            shoppingListCtrl.addItemFromRecipe(ingredientDescription);
-        }
-    }
+
 
     public void openShopping(RecipeDTO recipeDTO) {
         shopIngredientsCtrl.setRecipe(recipeDTO);

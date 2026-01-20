@@ -1,6 +1,9 @@
 package client;
 
+import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
+import commons.Config;
+import commons.ShoppingListEntry;
 import commons.Unit;
 import commons.dto.RecipeDTO;
 import commons.dto.RecipeIngredientDTO;
@@ -17,17 +20,17 @@ public class ShopIngredientsCtrl {
     private ListView<RecipeIngredientDTO> ingredientListView;
 
     private RecipeDTO currentRecipe;
+    private final ConfigUtils configUtils;
 
-
-    private ServerUtils server;
     private PrimaryCtrl primaryCtrl;
 
 
     @Inject
-    public ShopIngredientsCtrl(ServerUtils server, PrimaryCtrl primaryCtrl) {
-        this.server = server;
+    public ShopIngredientsCtrl(ConfigUtils configUtils, PrimaryCtrl primaryCtrl) {
+        this.configUtils = configUtils;
         this.primaryCtrl = primaryCtrl;
     }
+
 
     @FXML
     public void initialize() {
@@ -68,35 +71,24 @@ public class ShopIngredientsCtrl {
                 RecipeIngredientDTO ingredient = getItem();
                 if (ingredient == null) return;
 
-                try {
-                    double amount = Double.parseDouble(amountField.getText().replace(',', '.'));
+                double amount = Double.parseDouble(amountField.getText().replace(',', '.'));
+                Unit unit = unitBox.getValue();
 
-                    Unit unit = unitBox.getValue();
+                Config config = configUtils.read();
 
-                    if (unit == null) {
-                        throw new IllegalArgumentException("Select a unit");
-                    }
+                ShoppingListEntry entry = new ShoppingListEntry();
+                entry.ingredientName = ingredient.name;
+                entry.amount = amount;
+                entry.unit = unit;
+                entry.recipeId = currentRecipe.id;
 
-                    ShoppingListItemDTO dto = new ShoppingListItemDTO();
-                    dto.userId = primaryCtrl.loggedInUser.id;
-                    dto.ingredientId = ingredient.ingredientId; // IMPORTANT
-                    dto.ingredientName = ingredient.name;
-                    dto.amount = amount;
-                    dto.unit = unit;
-                    dto.recipeId = currentRecipe.id; // nullable OK
+                config.shoppingList.add(entry);
+                configUtils.write(config);
 
-                    server.addShoppingListItem(dto);
-
-                    addButton.setDisable(true);
-                    addButton.setText("✓");
-
-                } catch (Exception ex) {
-                    Alert alert = new Alert(Alert.AlertType.ERROR);
-                    alert.setHeaderText("Invalid input");
-                    alert.setContentText(ex.getMessage());
-                    alert.show();
-                }
+                addButton.setDisable(true);
+                addButton.setText("✓");
             }
+
 
             @Override
             protected void updateItem(RecipeIngredientDTO ingredient, boolean empty) {
