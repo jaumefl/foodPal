@@ -10,7 +10,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.concurrent.Task;
-import javafx.application.Platform;
 import javafx.stage.FileChooser;
 
 import java.io.File;
