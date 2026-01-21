@@ -110,9 +110,8 @@ public class MainSceneCtrl {
 
         config.language = langCode;
         configUtils.write(config);
-        //live switching requires reloading the FXML with the new bundle.
-        //this method should be in PrimaryCtrl
-        //primaryCtrl.reloadMainScene(langCode);
+
+        primaryCtrl.onLanguageSwitch(langCode);
     }
 
     @FXML

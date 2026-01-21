@@ -29,9 +29,9 @@
             </padding>
 
             <children>
-                <Button mnemonicParsing="false" onAction="#goToUserManagement" text="Account" />
-                <Button fx:id="favFilterBtn" mnemonicParsing="false" onAction="#toggleFavoritesFilter" text="⭐ Favorites" />
-                <Button mnemonicParsing="false" onAction="#AddRecipe" text="Add" />
+                <Button mnemonicParsing="false" onAction="#goToUserManagement" text="%account" />
+                <Button fx:id="favFilterBtn" mnemonicParsing="false" onAction="#toggleFavoritesFilter" text="%favorite" />
+                <Button mnemonicParsing="false" onAction="#AddRecipe" text="%add" />
 
                 <MenuButton text="View">
                     <items>
