@@ -28,19 +28,29 @@ public class ShopIngredientsCtrl {
     private PrimaryCtrl primaryCtrl;
     private final ObservableList<ShoppingListEntry> pendingEntries = javafx.collections.FXCollections.observableArrayList(); //wasn't working and chat told me to do this.
 
-
+    /**
+     * Constructor
+     * @param configUtils to write to local.
+     * @param primaryCtrl to interact with other scenes.
+     */
     @Inject
     public ShopIngredientsCtrl(ConfigUtils configUtils, PrimaryCtrl primaryCtrl) {
         this.configUtils = configUtils;
         this.primaryCtrl = primaryCtrl;
     }
 
-
+    /**
+     * Sets up cell factorys (defines how each row looks like)
+     */
     @FXML
     public void initialize() {
         setupCellFactory();
     }
 
+    /**
+     * Set our recipe to the recipe we opened with.
+     * @param recipe recipe.
+     */
     public void setRecipe(RecipeDTO recipe) {
         this.currentRecipe = recipe;
 
@@ -50,10 +60,12 @@ public class ShopIngredientsCtrl {
     }
 
 
-
+    /**
+     * Sets up cell factory.
+     */
     private void setupCellFactory() {
         ingredientListView.setCellFactory(list -> new ListCell<>() {
-
+            // All buttons.
             private final Label nameLabel = new Label();
             private final TextField amountField = new TextField();
             private final ComboBox<Unit> unitBox = new ComboBox<>();
@@ -88,7 +100,7 @@ public class ShopIngredientsCtrl {
                 // Update just this row's button text
                 updateButtonState(ingredient);
             }
-
+            // toggles wether were adding or removing recipies.
             private void updateButtonState(RecipeIngredientDTO ingredient) {
                 if (isPending(ingredient)) {
                     toggleButton.setText("Remove");
@@ -96,7 +108,7 @@ public class ShopIngredientsCtrl {
                     toggleButton.setText("Add");
                 }
             }
-
+            // defines how each row is printed. The text.
             @Override
             protected void updateItem(RecipeIngredientDTO ingredient, boolean empty) {
                 super.updateItem(ingredient, empty);
@@ -109,9 +121,7 @@ public class ShopIngredientsCtrl {
                 nameLabel.setText(ingredient.name);
                 amountField.setText(String.format("%.2f", ingredient.amount));
                 unitBox.setValue(ingredient.unit);
-
                 updateButtonState(ingredient);
-
                 setGraphic(container);
             }
         });
@@ -153,6 +163,9 @@ public class ShopIngredientsCtrl {
         );
     }
 
+    /**
+     * Adds all to shopping list.
+     */
     @FXML
     private void confirmAddAll() {
         Config config = configUtils.read();
@@ -163,7 +176,9 @@ public class ShopIngredientsCtrl {
         close();
     }
 
-
+    /**
+     * Closes popup.
+     */
     @FXML
     private void close() {
         ((Stage) ingredientListView.getScene().getWindow()).close();

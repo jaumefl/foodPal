@@ -44,6 +44,7 @@ public class AddToShoppingAndPantryCtrl {
      * constructor
      * @param primaryCtrl to change between stages.
      * @param server to interact with server.
+     * @param configUtils to write to local.
      */
     @Inject
     public AddToShoppingAndPantryCtrl(PrimaryCtrl primaryCtrl, ConfigUtils configUtils,ServerUtils server) {
@@ -71,6 +72,9 @@ public class AddToShoppingAndPantryCtrl {
         primaryCtrl.showAddIngredient();
     }
 
+    /**
+     * Deletes an ingredient.
+     */
     @FXML
     public void deleteIngredient() {
         IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
@@ -137,6 +141,10 @@ public class AddToShoppingAndPantryCtrl {
 
     }
 
+    /**
+     * Cleans whatever thing you just clicked.
+     * @return the thing you clicked or null if you selected nothing or something that was wrong.
+     */
     private ShoppingListEntry buildEntryOrNull() {
         IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
         if (selected == null) {
@@ -165,8 +173,9 @@ public class AddToShoppingAndPantryCtrl {
     }
 
 
-
-
+    /**
+     * adds to shopping list.
+     */
     @FXML
     public void addToShop() {
         ShoppingListEntry entry = buildEntryOrNull();
@@ -187,6 +196,9 @@ public class AddToShoppingAndPantryCtrl {
         configUtils.write(config);
     }
 
+    /**
+     * Adds to pantry.
+     */
     @FXML
     public void addToPantry() {
         ShoppingListEntry entry = buildEntryOrNull();

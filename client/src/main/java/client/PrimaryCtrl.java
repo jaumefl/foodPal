@@ -72,6 +72,7 @@ public class PrimaryCtrl {
      * @param addIngredient the add-ingredient scene/controller pair
      * @param shoppingList the shopping list scene/controller pair
      * @param shopIngredients the UI to shop ingredients
+     * @param addToShopAndPantry to manage add to pantry.
      */
 
     public void init(Stage stage,
