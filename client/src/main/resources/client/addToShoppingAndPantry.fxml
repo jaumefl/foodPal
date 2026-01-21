@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<SplitPane dividerPositions="0.30"
+           prefHeight="440.0" prefWidth="760.0"
+           xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="client.ShoppingList.AddToShoppingAndPantryCtrl">
+
+    <items>
+
+        <AnchorPane>
+            <children>
+                <VBox spacing="10.0"
+                      AnchorPane.topAnchor="12.0" AnchorPane.bottomAnchor="12.0"
+                      AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0">
+
+                    <Text text="Ingredients"/>
+
+                    <ListView fx:id="ingredientList" VBox.vgrow="ALWAYS"/>
+
+                    <Button text="Add ingredient to list"
+                            onAction="#addIngredient"/>
+
+                    <Button text="Delete ingredient"
+                            fx:id="deleteIngredientButton"
+                            onAction="#deleteIngredient"/>
+
+                </VBox>
+            </children>
+        </AnchorPane>
+
+        <AnchorPane>
+            <children>
+                <VBox spacing="14.0"
+                      AnchorPane.topAnchor="12.0" AnchorPane.bottomAnchor="12.0"
+                      AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0">
+
+                    <Text text="Ingredient details"/>
+
+                    <HBox spacing="10.0">
+                        <VBox spacing="6.0">
+                            <Label text="Amount"/>
+                            <TextField fx:id="amountField"
+                                       promptText="e.g. 100"
+                                       prefWidth="200.0"/>
+                        </VBox>
+
+                        <VBox spacing="6.0">
+                            <Label text="Unit"/>
+                            <ChoiceBox fx:id="unitChoice"
+                                       prefWidth="200.0"/>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="notSelected"
+                               text="Not selected"
+                               textFill="RED"/>
+                    </HBox>
+
+                    <VBox spacing="10.0">
+                        <Label fx:id="nameLabel" text="—"/>
+                        <Label fx:id="caloriesLabel" text="—"/>
+                        <Label fx:id="proteinLabel" text="—"/>
+                        <Label fx:id="fatLabel" text="—"/>
+                        <Label fx:id="carbsLabel" text="—"/>
+                        <Label fx:id="descriptionLabel"
+                               text="—"
+                               wrapText="true"/>
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <HBox spacing="10.0">
+                        <Button text="Back" onAction="#goBack"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Add to shopping" onAction="#addToShop"/>
+                        <Button text="Add to pantry" onAction="#addToPantry"/>
+                    </HBox>
+
+                </VBox>
+            </children>
+        </AnchorPane>
+
+    </items>
+</SplitPane>

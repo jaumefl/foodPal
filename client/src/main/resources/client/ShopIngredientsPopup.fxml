@@ -6,7 +6,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="client.ShopIngredientsCtrl"
+      fx:controller="ShoppingList.ShopIngredientsCtrl"
       spacing="10">
 
     <padding>

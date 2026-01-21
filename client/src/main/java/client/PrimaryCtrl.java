@@ -1,5 +1,8 @@
 package client;
 
+import client.ShoppingList.AddToShoppingAndPantryCtrl;
+import ShoppingList.ShopIngredientsCtrl;
+import ShoppingList.ShoppingListCtrl;
 import client.utils.ServerUtils;
 import commons.LoginData;
 import commons.dto.RecipeDTO;
@@ -28,12 +31,20 @@ public class PrimaryCtrl {
     public MainSceneCtrl mainSceneCtrl;
     public IngredientManagerCtrl ingredientManagerCtrl;
     public Scene ingredientManagerScene;
+
+
+
+    public Scene addToShopAndPantryScene;
+    public AddToShoppingAndPantryCtrl addToShoppingAndPantryCtrl;
+
+
     public Scene addIngredientScene;
 
     // ADDED FOR SHOPPING LIST FEATURE
     private Scene shoppingListScene;
     private ShoppingListCtrl shoppingListCtrl;
     public AddRecipeCtrl addRecipeCtrl;
+    public AddIngredientCtrl addIngredientCtrl;
     public ShopIngredientsCtrl shopIngredientsCtrl;
     public Scene shopIngredients;
 
@@ -75,11 +86,12 @@ public class PrimaryCtrl {
                      Pair<IngredientManagerCtrl, Parent> ingredientManager,
                      Pair<AddIngredientCtrl, Parent> addIngredient,
                      Pair<ShoppingListCtrl, Parent> shoppingList,
-                     Pair<ShopIngredientsCtrl, Parent> shopIngredients
+                     Pair<ShopIngredientsCtrl, Parent> shopIngredients,
+                     Pair<AddToShoppingAndPantryCtrl, Parent> addToShopAndPantry
                      ) {
 
-
-
+        this.addToShopAndPantryScene = new Scene(addToShopAndPantry.getValue());
+        this.addToShoppingAndPantryCtrl=addToShopAndPantry.getKey();
         this.stage = stage;
         this.loginScene = new Scene(login.getValue());
         this.mainScene = new Scene(main.getValue());
@@ -95,6 +107,7 @@ public class PrimaryCtrl {
         this.addIngredientScene = new Scene(addIngredient.getValue());
         this.addRecipeCtrl=addRecipe.getKey();
         this.filterCtrl=filter.getKey();
+        this.addIngredientCtrl=addIngredient.getKey();
         // SHOPPING LIST SCENE SETUP
         this.shoppingListScene = new Scene(shoppingList.getValue());
         this.shoppingListCtrl = shoppingList.getKey();
@@ -176,7 +189,10 @@ public class PrimaryCtrl {
         stage.setTitle("Adding ingredient");
         stage.setScene(addIngredientScene);
     }
-
+    public void showAddShoppingAndPantry() {
+        stage.setTitle("Adding ingredient");
+        stage.setScene(addToShopAndPantryScene);
+    }
     // NEW: SHOW SHOPPING LIST
     public void showShoppingList() {
         stage.setTitle("Shopping List");
@@ -194,6 +210,8 @@ public class PrimaryCtrl {
         popupStage.initOwner(stage);
         popupStage.show();
     }
+
+
 
 
 

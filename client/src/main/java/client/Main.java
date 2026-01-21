@@ -22,6 +22,9 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Path;
 
+import client.ShoppingList.AddToShoppingAndPantryCtrl;
+import ShoppingList.ShopIngredientsCtrl;
+import ShoppingList.ShoppingListCtrl;
 import com.google.inject.Injector;
 
 import client.utils.ServerUtils;
@@ -57,6 +60,8 @@ public class Main extends Application {
         var recipePopup = FXML.load(RecipePopupCtrl.class, "client", "recipePopup.fxml");
         var addRecipe = FXML.load(AddRecipeCtrl.class, "client", "addRecipe.fxml");
         var ingredientManager = FXML.load(IngredientManagerCtrl.class, "client", "ingredientManager.fxml");
+
+        var addToShoppingAndPantry = FXML.load(AddToShoppingAndPantryCtrl.class, "client", "addToShoppingAndPantry.fxml");
         var addIngredient = FXML.load(AddIngredientCtrl.class, "client", "addIngredient.fxml");
         var order = FXML.load(OrderCtrl.class, "client", "order.fxml");
         var filter = FXML.load(FilterCtrl.class, "client", "filter.fxml");
@@ -68,7 +73,7 @@ public class Main extends Application {
         primary.init(primaryStage,
                 login, main, signUp, order, filter, userManager,
                 recipePopup, addRecipe, ingredientManager, addIngredient,
-                shoppingList,shopIngredients);
+                shoppingList,shopIngredients,addToShoppingAndPantry);
 
         primaryStage.show();
     }

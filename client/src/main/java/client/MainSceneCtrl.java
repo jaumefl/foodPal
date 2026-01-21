@@ -8,9 +8,7 @@ import commons.Config;
 import commons.Unit;
 import commons.ShoppingListEntry;
 import commons.dto.RecipeDTO;
-import commons.dto.mappers.RecipeMapper;
 import commons.dto.RecipeIngredientDTO;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -23,9 +21,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
-
-import static commons.Unit.g;
-import static commons.Unit.kg;
 
 public class MainSceneCtrl {
 

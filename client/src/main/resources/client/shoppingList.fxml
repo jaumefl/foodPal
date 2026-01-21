@@ -6,7 +6,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/25"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="client.ShoppingListCtrl">
+            fx:controller="ShoppingList.ShoppingListCtrl">
 
     <center>
         <SplitPane dividerPositions="0.5">
@@ -55,6 +55,7 @@
             </padding>
 
             <Button text="Back" onAction="#goBack"/>
+            <Button text="Add to Pantry Or Shopping" onAction="#add"/>
         </HBox>
     </bottom>
 

@@ -4,7 +4,6 @@ import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.dto.IngredientDTO;
 import javafx.fxml.FXML;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -26,6 +25,9 @@ public class AddIngredientCtrl {
 
     @FXML
     private TextArea descriptionField;
+
+
+    boolean throughShopping=false;
 
 
     @FXML
@@ -97,7 +99,12 @@ public class AddIngredientCtrl {
         try {
             server.addIngredient(dto);
             System.out.println("Ingredient saved!");
-            primaryCtrl.ingredientManagerCtrl.refreshIngredients();
+
+
+            if(throughShopping){
+                primaryCtrl.addToShoppingAndPantryCtrl.refreshIngredients();
+            }
+            else primaryCtrl.ingredientManagerCtrl.refreshIngredients();
         } catch (Exception e) {
             System.out.println("Error saving Ingredient: " + e.getMessage());
         }
@@ -132,12 +139,23 @@ public class AddIngredientCtrl {
         return num;
     }
 
+    public void setThroughShopping(boolean throughShopping) {
+        this.throughShopping = throughShopping;
+    }
+
     /**
      * Goes back to add ingredient.
      */
     @FXML public void goBack(){
         System.out.println("Going back");
-        primaryCtrl.showIngredientManager();
+        if(!throughShopping){
+            primaryCtrl.showIngredientManager();
+        }
+        else{
+            throughShopping=false;
+            primaryCtrl.showAddShoppingAndPantry();
+        }
+
     }
 
     private static int calculateCalories(int protein, int carbs, int fat) {

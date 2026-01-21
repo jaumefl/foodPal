@@ -1,5 +1,6 @@
-package client;
+package ShoppingList;
 
+import client.PrimaryCtrl;
 import client.utils.ConfigUtils;
 import commons.Config;
 import commons.ShoppingListEntry;

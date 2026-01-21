@@ -1,5 +1,6 @@
-package client;
+package ShoppingList;
 
+import client.PrimaryCtrl;
 import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
@@ -375,5 +376,10 @@ public class ShoppingListCtrl {
         } catch (Exception e) {
             new Alert(Alert.AlertType.ERROR, "Failed to save").show();
         }
+    }
+
+    @FXML
+    private void add(){
+        primaryCtrl.showAddShoppingAndPantry();
     }
 }
