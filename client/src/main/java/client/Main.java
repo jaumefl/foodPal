@@ -129,7 +129,19 @@ public class Main extends Application {
         }
     }
 
+    /**
+     * Sets value of UI's language
+     * @param language the language to switch to
+     * */
     public void setUILanguage(String language){
         this.UILanguage = language;
+    }
+
+    /**
+     * Returns the language currently in use
+     * @return String languageCode
+     * */
+    public String getUILanguage(){
+        return this.UILanguage;
     }
 }

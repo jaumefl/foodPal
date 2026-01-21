@@ -211,4 +211,12 @@ public class PrimaryCtrl {
 
         showMainMenu();
     }
+
+    /**
+     * Returns currently used language
+     * @return String languageCode
+     * */
+    public String getUILanguage(){
+        return appInstance.getUILanguage();
+    }
 }
