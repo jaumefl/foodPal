@@ -2,18 +2,25 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckMenuItem?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.MainSceneCtrl">
+<BorderPane prefHeight="400.0" prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="client.MainSceneCtrl">
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="10.0" BorderPane.alignment="CENTER">
@@ -22,23 +29,46 @@
             </padding>
 
             <children>
-                <Button mnemonicParsing="false" onAction="#goToUserManagement" text="%account" />
+                <Button mnemonicParsing="false" onAction="#goToUserManagement" text="Account" />
+                <Button fx:id="favFilterBtn" mnemonicParsing="false" onAction="#toggleFavoritesFilter" text="⭐ Favorites" />
+                <Button mnemonicParsing="false" onAction="#AddRecipe" text="Add" />
 
-                <Button fx:id="favFilterBtn" mnemonicParsing="false" onAction="#toggleFavoritesFilter" text="%favorite" />
-
-                <Button mnemonicParsing="false" onAction="#AddRecipe" text="%add" />
-
-                <Button mnemonicParsing="false" onAction="#Filter" text="%filter" />
-
-                <Button mnemonicParsing="false" onAction="#Order" text="%order" />
-
-                <TextField fx:id="searchField" prefHeight="25.0" prefWidth="161.0" promptText="%search_recipes" />
-
-                <MenuButton fx:id="languageMenu" mnemonicParsing="false" prefHeight="25.0" prefWidth="94.0" text="%language">
+                <MenuButton text="View">
                     <items>
-                        <MenuItem mnemonicParsing="false" onAction="#switchLanguageEn" text="🇺🇸 English" />
-                        <MenuItem mnemonicParsing="false" onAction="#switchLanguageNl" text="🇳🇱 Nederlands" />
-                        <MenuItem mnemonicParsing="false" onAction="#switchLanguageDe" text="🇩🇪 Deutsch" />
+                        <MenuItem onAction="#Filter" text="Filter Recipes..." />
+                        <MenuItem onAction="#Order" text="Sort Recipes..." />
+                    </items>
+                </MenuButton>
+
+                <TextField fx:id="searchField" prefHeight="25.0" prefWidth="161.0" promptText="Search recipes…" HBox.hgrow="ALWAYS" />
+
+                <MenuButton text="Language Settings">
+                    <items>
+                        <MenuItem onAction="#switchLanguageEn" text="Switch UI to English">
+                            <graphic>
+                                <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                    <image><Image url="@/images/us_flag.png" /></image>
+                                </ImageView>
+                            </graphic>
+                        </MenuItem>
+                        <MenuItem onAction="#switchLanguageNl" text="Switch UI to Dutch">
+                            <graphic>
+                                <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                    <image><Image url="@/images/dutch_flag.png" /></image>
+                                </ImageView>
+                            </graphic>
+                        </MenuItem>
+                        <MenuItem onAction="#switchLanguageDe" text="Switch UI to German">
+                            <graphic>
+                                <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                    <image><Image url="@/images/german_flag.png" /></image>
+                                </ImageView>
+                            </graphic>
+                        </MenuItem>
+                        <SeparatorMenuItem />
+                        <CheckMenuItem fx:id="englishFilter" onAction="#toggleLanguageFilter" text="Show English Recipes" />
+                        <CheckMenuItem fx:id="dutchFilter" onAction="#toggleLanguageFilter" text="Show Dutch Recipes" />
+                        <CheckMenuItem fx:id="germanFilter" onAction="#toggleLanguageFilter" text="Show German Recipes" />
                     </items>
                 </MenuButton>
             </children>
@@ -53,24 +83,52 @@
                 <VBox fx:id="detailViewContainer" spacing="15.0" style="-fx-padding: 20;">
                     <children>
                         <HBox alignment="CENTER_LEFT" prefHeight="32.0" prefWidth="335.0" spacing="10.0">
-                            <Label fx:id="recipeTitleLabel" prefHeight="32.0" prefWidth="287.0" style="-fx-font-size: 22px; -fx-font-weight: bold;" text="%select_a_recipe" />
-                     <Button fx:id="shopBtn" mnemonicParsing="false" prefHeight="25.0" prefWidth="66.0" text="%shop" />
+                            <Label fx:id="recipeTitleLabel" prefHeight="32.0" prefWidth="221.0"
+                                   style="-fx-font-size: 22px; -fx-font-weight: bold;"
+                                   text="Select a recipe" />
+                            <Label fx:id="languageLabel" alignment="CENTER_RIGHT" contentDisplay="RIGHT"
+                                   prefHeight="32.0" prefWidth="100.0"
+                                   style="-fx-font-style: italic;" text="" />
+                            <Button fx:id="shopBtn" mnemonicParsing="false" prefHeight="25.0" prefWidth="66.0" text="Shop" />
                         </HBox>
 
-                        <Label style="-fx-font-weight: bold;" text="%ingredients" />
+                        <VBox spacing="6.0">
+                            <Label style="-fx-font-weight: bold;" text="Nutrition (estimate):" />
+                            <HBox spacing="10.0">
+                                <Label text="Calories:" />
+                                <Label fx:id="caloriesLabel" text="-" />
+                                <Label text="kcal" />
+                            </HBox>
+                            <HBox spacing="12.0">
+                                <Label text="Protein:" />
+                                <Label fx:id="proteinLabel" text="-" />
+                                <Label text="g" />
+
+                                <Label text="Carbs:" />
+                                <Label fx:id="carbsLabel" text="-" />
+                                <Label text="g" />
+
+                                <Label text="Fat:" />
+                                <Label fx:id="fatLabel" text="-" />
+                                <Label text="g" />
+                            </HBox>
+                        </VBox>
+
+                        <Label style="-fx-font-weight: bold;" text="Ingredients:" />
                         <ListView fx:id="detailIngredientList" prefHeight="76.0" prefWidth="345.0" />
 
-                        <Label style="-fx-font-weight: bold;" text="%preparation_steps" />
+                        <Label style="-fx-font-weight: bold;" text="Preparation Steps:" />
                         <ListView fx:id="detailStepsList" prefHeight="64.0" prefWidth="345.0" />
-                  <AnchorPane prefHeight="25.0" prefWidth="345.0" VBox.vgrow="NEVER">
-                     <children>
-                        <Button fx:id="deleteBtn" layoutX="121.0" mnemonicParsing="false" onAction="#deleteRecipe" text="%delete" AnchorPane.topAnchor="0.0" />
-                        <Button fx:id="editBtn" layoutX="66.0" mnemonicParsing="false" onAction="#editRecipe" text="%edit" AnchorPane.topAnchor="0.0" />
-                        <Button fx:id="cloneBtn" layoutX="2.0" layoutY="110.0" mnemonicParsing="false" text="%clone" AnchorPane.topAnchor="0.0" />
-                        <Button fx:id="downloadBtn" layoutX="274.0" mnemonicParsing="false" onAction="#downloadRecipe" text="%download" />
-                        <Button layoutX="229.0" mnemonicParsing="false" onAction="#bigRefresh" text="🔄" />
-                     </children>
-                  </AnchorPane>
+
+                        <AnchorPane prefHeight="25.0" prefWidth="345.0" VBox.vgrow="NEVER">
+                            <children>
+                                <Button fx:id="deleteBtn" layoutX="121.0" mnemonicParsing="false" onAction="#deleteRecipe" text="Delete" AnchorPane.topAnchor="0.0" />
+                                <Button fx:id="editBtn" layoutX="66.0" mnemonicParsing="false" onAction="#editRecipe" text="Edit" AnchorPane.topAnchor="0.0" />
+                                <Button fx:id="cloneBtn" layoutX="2.0" layoutY="110.0" mnemonicParsing="false" onAction="#cloneRecipe" text="Clone" AnchorPane.topAnchor="0.0" />
+                                <Button fx:id="downloadBtn" layoutX="274.0" mnemonicParsing="false" onAction="#downloadRecipe" text="Download" />
+                                <Button layoutX="229.0" mnemonicParsing="false" onAction="#bigRefresh" text="🔄" />
+                            </children>
+                        </AnchorPane>
                     </children>
                 </VBox>
             </items>

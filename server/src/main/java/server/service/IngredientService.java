@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import server.database.IngredientRepository;
 import server.database.RecipeIngredientRepository;
+import commons.Ingredient;
 
 @Service
 public class IngredientService {

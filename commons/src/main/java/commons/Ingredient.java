@@ -41,25 +41,10 @@ public class Ingredient {
 
 
     @OneToMany(mappedBy = "ingredient")
-    @JsonIgnore
     public List<Recipe_Ingredient> recipes = new ArrayList<>();
     // Read-only navigation: relationships are managed via Recipe_Ingredient only
 
     public Ingredient() {
-    }
-
-    /**
-     * * returns the caloric intake of a specified ingredient using the following formula
-     *      * calories = protein * 4
-     *      *          + carbs   * 4
-     *      *          + fat     * 9
-     * @param protein
-     * @param carbs
-     * @param fat
-     * @return - returns the amount of calories inside an ingredient.
-     */
-    public static Integer calculateCalories(Integer protein, Integer carbs, Integer fat) {
-        return protein * 4 + carbs * 4 + fat * 9;
     }
 
 
@@ -70,7 +55,7 @@ public class Ingredient {
         this.name = name;
         this.protein = protein;
         this.description=description;
-        this.calories=Ingredient.calculateCalories(protein,carbs,fat);
+        this.calories=getCalories();
     }
     // after mush confusion you need this so the list view just shows the name.
 
@@ -78,10 +63,26 @@ public class Ingredient {
         return id;
     }
 
+    @JsonIgnore
+    public int getCalories() {
+        int p = protein == null ? 0 : protein;
+        int c = carbs == null ? 0 : carbs;
+        int f = fat == null ? 0 : fat;
+        return p * 4 + c * 4 + f * 9;
+    }
+
+
+    @JsonIgnore
+    public int getKcalPer100g() {
+        return getCalories();
+    }
+
+
     /**
      * Important for list view to show just the name and not ingreditent@tandomNumbers.
      * @return a string representation of the ingredient.
      */
+
     @Override
     public String toString() {
         return name;

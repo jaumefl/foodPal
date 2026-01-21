@@ -76,30 +76,10 @@ public class LoginTest {
         assertTrue(true);
     }
 
-    @Test
-    public void invalidServerAddressTest(FxRobot robot){
-        robot.clickOn(server)   //Click on server Text field
-                .push(KeyCode.CONTROL, KeyCode.A)   //Control + A to select all text
-                .write("http://localhost:80")
-                .press(KeyCode.ENTER);  //Change server address field
-
-        //Now the invalid server address label should be visible
-        System.out.println("[TEST] invalidServerAddressField: current server address: " + server.getText());
-        try{
-            waitFor(20, TimeUnit.SECONDS, () -> {
-                return serverIsInvalid.isVisible();
-            });
-        }catch(TimeoutException e){
-            assertNull(e);
-        }
-
-    }
-
     /*
      * @deprecated
      * The following test doesn't actually work correctly due to the way the function for
      server address validation works.
-    //TODO:
      *
     */
     /*

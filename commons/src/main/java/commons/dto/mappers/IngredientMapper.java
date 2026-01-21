@@ -20,7 +20,7 @@ public class IngredientMapper {
         dto.protein = ingredient.protein;
         dto.fat = ingredient.fat;
         dto.carbs = ingredient.carbs;
-        dto.calories = ingredient.calories;
+        dto.calories = ingredient.getCalories();
 
 
         dto.description = ingredient.description;
@@ -45,7 +45,6 @@ public class IngredientMapper {
         );
 
         ingredient.id = dto.id;
-        ingredient.calories = dto.calories; // optional, but safe
 
         return ingredient;
     }

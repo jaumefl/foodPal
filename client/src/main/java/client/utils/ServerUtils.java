@@ -19,6 +19,7 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
 
 import java.net.ConnectException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -37,6 +38,7 @@ import org.glassfish.jersey.client.ClientConfig;
 import jakarta.ws.rs.ProcessingException;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
+import jakarta.ws.rs.client.WebTarget;
 
 
 public class ServerUtils {
@@ -179,11 +181,30 @@ public class ServerUtils {
      * @param query the terms used for searching
      * @return - returns a list of all the recipes inside the database.
      */
-
     public List<RecipeDTO> getAllRecipes(String query) {
-        RecipeDTO[] array = ClientBuilder.newClient()
-                .target(server + "api/recipes/")//check
-                .queryParam("query", query)
+        return getAllRecipes(query, new ArrayList<>());
+    }
+
+
+    /**
+     * Contacts server and asks for list of recipes.
+     *
+     * @param query the terms used for searching
+     * @param languages the languages to filter by; when null or empty, no language filter is applied
+     * @return - returns a list of all the recipes inside the database.
+     */
+    public List<RecipeDTO> getAllRecipes(String query, List<String> languages) {
+        WebTarget target = ClientBuilder.newClient()
+                .target(server + "api/recipes/")
+                .queryParam("query", query);
+
+        if (languages != null && !languages.isEmpty()) {
+            for (String language : languages) {
+                target = target.queryParam("languages", language);
+            }
+        }
+
+        RecipeDTO[] array = target
                 .request(MediaType.APPLICATION_JSON)
                 .get(RecipeDTO[].class);
 
