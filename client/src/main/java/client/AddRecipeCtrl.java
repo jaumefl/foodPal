@@ -50,7 +50,7 @@ public class AddRecipeCtrl {
 
     @FXML
     public void initialize() {
-        setLanguageFieldLanguages();
+        languageField.setItems(FXCollections.observableArrayList("English","Dutch","German"));
         refreshIngredientsList();
     }
 
@@ -217,7 +217,7 @@ public class AddRecipeCtrl {
     @FXML
     public void Save() {
         String name = nameField.getText();
-        String language = translateLanguagesToEnglish(languageField.getValue());
+        String language = languageField.getValue();
         List<String> steps = stepsList.getItems();
 
         if (name == null || name.isBlank()) {
@@ -291,50 +291,5 @@ public class AddRecipeCtrl {
 
     public void refreshIngredientsList() {
         ingredientsList.getItems().setAll(primaryCtrl.currentIngredientsToAdd);
-    }
-
-    /**
-     * Updates the language of the languages you can choose for a recipe
-     * */
-    public void setLanguageFieldLanguages(){
-        switch (primaryCtrl.getUILanguage()){
-            case "de":
-                languageField.setItems(
-                        FXCollections.observableArrayList("Englisch", "Niederlandisch", "Deutsch"));
-                break;
-            case "nl":
-                languageField.setItems(
-                        FXCollections.observableArrayList("Engels", "Nederlands", "Duits"));
-                break;
-            //case "en" is already the default case
-            default:
-                languageField.setItems(
-                        FXCollections.observableArrayList("English", "Dutch", "German"));
-        }
-    }
-
-    //220
-    private String translateLanguagesToEnglish(String language){
-        String result = "";
-        switch(primaryCtrl.getUILanguage()){
-
-            case "de":
-                result = switch(language){
-                    case "Niederlandisch" -> "Dutch";
-                    case "Deutsch" -> "German";
-                    default -> "English";
-                };
-                break;
-            case "nl":
-                result = switch (language){
-                    case "Duits" -> "German";
-                    case "Nederlands" -> "Dutch";
-                    default -> "English";
-                };
-                break;
-            default:
-                //absolutely nothing since in the "english" state, all langCodes are correct
-        }
-        return result;
     }
 }
