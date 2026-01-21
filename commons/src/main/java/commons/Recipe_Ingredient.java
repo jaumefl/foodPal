@@ -32,7 +32,8 @@ public class Recipe_Ingredient {
     public Unit unit;
 
 
-    public Recipe_Ingredient() {}
+    public Recipe_Ingredient() {
+    }
 
     public Recipe_Ingredient(Recipe recipe, Ingredient ingredient, double amount, Unit unit) {
         this.recipe = recipe;
