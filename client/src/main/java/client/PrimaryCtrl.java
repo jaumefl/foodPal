@@ -54,6 +54,7 @@ public class PrimaryCtrl {
      * @param ingredientManager the ingredient manager scene/controller pair
      * @param addIngredient the add-ingredient scene/controller pair
      * @param shoppingList the shopping list scene/controller pair
+     * @param appInstance the instance of the program
      */
 
     public void init(Stage stage,
