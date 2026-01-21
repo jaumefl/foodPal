@@ -6,7 +6,7 @@ import commons.Recipe_Ingredient;
 import commons.dto.CreateRecipeRequest;
 import commons.dto.RecipeDTO;
 import commons.dto.mappers.RecipeMapper;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -77,6 +77,7 @@ public class RecipeController {
      * @return list of recipes in server.
      */
     @GetMapping("/")
+    @Transactional(readOnly = true)
     public List<RecipeDTO> getAllRecipes(@RequestParam(name = "query", required = false) String query,
                                          @RequestParam(name = "languages", required = false) List<String> languages) {
         List<Recipe> recipes;
