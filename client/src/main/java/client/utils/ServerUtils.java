@@ -28,10 +28,7 @@ import com.google.inject.Inject;
 import commons.LoginData;
 import commons.Config;
 import commons.Unit;
-import commons.dto.AddIngredientToRecipeRequest;
-import commons.dto.CreateRecipeRequest;
-import commons.dto.IngredientDTO;
-import commons.dto.RecipeDTO;
+import commons.dto.*;
 import jakarta.ws.rs.core.MediaType;
 import org.glassfish.jersey.client.ClientConfig;
 
@@ -393,4 +390,13 @@ public class ServerUtils {
             );
         }
     }
+
+    public RecipeDTO getRecipeById(long id) {
+        return ClientBuilder.newClient()
+                .target(server)
+                .path("api/recipes/" + id)
+                .request()
+                .get(RecipeDTO.class);
+    }
+
 }

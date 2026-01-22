@@ -1,20 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
 <VBox alignment="CENTER"
       prefHeight="218.0" prefWidth="353.0"
       xmlns="http://javafx.com/javafx/25"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="client.FilterCtrl">
+    <fx:define>
+        <ToggleGroup fx:id="modeGroup"/>
+    </fx:define>
 
     <children>
         <GridPane fx:id="filtersGrid" hgap="10.0" vgap="10.0">
@@ -23,13 +20,9 @@
             </padding>
 
             <columnConstraints>
-                <!-- label -->
-                <ColumnConstraints minWidth="70.0" hgrow="NEVER"/>
-                <!-- min field grows -->
+                <ColumnConstraints minWidth="70.0"/>
                 <ColumnConstraints hgrow="ALWAYS"/>
-                <!-- 'to' -->
-                <ColumnConstraints minWidth="30.0" hgrow="NEVER"/>
-                <!-- max field grows -->
+                <ColumnConstraints minWidth="30.0"/>
                 <ColumnConstraints hgrow="ALWAYS"/>
             </columnConstraints>
 
@@ -38,28 +31,41 @@
                 <RowConstraints/>
             </rowConstraints>
 
-            <!-- Row 0: calories range -->
-            <Label text="%filter.calories" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label text="%filter.calories"
+                   GridPane.rowIndex="0" GridPane.columnIndex="0"/>
 
             <TextField fx:id="minCaloriesField"
                        promptText="%min"
                        maxWidth="Infinity"
                        GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-            <Label text="%to" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Label text="to"
+                   GridPane.rowIndex="0" GridPane.columnIndex="2"/>
 
             <TextField fx:id="maxCaloriesField"
                        promptText="%max"
                        maxWidth="Infinity"
                        GridPane.rowIndex="0" GridPane.columnIndex="3"/>
 
-            <!-- Row 1: actions -->
-            <HBox spacing="8.0" alignment="CENTER_RIGHT"
-                  GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="4">
+            <HBox spacing="8" alignment="CENTER_RIGHT"
+                  GridPane.rowIndex="1" GridPane.columnIndex="0"
+                  GridPane.columnSpan="4">
                 <Button text="%apply" onAction="#onApplyFilters"/>
                 <Button text="%reset" onAction="#onResetFilters"/>
             </HBox>
-
         </GridPane>
+        <Label text="Select pantry ingredients:"/>
+
+        <ListView fx:id="pantryIngredientList" prefHeight="140.0"/>
+
+
+        <RadioButton fx:id="includeRadio"
+                     text="Must include"
+                     toggleGroup="$modeGroup"/>
+
+        <RadioButton fx:id="onlyRadio"
+                     text="Only include"
+                     toggleGroup="$modeGroup"/>
     </children>
+
 </VBox>

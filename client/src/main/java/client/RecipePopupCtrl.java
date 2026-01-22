@@ -33,12 +33,7 @@ public class RecipePopupCtrl {
     }
 
 
-    // SHOPPING LIST FEATURE
-    @FXML
-    public void addExampleIngredientToShoppingList() {
-        primaryCtrl.addIngredientToShoppingList("Example ingredient");
-        System.out.println("Added item to shopping list from popup");
-    }
+
 
     // PDF EXPORT FEATURE
     @FXML

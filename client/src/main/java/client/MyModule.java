@@ -15,6 +15,7 @@
  */
 package client;
 
+import ShoppingList.ShoppingListCtrl;
 import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Binder;
