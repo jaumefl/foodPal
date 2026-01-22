@@ -12,7 +12,6 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
@@ -27,23 +26,23 @@
             </padding>
 
             <children>
-                <Button mnemonicParsing="false" onAction="#goToUserManagement" text="%account" />
-                <Button fx:id="favFilterBtn" mnemonicParsing="false" onAction="#toggleFavoritesFilter" text="%favorite" />
-                <Button mnemonicParsing="false" onAction="#AddRecipe" text="%add" />
-                <Button mnemonicParsing="false" onAction="#goToShoppingList" text="List" />
+                <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#goToUserManagement" text="%account" />
+                <Button fx:id="favFilterBtn" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#toggleFavoritesFilter" text="%favorite" />
+                <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#AddRecipe" text="%add" />
+                <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#goToShoppingList" text="List" />
 
-                <MenuButton text="%view">
+                <MenuButton minHeight="-Infinity" minWidth="-Infinity" text="%view">
                     <items>
                         <MenuItem onAction="#Filter" text="%filter_recipes" />
                         <MenuItem onAction="#Order" text="%sort_recipes" />
                     </items>
                 </MenuButton>
 
-                <TextField fx:id="searchField" prefHeight="25.0" prefWidth="161.0" promptText="%search_recipes" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="searchField" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="161.0" promptText="%search_recipes" HBox.hgrow="ALWAYS" />
                 <Pane prefHeight="26.0" prefWidth="58.0">
                     <children>
 
-                        <MenuButton layoutX="-6.0" layoutY="-5.0" prefHeight="35.0" prefWidth="70.0">
+                        <MenuButton layoutX="-6.0" layoutY="-5.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="35.0" prefWidth="70.0">
                             <graphic>
                                 <ImageView fx:id="languageImage" blendMode="SRC_ATOP" fitHeight="24" fitWidth="24" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                                     <image>
@@ -131,17 +130,13 @@
 
                         <Label style="-fx-font-weight: bold;" text="%preparation_steps" />
                         <ListView fx:id="detailStepsList" prefHeight="73.0" prefWidth="346.0" />
-                          <HBox prefHeight="21.0" prefWidth="200.0" style="-fx-border-width: 2;">
+                          <HBox prefHeight="21.0" prefWidth="200.0" spacing="8.0" style="-fx-border-width: 2;">
                               <children>
-                        <AnchorPane prefHeight="25.0" prefWidth="347.0">
-                           <children>
-                                      <Button layoutX="211.0" mnemonicParsing="false" onAction="#bigRefresh" text="🔄" />
-                                      <Button fx:id="downloadBtn" layoutX="248.0" mnemonicParsing="false" onAction="#downloadRecipe" prefHeight="25.0" prefWidth="97.0" text="%download" />
-                                        <Button fx:id="cloneBtn" mnemonicParsing="false" onAction="#cloneRecipe" prefHeight="25.0" prefWidth="64.0" text="%clone" />
-                                        <Button fx:id="editBtn" layoutX="71.0" mnemonicParsing="false" onAction="#editRecipe" prefHeight="25.0" prefWidth="55.0" text="%edit" />
-                                        <Button fx:id="deleteBtn" layoutX="134.0" mnemonicParsing="false" onAction="#deleteRecipe" prefHeight="25.0" prefWidth="65.0" text="%delete" />
-                           </children>
-                        </AnchorPane>
+                                  <Button fx:id="cloneBtn" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#cloneRecipe" prefHeight="25.0" prefWidth="64.0" text="%clone" />
+                                  <Button fx:id="editBtn" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editRecipe" prefHeight="25.0" prefWidth="55.0" text="%edit" />
+                                  <Button fx:id="deleteBtn" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#deleteRecipe" prefHeight="25.0" prefWidth="65.0" text="%delete" />
+                                <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#bigRefresh" text="🔄" />
+                                <Button fx:id="downloadBtn" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#downloadRecipe" prefHeight="25.0" prefWidth="97.0" text="%download" />
                               </children>
                           </HBox>
                     </children>

@@ -26,14 +26,14 @@
                       AnchorPane.topAnchor="12.0" AnchorPane.bottomAnchor="12.0"
                       AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0">
 
-                    <Text text="Ingredients"/>
+                    <Text text="%manager.ingredients"/>
 
                     <ListView fx:id="ingredientList" VBox.vgrow="ALWAYS"/>
 
-                    <Button text="Add ingredient to list"
+                    <Button text="%add_ingredient_to_list"
                             onAction="#addIngredient"/>
 
-                    <Button text="Delete ingredient"
+                    <Button text="%delete_ingredient"
                             fx:id="deleteIngredientButton"
                             onAction="#deleteIngredient"/>
 
@@ -47,18 +47,18 @@
                       AnchorPane.topAnchor="12.0" AnchorPane.bottomAnchor="12.0"
                       AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0">
 
-                    <Text text="Ingredient details"/>
+                    <Text text="%ingredient_details"/>
 
                     <HBox spacing="10.0">
                         <VBox spacing="6.0">
-                            <Label text="Amount"/>
+                            <Label text="%amount"/>
                             <TextField fx:id="amountField"
-                                       promptText="e.g. 100"
+                                       promptText="%manager.amount_prompt"
                                        prefWidth="200.0"/>
                         </VBox>
 
                         <VBox spacing="6.0">
-                            <Label text="Unit"/>
+                            <Label text="%unit"/>
                             <ChoiceBox fx:id="unitChoice"
                                        prefWidth="200.0"/>
                         </VBox>
@@ -66,7 +66,7 @@
                         <Region HBox.hgrow="ALWAYS"/>
 
                         <Label fx:id="notSelected"
-                               text="Not selected"
+                               text="%not_selected"
                                textFill="RED"/>
                     </HBox>
 
@@ -84,10 +84,10 @@
                     <Region VBox.vgrow="ALWAYS"/>
 
                     <HBox spacing="10.0">
-                        <Button text="Back" onAction="#goBack"/>
+                        <Button text="%back" onAction="#goBack"/>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button text="Add to shopping" onAction="#addToShop"/>
-                        <Button text="Add to pantry" onAction="#addToPantry"/>
+                        <Button text="%addToShoppingAndPantry.add_to_shopping" onAction="#addToShop"/>
+                        <Button text="%addToShoppingAndPantry.add_to_pantry" onAction="#addToPantry"/>
                     </HBox>
 
                 </VBox>

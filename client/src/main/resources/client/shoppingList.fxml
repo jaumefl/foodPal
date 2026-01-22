@@ -17,14 +17,14 @@
                     <Insets top="10" right="10" bottom="10" left="10"/>
                 </padding>
 
-                <Label text="Shopping List"
+                <Label text="%shoppingList.title"
                        style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
 
                 <ListView fx:id="shoppingListView"/>
 
                 <HBox spacing="10">
-                    <Button text="Download" onAction="#downloadShopping"/>
-                    <Button text="Clear" onAction="#resetShopping"/>
+                    <Button text="%shoppingList.download" onAction="#downloadShopping"/>
+                    <Button text="%shoppingList.clear" onAction="#resetShopping"/>
                 </HBox>
             </VBox>
 
@@ -34,14 +34,14 @@
                     <Insets top="10" right="10" bottom="10" left="10"/>
                 </padding>
 
-                <Label text="Pantry"
+                <Label text="%shoppingList.pantry"
                        style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
 
                 <ListView fx:id="pantryListView"/>
 
                 <HBox spacing="10">
-                    <Button text="Download" onAction="#downloadPantry"/>
-                    <Button text="Clear" onAction="#resetPantry"/>
+                    <Button text="%shoppingList.download" onAction="#downloadPantry"/>
+                    <Button text="%shoppingList.clear" onAction="#resetPantry"/>
                 </HBox>
             </VBox>
 
@@ -54,8 +54,8 @@
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
 
-            <Button text="Back" onAction="#goBack"/>
-            <Button text="Add to Pantry Or Shopping" onAction="#add"/>
+            <Button text="%shoppingList.back" onAction="#goBack"/>
+            <Button text="%shoppingList.add" onAction="#add"/>
         </HBox>
     </bottom>
 
