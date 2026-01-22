@@ -30,10 +30,7 @@
                 <Button mnemonicParsing="false" onAction="#goToUserManagement" text="%account" />
                 <Button fx:id="favFilterBtn" mnemonicParsing="false" onAction="#toggleFavoritesFilter" text="%favorite" />
                 <Button mnemonicParsing="false" onAction="#AddRecipe" text="%add" />
-                <Button
-                        mnemonicParsing="false"
-                        onAction="#goToShoppingList"
-                        text="shopping_list"/>
+                <Button mnemonicParsing="false" onAction="#goToShoppingList" text="List" />
 
                 <MenuButton text="%view">
                     <items>
@@ -99,12 +96,12 @@
             <items>
                 <ListView fx:id="recipeList" prefWidth="200.0" />
 
-                <VBox fx:id="detailViewContainer" spacing="15.0" style="-fx-padding: 20;">
+                <VBox fx:id="detailViewContainer" spacing="10.0" style="-fx-padding: 20;">
                     <children>
                         <HBox alignment="CENTER_LEFT" prefHeight="32.0" prefWidth="335.0" spacing="10.0">
                             <Label fx:id="recipeTitleLabel" prefHeight="32.0" prefWidth="221.0" style="-fx-font-size: 22px; -fx-font-weight: bold;" text="%select_a_recipe" />
                             <Label fx:id="languageLabel" alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="32.0" prefWidth="100.0" style="-fx-font-style: italic;" text="" />
-                            <Button fx:id="shopBtn" mnemonicParsing="false" onAction="#shop" prefHeight="25.0" prefWidth="66.0" text="%shop" />
+                            <Button fx:id="shopBtn" mnemonicParsing="false" onAction="#shop" prefHeight="25.0" prefWidth="87.0" text="%shop" />
                         </HBox>
 
                         <VBox spacing="6.0">
@@ -130,24 +127,23 @@
                         </VBox>
 
                         <Label style="-fx-font-weight: bold;" text="%ingredients" />
-                        <ListView fx:id="detailIngredientList" prefHeight="76.0" prefWidth="345.0" />
+                        <ListView fx:id="detailIngredientList" prefHeight="76.0" prefWidth="353.0" />
 
                         <Label style="-fx-font-weight: bold;" text="%preparation_steps" />
-                        <ListView fx:id="detailStepsList" prefHeight="64.0" prefWidth="345.0" />
-
-                        <AnchorPane prefHeight="25.0" prefWidth="345.0" VBox.vgrow="NEVER">
-                            <children>
-                                <Button fx:id="downloadBtn" layoutX="274.0" mnemonicParsing="false" onAction="#downloadRecipe" text="%download" />
-                                <Button layoutX="229.0" mnemonicParsing="false" onAction="#bigRefresh" text="🔄" />
-                                <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-width: 2;">
-                                    <children>
-                                        <Button fx:id="deleteBtn" mnemonicParsing="false" onAction="#deleteRecipe" text="%delete" />
-                                        <Button fx:id="editBtn" mnemonicParsing="false" onAction="#editRecipe" text="%edit" />
-                                        <Button fx:id="cloneBtn" mnemonicParsing="false" onAction="#cloneRecipe" text="%clone" />
-                                    </children>
-                                </HBox>
-                            </children>
+                        <ListView fx:id="detailStepsList" prefHeight="73.0" prefWidth="346.0" />
+                          <HBox prefHeight="21.0" prefWidth="200.0" style="-fx-border-width: 2;">
+                              <children>
+                        <AnchorPane prefHeight="25.0" prefWidth="347.0">
+                           <children>
+                                      <Button layoutX="211.0" mnemonicParsing="false" onAction="#bigRefresh" text="🔄" />
+                                      <Button fx:id="downloadBtn" layoutX="248.0" mnemonicParsing="false" onAction="#downloadRecipe" prefHeight="25.0" prefWidth="97.0" text="%download" />
+                                        <Button fx:id="cloneBtn" mnemonicParsing="false" onAction="#cloneRecipe" prefHeight="25.0" prefWidth="64.0" text="%clone" />
+                                        <Button fx:id="editBtn" layoutX="71.0" mnemonicParsing="false" onAction="#editRecipe" prefHeight="25.0" prefWidth="55.0" text="%edit" />
+                                        <Button fx:id="deleteBtn" layoutX="134.0" mnemonicParsing="false" onAction="#deleteRecipe" prefHeight="25.0" prefWidth="65.0" text="%delete" />
+                           </children>
                         </AnchorPane>
+                              </children>
+                          </HBox>
                     </children>
                 </VBox>
             </items>

@@ -50,7 +50,7 @@ public class AddRecipeCtrl {
 
     @FXML
     public void initialize() {
-        languageField.setItems(FXCollections.observableArrayList("EN","NL","DE"));
+        languageField.setItems(FXCollections.observableArrayList("English","Dutch","German"));
         refreshIngredientsList();
     }
 
