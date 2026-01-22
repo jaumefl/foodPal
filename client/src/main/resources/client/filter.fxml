@@ -39,25 +39,25 @@
             </rowConstraints>
 
             <!-- Row 0: calories range -->
-            <Label text="Calories" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label text="%filter.calories" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
 
             <TextField fx:id="minCaloriesField"
-                       promptText="min"
+                       promptText="%min"
                        maxWidth="Infinity"
                        GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-            <Label text="to" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Label text="%to" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
 
             <TextField fx:id="maxCaloriesField"
-                       promptText="max"
+                       promptText="%max"
                        maxWidth="Infinity"
                        GridPane.rowIndex="0" GridPane.columnIndex="3"/>
 
             <!-- Row 1: actions -->
             <HBox spacing="8.0" alignment="CENTER_RIGHT"
                   GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="4">
-                <Button text="Apply" onAction="#onApplyFilters"/>
-                <Button text="Reset" onAction="#onResetFilters"/>
+                <Button text="%apply" onAction="#onApplyFilters"/>
+                <Button text="%reset" onAction="#onResetFilters"/>
             </HBox>
 
         </GridPane>

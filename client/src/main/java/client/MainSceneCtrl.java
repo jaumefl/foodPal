@@ -11,9 +11,14 @@ import commons.dto.mappers.RecipeMapper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+
+import javax.swing.text.Element;
+import javafx.scene.image.ImageView;
+import org.checkerframework.common.reflection.qual.GetClass;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -40,6 +45,8 @@ public class MainSceneCtrl {
     @FXML public Label recipeTitleLabel;
 
     @FXML public Label languageLabel;
+
+    @FXML private ImageView languageImage;
 
     //ingredients in the popup
     @FXML public ListView<String> detailIngredientList;
@@ -107,12 +114,12 @@ public class MainSceneCtrl {
      * @param langCode the language selected
      */
     private void changeLanguage(String langCode) {
-
         config.language = langCode;
         configUtils.write(config);
-        //live switching requires reloading the FXML with the new bundle.
-        //this method should be in PrimaryCtrl
-        //primaryCtrl.reloadMainScene(langCode);
+
+        primaryCtrl.onLanguageSwitch(langCode);
+
+        changeLanguageFlag(langCode);
     }
 
     @FXML
@@ -197,6 +204,9 @@ public class MainSceneCtrl {
                 showRecipeDetails(newVal);
             }
         });
+
+        changeLanguageFlag(configUtils.read().language);
+
     }
 
     private void updateLanguageFilterCheckboxes() {
@@ -215,7 +225,13 @@ public class MainSceneCtrl {
     public void deleteRecipe() {
         RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            String alertMessage = switch(primaryCtrl.getUILanguage()){
+                case "nl" -> "Selecteer a.u.b. een recept.";
+                case "de" -> "Wähle zuerst ein Rezept.";
+                default -> "Select a recipe first.";
+            };
+
+            new Alert(Alert.AlertType.INFORMATION, alertMessage).showAndWait();
             return;
         }
 
@@ -341,10 +357,25 @@ public class MainSceneCtrl {
      */
     private void showMourningAlert(int count) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
+        String header;
+        String body;
+
+        switch(primaryCtrl.getUILanguage()){
+            case "de":
+                header = "Ein favorites Rezept wär entfernt";
+                body = count + " Rezepten sind entfernt. Sie sind auch entfernt von Ihrem Favoriten.";
+                break;
+            case "nl":
+                header = "Een favoriet recept was verwijderd";
+                body = count + " recepten zijn van uw favorieten verwijderd.";
+                break;
+            default:
+                header = "A favorite recipe was deleted";
+                body = count + " recipes were deleted. They have been removed from your local favorites.";
+        }
         alert.setTitle("Mourning");
-        alert.setHeaderText("A favorite recipe was deleted");
-        alert.setContentText(count + "recipes were deleted. They " +
-                "have been removed from your local favorites.");
+        alert.setHeaderText(header);
+        alert.setContentText(body);
         alert.showAndWait();
     }
 
@@ -499,7 +530,12 @@ public class MainSceneCtrl {
     public void editRecipe() {
         RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            String alertMessage = switch(primaryCtrl.getUILanguage()) {
+                case "nl" -> "Selecteer a.u.b. een recept.";
+                case "de" -> "Wähle zuerst ein Rezept.";
+                default -> "Select a recipe first.";
+            };
+            new Alert(Alert.AlertType.INFORMATION, alertMessage).showAndWait();
             return;
         }
         primaryCtrl.showAddRecipe(selected); // overloaded method
@@ -509,7 +545,12 @@ public class MainSceneCtrl {
     public void cloneRecipe() {
         RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            String alertMessage = switch(primaryCtrl.getUILanguage()) {
+                case "nl" -> "Selecteer a.u.b. een recept.";
+                case "de" -> "Wähle zuerst ein Rezept.";
+                default -> "Select a recipe first.";
+            };
+            new Alert(Alert.AlertType.INFORMATION, alertMessage).showAndWait();
             return;
         }
         primaryCtrl.showAddRecipeClone(selected);
@@ -598,5 +639,22 @@ public class MainSceneCtrl {
         config.languageFilter = selectedLanguages;
         configUtils.write(config);
         refreshRecipes(searchField.getText());
+    }
+
+    /**
+     * Changes the flag of the language dropdown menu to the given flag
+     * @param langCode the flag that should be changed to
+     * */
+    public void changeLanguageFlag(String langCode){
+        String flagURL = switch(langCode){
+            case "nl" -> "/images/dutch_flag.png";
+            case "de" -> "/images/german_flag.png";
+            default -> "/images/us_flag.png";
+        };
+        //getClass().getResourceAsStream(flagURL)
+        Image image = new Image(flagURL, true);
+        languageImage.setImage(image);
+        languageImage.setVisible(true);
+        System.out.println("New flag image set!");
     }
 }
