@@ -218,5 +218,10 @@ public class PrimaryCtrl {
      * */
     public String getUILanguage(){
         return appInstance.getUILanguage();
+        /*  Supported langCodes
+        * en
+        * de
+        * nl
+        * */
     }
 }
