@@ -71,6 +71,7 @@ public class PrimaryCtrl {
                      Pair<ShoppingListCtrl, Parent> shoppingList,
                      Main appInstance) {
 
+        this.appInstance = appInstance;
         this.stage = stage;
         this.mainSceneCtrl = main.getKey();
         this.ingredientManagerCtrl = ingredientManager.getKey();
@@ -81,7 +82,6 @@ public class PrimaryCtrl {
                 login, main, signUp, order,
                 filter, userManger, recipePopup, addRecipe,
                 ingredientManager, addIngredient, shoppingList);
-        this.appInstance = appInstance;
 
         showLogin();
         stage.show();

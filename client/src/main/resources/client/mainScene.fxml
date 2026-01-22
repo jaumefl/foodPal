@@ -15,6 +15,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.MainSceneCtrl">
@@ -38,36 +39,53 @@
                 </MenuButton>
 
                 <TextField fx:id="searchField" prefHeight="25.0" prefWidth="161.0" promptText="%search_recipes" HBox.hgrow="ALWAYS" />
-
-                <MenuButton text="%language_settings">
-                    <items>
-                        <MenuItem onAction="#switchLanguageEn" text="%switchLanguageEn">
-                            <graphic>
-                                <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
-                                    <image><Image url="@/images/us_flag.png" /></image>
-                                </ImageView>
-                            </graphic>
-                        </MenuItem>
-                        <MenuItem onAction="#switchLanguageNl" text="%switchLanguageNl">
-                            <graphic>
-                                <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
-                                    <image><Image url="@/images/dutch_flag.png" /></image>
-                                </ImageView>
-                            </graphic>
-                        </MenuItem>
-                        <MenuItem onAction="#switchLanguageDe" text="%switchLanguageDe">
-                            <graphic>
-                                <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
-                                    <image><Image url="@/images/german_flag.png" /></image>
-                                </ImageView>
-                            </graphic>
-                        </MenuItem>
-                        <SeparatorMenuItem />
-                        <CheckMenuItem fx:id="englishFilter" onAction="#toggleLanguageFilter" text="%englishFilter" />
-                        <CheckMenuItem fx:id="dutchFilter" onAction="#toggleLanguageFilter" text="%dutchFilter" />
-                        <CheckMenuItem fx:id="germanFilter" onAction="#toggleLanguageFilter" text="%germanFilter" />
-                    </items>
-                </MenuButton>
+            <Pane prefHeight="26.0" prefWidth="58.0">
+               <children>
+      
+                         <MenuButton layoutX="-6.0" layoutY="-5.0" prefHeight="35.0" prefWidth="70.0">
+                             <graphic>
+                                 <ImageView fx:id="languageImage" blendMode="SRC_ATOP" fitHeight="24" fitWidth="24" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
+                                     <image>
+                                         <Image url="@/images/german_flag.png" />
+                                     </image>
+                                 </ImageView>
+                             </graphic>
+                          <items>
+                              <MenuItem onAction="#switchLanguageEn" text="%switchLanguageEn">
+                                  <graphic>
+                                      <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                          <image>
+                                    <Image url="@/images/us_flag.png" />
+                                 </image>
+                                      </ImageView>
+                                  </graphic>
+                              </MenuItem>
+                              <MenuItem onAction="#switchLanguageNl" text="%switchLanguageNl">
+                                  <graphic>
+                                      <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                          <image>
+                                    <Image url="@/images/dutch_flag.png" />
+                                 </image>
+                                      </ImageView>
+                                  </graphic>
+                              </MenuItem>
+                              <MenuItem onAction="#switchLanguageDe" text="%switchLanguageDe">
+                                  <graphic>
+                                      <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                          <image>
+                                    <Image url="@/images/german_flag.png" />
+                                 </image>
+                                      </ImageView>
+                                  </graphic>
+                              </MenuItem>
+                              <SeparatorMenuItem />
+                              <CheckMenuItem fx:id="englishFilter" onAction="#toggleLanguageFilter" text="%englishFilter" />
+                              <CheckMenuItem fx:id="dutchFilter" onAction="#toggleLanguageFilter" text="%dutchFilter" />
+                              <CheckMenuItem fx:id="germanFilter" onAction="#toggleLanguageFilter" text="%germanFilter" />
+                          </items>
+                      </MenuButton>
+               </children>
+            </Pane>
             </children>
         </HBox>
     </top>

@@ -11,9 +11,14 @@ import commons.dto.mappers.RecipeMapper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+
+import javax.swing.text.Element;
+import javafx.scene.image.ImageView;
+import org.checkerframework.common.reflection.qual.GetClass;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -40,6 +45,8 @@ public class MainSceneCtrl {
     @FXML public Label recipeTitleLabel;
 
     @FXML public Label languageLabel;
+
+    @FXML private ImageView languageImage;
 
     //ingredients in the popup
     @FXML public ListView<String> detailIngredientList;
@@ -107,11 +114,12 @@ public class MainSceneCtrl {
      * @param langCode the language selected
      */
     private void changeLanguage(String langCode) {
-
         config.language = langCode;
         configUtils.write(config);
 
         primaryCtrl.onLanguageSwitch(langCode);
+
+        changeLanguageFlag(langCode);
     }
 
     @FXML
@@ -196,6 +204,9 @@ public class MainSceneCtrl {
                 showRecipeDetails(newVal);
             }
         });
+
+        changeLanguageFlag(configUtils.read().language);
+
     }
 
     private void updateLanguageFilterCheckboxes() {
@@ -628,5 +639,22 @@ public class MainSceneCtrl {
         config.languageFilter = selectedLanguages;
         configUtils.write(config);
         refreshRecipes(searchField.getText());
+    }
+
+    /**
+     * Changes the flag of the language dropdown menu to the given flag
+     * @param langCode the flag that should be changed to
+     * */
+    public void changeLanguageFlag(String langCode){
+        String flagURL = switch(langCode){
+            case "nl" -> "/images/dutch_flag.png";
+            case "de" -> "/images/german_flag.png";
+            default -> "/images/us_flag.png";
+        };
+        //getClass().getResourceAsStream(flagURL)
+        Image image = new Image(flagURL, true);
+        languageImage.setImage(image);
+        languageImage.setVisible(true);
+        System.out.println("New flag image set!");
     }
 }
