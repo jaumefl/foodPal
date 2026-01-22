@@ -623,10 +623,26 @@ public class MainSceneCtrl {
         //not yet working, unsure how to deal with deleting yet
     }
 
+    /**
+     * Changes the language filter so it works for
+     * all languages toggled
+     * @param event
+     */
     @FXML
     public void toggleLanguageFilter(ActionEvent event) {
         CheckMenuItem source = (CheckMenuItem) event.getSource();
-        String language = source.getText().toLowerCase().replace("show ", "").replace(" recipes", "");
+        String language = switch (source.getId()) {
+            case "englishFilter" -> "english";
+            case "dutchFilter" -> "dutch";
+            case "germanFilter" -> "german";
+            case "romanianFilter" -> "romanian";
+            default -> null;
+        };
+
+        if (language == null) {
+            System.err.println("Unknown language filter source: " + source.getId());
+            return;
+        }
 
         if (source.isSelected()) {
             if (!selectedLanguages.contains(language)) {
