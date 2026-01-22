@@ -24,13 +24,16 @@ import java.nio.file.Path;
 
 import client.utils.ConfigUtils;
 import com.google.inject.Injector;
-
+import client.ShoppingList.AddToShoppingAndPantryCtrl;
+import ShoppingList.ShopIngredientsCtrl;
+import ShoppingList.ShoppingListCtrl;
 import client.utils.ServerUtils;
 import commons.Config;
 import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.stage.Stage;
 import javafx.util.Pair;
+import javafx.stage.Stage;
 
 public class Main extends Application {
 
@@ -92,7 +95,7 @@ public class Main extends Application {
     /**
      * Reloads/initializes the UI based on any languages used by the program.
      * @param primaryStage if not null, then this will initialize all fxml based on said stage,
-                          otherwise will simply update.
+    otherwise will simply update.
      * */
     public void loadFXML(Stage primaryStage){
 
@@ -107,9 +110,11 @@ public class Main extends Application {
         var addIngredient = FXML.load(AddIngredientCtrl.class, UILanguage, "client", "addIngredient.fxml");
         var order = FXML.load(OrderCtrl.class, UILanguage, "client", "order.fxml");
         var filter = FXML.load(FilterCtrl.class, UILanguage, "client", "filter.fxml");
-        // ADDED FOR SHOPPING LIST FEATURE
-        var shoppingList = FXML.load(ShoppingListCtrl.class, UILanguage, "client", "shoppingList.fxml");
 
+        var shoppingList = FXML.load(ShoppingListCtrl.class,UILanguage, "client", "shoppingList.fxml");
+        var shopIngredients = FXML.load(ShopIngredientsCtrl.class,UILanguage, "client", "ShopIngredientsPopup.fxml");
+
+        var addToShoppingAndPantry = FXML.load(AddToShoppingAndPantryCtrl.class,UILanguage, "client", "addToShoppingAndPantry.fxml");
         var primary = INJECTOR.getInstance(PrimaryCtrl.class);
 
         if(primaryStage == null){
@@ -117,13 +122,13 @@ public class Main extends Application {
             primary.reloadFXMLPairs(
                     login, main, signUp, order,
                     filter, userManager, recipePopup, addRecipe,
-                    ingredientManager, addIngredient, shoppingList);
+                    ingredientManager, addIngredient, shoppingList,shopIngredients,addToShoppingAndPantry);
         }else{
             System.out.println("Initializing UI");
             primary.init(primaryStage,
                     login, main, signUp, order, filter, userManager,
                     recipePopup, addRecipe, ingredientManager, addIngredient,
-                    shoppingList, this);
+                    shoppingList,shopIngredients,addToShoppingAndPantry, this);
 
             primaryStage.show();
         }

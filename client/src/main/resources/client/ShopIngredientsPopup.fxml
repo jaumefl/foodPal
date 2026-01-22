@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ShoppingList.ShopIngredientsCtrl"
+      spacing="10">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+
+    <Label text="Add ingredients to shopping list"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <ListView fx:id="ingredientListView"
+              VBox.vgrow="ALWAYS"/>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Add selected to shopping list" onAction="#confirmAddAll"/>
+        <Button text="Close" onAction="#close"/>
+    </HBox>
+
+</VBox>
