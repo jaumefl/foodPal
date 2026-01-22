@@ -17,12 +17,7 @@
                 prefWidth="113.0"
                 text="%logout"/>
 
-        <Button layoutX="72.0" layoutY="118.0"
-                mnemonicParsing="false"
-                onAction="#goToShoppingList"
-                prefHeight="25.0"
-                prefWidth="113.0"
-                text="shopping_list"/>
+
 
         <Button layoutX="90.0" layoutY="182.0"
                 mnemonicParsing="false"

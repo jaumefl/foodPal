@@ -747,4 +747,12 @@ public class MainSceneCtrl {
         return true;
     }
 
+    /**
+     * Goes to shopping list.
+     */
+    @FXML
+    public void goToShoppingList() {
+        primaryCtrl.showShoppingList();
+    }
+
 }

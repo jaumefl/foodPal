@@ -52,12 +52,6 @@ public class UserManagementCtrl {
         }
     }
 
-    /**
-     * Goes to shopping list.
-     */
-    @FXML
-    public void goToShoppingList() {
-        primaryCtrl.showShoppingList();
-    }
+
 
 }

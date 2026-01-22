@@ -30,6 +30,10 @@
                 <Button mnemonicParsing="false" onAction="#goToUserManagement" text="%account" />
                 <Button fx:id="favFilterBtn" mnemonicParsing="false" onAction="#toggleFavoritesFilter" text="%favorite" />
                 <Button mnemonicParsing="false" onAction="#AddRecipe" text="%add" />
+                <Button
+                        mnemonicParsing="false"
+                        onAction="#goToShoppingList"
+                        text="shopping_list"/>
 
                 <MenuButton text="%view">
                     <items>

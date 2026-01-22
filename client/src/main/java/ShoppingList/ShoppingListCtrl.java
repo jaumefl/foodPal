@@ -357,9 +357,13 @@ public class ShoppingListCtrl {
 
         FileChooser chooser = new FileChooser();
         chooser.setInitialFileName(filename);
+        String userHome = System.getProperty("user.home");
+        File downloadsDir = new File(userHome, "Downloads");
+        if (downloadsDir.exists()) {
+            chooser.setInitialDirectory(downloadsDir);
+        }
 
         File file = chooser.showSaveDialog(shoppingListView.getScene().getWindow());
-
         if (file == null) return;
 
         try (PrintWriter w = new PrintWriter(file)) {
