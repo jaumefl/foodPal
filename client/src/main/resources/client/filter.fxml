@@ -9,8 +9,6 @@
       xmlns="http://javafx.com/javafx/25"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="client.FilterCtrl">
-
-    <!-- ✅ fx:define MUST be here -->
     <fx:define>
         <ToggleGroup fx:id="modeGroup"/>
     </fx:define>
@@ -33,25 +31,27 @@
                 <RowConstraints/>
             </rowConstraints>
 
-            <Label text="Calories"
+            <Label text="%filter.calories"
                    GridPane.rowIndex="0" GridPane.columnIndex="0"/>
 
             <TextField fx:id="minCaloriesField"
-                       promptText="min"
+                       promptText="%min"
+                       maxWidth="Infinity"
                        GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
             <Label text="to"
                    GridPane.rowIndex="0" GridPane.columnIndex="2"/>
 
             <TextField fx:id="maxCaloriesField"
-                       promptText="max"
+                       promptText="%max"
+                       maxWidth="Infinity"
                        GridPane.rowIndex="0" GridPane.columnIndex="3"/>
 
             <HBox spacing="8" alignment="CENTER_RIGHT"
                   GridPane.rowIndex="1" GridPane.columnIndex="0"
                   GridPane.columnSpan="4">
-                <Button text="Apply" onAction="#onApplyFilters"/>
-                <Button text="Reset" onAction="#onResetFilters"/>
+                <Button text="%apply" onAction="#onApplyFilters"/>
+                <Button text="%reset" onAction="#onResetFilters"/>
             </HBox>
         </GridPane>
         <Label text="Select pantry ingredients:"/>

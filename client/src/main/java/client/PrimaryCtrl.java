@@ -56,24 +56,10 @@ public class PrimaryCtrl {
     public List<RecipeIngredientDraft> currentIngredientsToAdd = new ArrayList<>();
     //I need this to not get comilation erros. This is to add.
 
-    /**
-     * Initializes the primary controller with all scenes.
-     *
-     * @param stage the main application stage
-     * @param login the login scene/controller pair
-     * @param main the main scene/controller pair
-     * @param signUp the sign-up scene/controller pair
-     * @param order the order scene/controller pair
-     * @param filter the filter scene/controller pair
-     * @param userManger the user management scene/controller pair
-     * @param recipePopup the recipe popup scene/controller pair
-     * @param addRecipe the add-recipe scene/controller pair
-     * @param ingredientManager the ingredient manager scene/controller pair
-     * @param addIngredient the add-ingredient scene/controller pair
-     * @param shoppingList the shopping list scene/controller pair
-     * @param shopIngredients the UI to shop ingredients
-     * @param addToShopAndPantry to manage add to pantry.
-     */
+    private Main appInstance;
+    private String UILanguage;
+
+
 
     public void init(Stage stage,
                      Pair<LoginCtrl, Parent> login,
@@ -88,32 +74,28 @@ public class PrimaryCtrl {
                      Pair<AddIngredientCtrl, Parent> addIngredient,
                      Pair<ShoppingListCtrl, Parent> shoppingList,
                      Pair<ShopIngredientsCtrl, Parent> shopIngredients,
-                     Pair<AddToShoppingAndPantryCtrl, Parent> addToShopAndPantry
+                     Pair<AddToShoppingAndPantryCtrl, Parent> addToShopAndPantry,
+                     Main appInstance
                      ) {
 
-        this.addToShopAndPantryScene = new Scene(addToShopAndPantry.getValue());
-        this.addToShoppingAndPantryCtrl=addToShopAndPantry.getKey();
-        this.stage = stage;
-        this.loginScene = new Scene(login.getValue());
-        this.mainScene = new Scene(main.getValue());
-        this.mainSceneCtrl = main.getKey();
-        this.ingredientManagerCtrl = ingredientManager.getKey();
-        this.orderScene = new Scene(order.getValue());
-        this.filterScene = new Scene(filter.getValue());
-        this.signUpScene = new Scene(signUp.getValue());
-        this.userMangerScene = new Scene(userManger.getValue());
-        this.recipePopupScene = new Scene(recipePopup.getValue());
-        this.addRecipeScene = new Scene(addRecipe.getValue());
-        this.ingredientManagerScene = new Scene(ingredientManager.getValue());
-        this.addIngredientScene = new Scene(addIngredient.getValue());
-        this.addRecipeCtrl=addRecipe.getKey();
+
+        this.appInstance = appInstance;
         this.filterCtrl=filter.getKey();
         this.addIngredientCtrl=addIngredient.getKey();
+        this.stage = stage;
+        this.mainSceneCtrl = main.getKey();
+        this.ingredientManagerCtrl = ingredientManager.getKey();
+        this.addRecipeCtrl=addRecipe.getKey();
         // SHOPPING LIST SCENE SETUP
-        this.shoppingListScene = new Scene(shoppingList.getValue());
         this.shoppingListCtrl = shoppingList.getKey();
-        this.shopIngredients=new Scene(shopIngredients.getValue());
         this.shopIngredientsCtrl = shopIngredients.getKey();
+
+
+        this.addToShoppingAndPantryCtrl=addToShopAndPantry.getKey();
+        reloadFXMLPairs(
+                login, main, signUp, order,
+                filter, userManger, recipePopup, addRecipe,
+                ingredientManager, addIngredient, shoppingList,shopIngredients,addToShopAndPantry);
         showLogin();
         stage.show();
     }
@@ -216,4 +198,60 @@ public class PrimaryCtrl {
 
 
 
+    public void reloadFXMLPairs(Pair<LoginCtrl, Parent> login,
+                                Pair<MainSceneCtrl, Parent> main,
+                                Pair<SignUpCtrl, Parent> signUp,
+                                Pair<OrderCtrl, Parent> order,
+                                Pair<FilterCtrl,Parent> filter,
+                                Pair<UserManagementCtrl, Parent> userManger,
+                                Pair<RecipePopupCtrl, Parent> recipePopup,
+                                Pair<AddRecipeCtrl, Parent> addRecipe,
+                                Pair<IngredientManagerCtrl, Parent> ingredientManager,
+                                Pair<AddIngredientCtrl, Parent> addIngredient,
+                                Pair<ShoppingListCtrl, Parent> shoppingList,
+                                Pair<ShopIngredientsCtrl, Parent> shopIngredients,
+                                Pair<AddToShoppingAndPantryCtrl, Parent> addToShopAndPantry
+                                ){
+        this.loginScene = new Scene(login.getValue());
+        this.mainScene = new Scene(main.getValue());
+        this.orderScene = new Scene(order.getValue());
+        this.filterScene = new Scene(filter.getValue());
+        this.signUpScene = new Scene(signUp.getValue());
+        this.userMangerScene = new Scene(userManger.getValue());
+        this.recipePopupScene = new Scene(recipePopup.getValue());
+        this.addRecipeScene = new Scene(addRecipe.getValue());
+        this.ingredientManagerScene = new Scene(ingredientManager.getValue());
+        this.addIngredientScene = new Scene(addIngredient.getValue());
+        // SHOPPING LIST SCENE SETUP
+        this.shoppingListScene = new Scene(shoppingList.getValue());
+        this.addToShopAndPantryScene = new Scene(addToShopAndPantry.getValue());
+        this.shopIngredients=new Scene(shopIngredients.getValue());
+
+
+    }
+
+    /**
+     * Calls the app to reload all FXML files after establishing
+     * @param language the language that the UI should be changed to
+     * */
+    public void onLanguageSwitch(String language){
+
+        appInstance.setUILanguage(language);
+        appInstance.loadFXML(null);
+
+        showMainMenu();
+    }
+
+    /**
+     * Returns currently used language
+     * @return String languageCode
+     * */
+    public String getUILanguage(){
+        return appInstance.getUILanguage();
+        /*  Supported langCodes
+        * en
+        * de
+        * nl
+        * */
+    }
 }

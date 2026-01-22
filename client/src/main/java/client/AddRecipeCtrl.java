@@ -50,7 +50,7 @@ public class AddRecipeCtrl {
 
     @FXML
     public void initialize() {
-        languageField.setItems(FXCollections.observableArrayList("English", "Dutch", "German"));
+        languageField.setItems(FXCollections.observableArrayList("EN","NL","DE"));
         refreshIngredientsList();
     }
 
@@ -220,23 +220,48 @@ public class AddRecipeCtrl {
         String language = languageField.getValue();
         List<String> steps = stepsList.getItems();
 
+        //Transalte alerts
+        String noName = switch (primaryCtrl.getUILanguage()){
+          case "de" -> "Rezept hat keine Name.";
+          case "nl" -> "Recept heeft geen naam.";
+          default -> "Recipe has no name.";
+        };
+
         if (name == null || name.isBlank()) {
-            alert("Recipe has no name.");
+            alert(noName);
             return;
         }
+
+        String noLanguage = switch(primaryCtrl.getUILanguage()){
+            case "de" -> "Rezept hat keine Sprache.";
+            case "nl" -> "Recept heeft geen taal.";
+            default -> "Recipe has no language.";
+        };
 
         if (language == null || language.isBlank()) {
-            alert("Recipe has no language.");
+            alert(noLanguage);
             return;
         }
+
+        String noSteps = switch(primaryCtrl.getUILanguage()){
+            case "nl" -> "Instructies zijn leeg.";
+            case "de" -> "Anweisungen sind leer.";
+            default -> "Steps are blank.";
+        };
 
         if (steps == null || steps.isEmpty()) {
-            alert("Steps are blank.");
+            alert(noSteps);
             return;
         }
 
+        String noIngredients = switch(primaryCtrl.getUILanguage()){
+            case "nl" -> "Recept heeft geen ingrediënten";
+            case "de" -> "Rezept hat kein Zutaten";
+            default -> "Recipe has no ingredients";
+        };
+
         if (primaryCtrl.currentIngredientsToAdd.isEmpty()) {
-            alert("Recipe has no ingredients.");
+            alert(noIngredients);
             return;
         }
 
@@ -269,7 +294,12 @@ public class AddRecipeCtrl {
 
         } catch (Exception e) {
             e.printStackTrace();
-            alert("Error saving recipe:\n" + e.getMessage());
+            String saveError = switch(primaryCtrl.getUILanguage()){
+                case "nl" -> "Een fout is opgetreden tijdens het opslaan:\n";
+                case "de" -> "Error mit Rezept speichern:\n";
+                default -> "Error saving recipe:\n";
+            };
+            alert(saveError + e.getMessage());
         }
     }
 
@@ -292,4 +322,6 @@ public class AddRecipeCtrl {
     public void refreshIngredientsList() {
         ingredientsList.getItems().setAll(primaryCtrl.currentIngredientsToAdd);
     }
+
+
 }

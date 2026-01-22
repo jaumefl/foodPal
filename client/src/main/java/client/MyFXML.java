@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.ResourceBundle;
 
 import com.google.inject.Injector;
 
@@ -37,10 +38,20 @@ public class MyFXML {
         this.injector = injector;
     }
 
-    public <T> Pair<T, Parent> load(Class<T> c, String... parts) {
+    public <T> Pair<T, Parent> load(Class<T> c, String language, String... parts) {
         try {
+            //Use a resourceBundle to change language of UI, the resource used depends on language in params
+            ResourceBundle bundle = ResourceBundle.getBundle("UIResources");
+            bundle = switch (language) {
+                case "en" -> ResourceBundle.getBundle("UIResources_en");
+                case "nl" -> ResourceBundle.getBundle("UIResources_nl");
+                case "de" -> ResourceBundle.getBundle("UIResources_de");
+                default -> bundle;
+            };
+
             var loader = new FXMLLoader(getLocation(parts), null, null, new MyFactory(), StandardCharsets.UTF_8);
             loader.setControllerFactory(type -> injector.getInstance(type));
+            loader.setResources(bundle);    //Must be put as separate method due to functional requirements
 
             Parent parent = loader.load();
             T ctrl = loader.getController();
