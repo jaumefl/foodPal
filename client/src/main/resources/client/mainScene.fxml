@@ -51,7 +51,7 @@
                                 </ImageView>
                             </graphic>
                             <items>
-                                <MenuItem onAction="#switchLanguageEn" text="%switchLanguageEn">
+                                <MenuItem id="en" onAction="#switchLanguageEn" text="%switchLanguageEn">
                                     <graphic>
                                         <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
                                             <image>
@@ -60,7 +60,7 @@
                                         </ImageView>
                                     </graphic>
                                 </MenuItem>
-                                <MenuItem onAction="#switchLanguageNl" text="%switchLanguageNl">
+                                <MenuItem id="nl" onAction="#switchLanguageNl" text="%switchLanguageNl">
                                     <graphic>
                                         <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
                                             <image>
@@ -69,7 +69,7 @@
                                         </ImageView>
                                     </graphic>
                                 </MenuItem>
-                                <MenuItem onAction="#switchLanguageDe" text="%switchLanguageDe">
+                                <MenuItem id="de" onAction="#switchLanguageDe" text="%switchLanguageDe">
                                     <graphic>
                                         <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
                                             <image>
@@ -78,10 +78,20 @@
                                         </ImageView>
                                     </graphic>
                                 </MenuItem>
+                                <MenuItem id="ro" onAction="#switchLanguageRo" text="%switchLanguageRo">
+                                    <graphic>
+                                        <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@/images/romanian_flag.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                </MenuItem>
                                 <SeparatorMenuItem />
                                 <CheckMenuItem fx:id="englishFilter" onAction="#toggleLanguageFilter" text="%englishFilter" />
                                 <CheckMenuItem fx:id="dutchFilter" onAction="#toggleLanguageFilter" text="%dutchFilter" />
                                 <CheckMenuItem fx:id="germanFilter" onAction="#toggleLanguageFilter" text="%germanFilter" />
+                                <CheckMenuItem fx:id="romanianFilter" onAction="#toggleLanguageFilter" text="%romanianFilter" />
                             </items>
                         </MenuButton>
                     </children>

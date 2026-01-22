@@ -65,11 +65,15 @@ public class MainSceneCtrl {
     @FXML
     private void switchLanguageDe() { changeLanguage("de"); }
 
+    @FXML
+    private void switchLanguageRo() { changeLanguage("ro"); }
+
     @FXML private Button favFilterBtn;
 
     @FXML private CheckMenuItem englishFilter;
     @FXML private CheckMenuItem dutchFilter;
     @FXML private CheckMenuItem germanFilter;
+    @FXML private CheckMenuItem romanianFilter;
 
     @FXML private Label caloriesLabel;
     @FXML private Label proteinLabel;
@@ -215,6 +219,7 @@ public class MainSceneCtrl {
         englishFilter.setSelected(lowerCaseSelected.contains("english"));
         dutchFilter.setSelected(lowerCaseSelected.contains("dutch"));
         germanFilter.setSelected(lowerCaseSelected.contains("german"));
+        romanianFilter.setSelected(lowerCaseSelected.contains("romanian"));
     }
 
     private boolean favoritesOnlyMode = false;
@@ -227,6 +232,7 @@ public class MainSceneCtrl {
             String alertMessage = switch(primaryCtrl.getUILanguage()){
                 case "nl" -> "Selecteer a.u.b. een recept.";
                 case "de" -> "Wähle zuerst ein Rezept.";
+                case "ro" -> "Selecteaza mai intai o reteta.";
                 default -> "Select a recipe first.";
             };
 
@@ -368,14 +374,17 @@ public class MainSceneCtrl {
                 header = "Een favoriet recept was verwijderd";
                 body = count + " recepten zijn van uw favorieten verwijderd.";
                 break;
+            case "ro":
+                header = "O reteta favorita a fost stearsa";
+                body = count + " retete au fost sterse. Acestea au fost eliminate din favoritele locale.";
+                break;
             default:
                 header = "A favorite recipe was deleted";
                 body = count + " recipes were deleted. They have been removed from your local favorites.";
         }
         alert.setTitle("Mourning");
-        alert.setHeaderText("A favorite recipe was deleted");
-        alert.setContentText(count + "recipes were deleted. They " +
-                "have been removed from your local favorites.");
+        alert.setHeaderText(header);
+        alert.setContentText(body);
         alert.showAndWait();
     }
 
@@ -505,6 +514,7 @@ public class MainSceneCtrl {
             String alertMessage = switch(primaryCtrl.getUILanguage()) {
                 case "nl" -> "Selecteer a.u.b. een recept.";
                 case "de" -> "Wähle zuerst ein Rezept.";
+                case "ro" -> "Selecteaza mai intai o reteta.";
                 default -> "Select a recipe first.";
             };
             new Alert(Alert.AlertType.INFORMATION, alertMessage).showAndWait();
@@ -520,6 +530,7 @@ public class MainSceneCtrl {
             String alertMessage = switch(primaryCtrl.getUILanguage()) {
                 case "nl" -> "Selecteer a.u.b. een recept.";
                 case "de" -> "Wähle zuerst ein Rezept.";
+                case "ro" -> "Selecteaza mai intai o reteta.";
                 default -> "Select a recipe first.";
             };
             new Alert(Alert.AlertType.INFORMATION, alertMessage).showAndWait();
@@ -638,6 +649,7 @@ public class MainSceneCtrl {
         String flagURL = switch(langCode){
             case "nl" -> "/images/dutch_flag.png";
             case "de" -> "/images/german_flag.png";
+            case "ro" -> "/images/romanian_flag.png";
             default -> "/images/us_flag.png";
         };
         //getClass().getResourceAsStream(flagURL)

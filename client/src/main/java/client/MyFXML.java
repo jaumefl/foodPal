@@ -46,6 +46,7 @@ public class MyFXML {
                 case "en" -> ResourceBundle.getBundle("UIResources_en");
                 case "nl" -> ResourceBundle.getBundle("UIResources_nl");
                 case "de" -> ResourceBundle.getBundle("UIResources_de");
+                case "ro" -> ResourceBundle.getBundle("UIResources_ro");
                 default -> bundle;
             };
 
