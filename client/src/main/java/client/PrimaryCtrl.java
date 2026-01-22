@@ -7,6 +7,7 @@ import client.utils.ServerUtils;
 import commons.LoginData;
 import commons.dto.RecipeDTO;
 import client.model.RecipeIngredientDraft;
+import commons.dto.RecipeIngredientDTO;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -240,6 +241,25 @@ public class PrimaryCtrl {
         appInstance.loadFXML(null);
 
         showMainMenu();
+    }
+
+    /**
+     * Method for an IngredientManagerCtrl to make use of the regular add mode for
+     * adding ingredients in a recipe.
+     */
+    public void showIngredientManagerForAdd() {
+        ingredientManagerCtrl.openAddMode();
+        showIngredientManager();
+    }
+
+    /**
+     * Method for an IngredientManagerCtrl to make use of the edit mode for editing
+     * ingredients in a recipe.
+     * @param recipeIngredientDraft The ingredient in the recipe to be changed.
+     */
+    public void editRecipeIngredient(RecipeIngredientDraft recipeIngredientDraft){
+        ingredientManagerCtrl.openEditMode(recipeIngredientDraft);
+        showIngredientManager();
     }
 
     /**

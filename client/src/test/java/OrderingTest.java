@@ -1,5 +1,3 @@
-package client;
-
 import commons.Ingredient;
 import commons.Recipe;
 import org.junit.jupiter.api.BeforeAll;

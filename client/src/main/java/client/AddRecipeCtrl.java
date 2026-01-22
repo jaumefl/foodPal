@@ -52,6 +52,16 @@ public class AddRecipeCtrl {
     public void initialize() {
         languageField.setItems(FXCollections.observableArrayList("EN","NL","DE"));
         refreshIngredientsList();
+        ingredientsList.setOnMouseClicked(e -> {
+            if (e.getClickCount() == 2) {
+                RecipeIngredientDraft selected =
+                        ingredientsList.getSelectionModel().getSelectedItem();
+
+                if (selected != null) {
+                    primaryCtrl.editRecipeIngredient(selected);
+                }
+            }
+        });
     }
 
     public void setCreateMode() {
@@ -134,7 +144,7 @@ public class AddRecipeCtrl {
 
     @FXML
     public void addIngredient() {
-        primaryCtrl.showIngredientManager();
+        primaryCtrl.showIngredientManagerForAdd();
     }
 
     /**
@@ -279,12 +289,17 @@ public class AddRecipeCtrl {
                 }
             } else {
                 server.updateRecipe(editingId, req);
+                for (Long ingredientId : originalIngredientIds) {
+                    server.removeIngredientFromRecipe(editingId, ingredientId);
+                }
+
                 for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
-                    if (!originalIngredientIds.contains(d.ingredientId)) {
-                        server.addIngredientToRecipe(editingId, d.ingredientId, d.amount, d.unit);
-                        // so if user hits Save twice, it won't try to add again
-                        originalIngredientIds.add(d.ingredientId);
-                    }
+                    server.addIngredientToRecipe(editingId, d.ingredientId, d.amount, d.unit);
+                }
+
+                originalIngredientIds.clear();
+                for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
+                    originalIngredientIds.add(d.ingredientId);
                 }
             }
 

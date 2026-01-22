@@ -1,5 +1,3 @@
-package client.utils;
-
 import commons.Config;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
