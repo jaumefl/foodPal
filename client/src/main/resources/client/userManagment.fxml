@@ -22,7 +22,7 @@
                 onAction="#goToShoppingList"
                 prefHeight="25.0"
                 prefWidth="113.0"
-                text="%Shopping List"/>
+                text="shopping_list"/>
 
         <Button layoutX="90.0" layoutY="182.0"
                 mnemonicParsing="false"

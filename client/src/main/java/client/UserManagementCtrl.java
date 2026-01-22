@@ -9,11 +9,7 @@ public class UserManagementCtrl {
     private final PrimaryCtrl primaryCtrl;
     private final ServerUtils server;
 
-    /**
-     * Constructor for this class
-     * @param primaryCtrl
-     * @param server
-     */
+
     @Inject
     public UserManagementCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
         this.primaryCtrl = primaryCtrl;
@@ -21,7 +17,7 @@ public class UserManagementCtrl {
     }
 
     /**
-     * Goes to logout and sets current user to none.
+     * Goes to log out and sets current user to none.
      */
     @FXML
     public void logout() {
