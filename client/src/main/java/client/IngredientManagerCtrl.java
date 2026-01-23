@@ -60,6 +60,21 @@ public class IngredientManagerCtrl {
     }
 
     /**
+     * button to change ingredient
+     */
+    @FXML
+    public void changeIngredient() {
+        IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            notSelected.setText("Please select an ingredient first!");
+            return;
+        }
+
+        primaryCtrl.showEditIngredient(selected);
+    }
+
+
+    /**
      * Button to add Ingredient
      */
     @FXML
@@ -79,6 +94,17 @@ public class IngredientManagerCtrl {
         server.deleteIngredient(selected.id);
         refreshIngredients();
     }
+
+    private void openEditSelectedIngredient() {
+        IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            notSelected.setText("Please select an ingredient first!");
+            return;
+        }
+        notSelected.setText("");
+        primaryCtrl.showEditIngredient(selected);
+    }
+
 
     /**
      * initializes list view with ingredients and when you click on the list view it changes the labels. Very nice.
@@ -129,6 +155,17 @@ public class IngredientManagerCtrl {
                     if (selected == null) return;
                     showIngredientDetails(selected);
                 });
+        ingredientList.setOnMouseClicked(e -> {
+            if (e.getClickCount() == 2) {
+                openEditSelectedIngredient();
+            }
+        });
+
+    }
+
+    @FXML
+    public void editIngredient() {
+        openEditSelectedIngredient();
     }
 
     /**

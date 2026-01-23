@@ -85,6 +85,7 @@
 
                     <HBox spacing="10.0">
                         <Button text="%back" onAction="#goBack"/>
+                        <Button text="Change" onAction="#changeIngredient"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Button text="%add_to_recipe" onAction="#addIngredientToRecipe"/>
                     </HBox>

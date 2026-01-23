@@ -170,8 +170,15 @@ public class PrimaryCtrl {
         stage.setScene(ingredientManagerScene);
     }
 
+    public void showEditIngredient(commons.dto.IngredientDTO ingredient) {
+        stage.setTitle("Editing ingredient");
+        addIngredientCtrl.setEditMode(ingredient);
+        stage.setScene(addIngredientScene);
+    }
+
     public void showAddIngredient() {
         stage.setTitle("Adding ingredient");
+        addIngredientCtrl.setCreateMode();
         stage.setScene(addIngredientScene);
     }
     public void showAddShoppingAndPantry() {
@@ -184,6 +191,9 @@ public class PrimaryCtrl {
         shoppingListCtrl.refresh();
         stage.setScene(shoppingListScene);
     }
+
+
+
 
 
     public void openShopping(RecipeDTO recipeDTO) {

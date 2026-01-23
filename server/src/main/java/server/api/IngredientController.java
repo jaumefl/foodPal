@@ -35,6 +35,25 @@ public class IngredientController {
         return IngredientMapper.toDTO(saved);
     }
 
+    @PutMapping({"/{id}"})
+    @Transactional
+    public IngredientDTO updateIngredient(@PathVariable long id, @RequestBody IngredientDTO dto) {
+        Ingredient existing = ingredientRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Ingredient not found: " + id));
+
+        existing.name = dto.name;
+        existing.protein = dto.protein;
+        existing.carbs = dto.carbs;
+        existing.fat = dto.fat;
+        existing.calories = dto.calories;
+        existing.description = dto.description;
+
+        Ingredient saved = ingredientRepo.save(existing);
+        return IngredientMapper.toDTO(saved);
+    }
+
+
+
     /**
      *
      * @return - returns all ingredients by using the repo

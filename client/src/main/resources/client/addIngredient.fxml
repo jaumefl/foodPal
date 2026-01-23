@@ -1,40 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Text?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<SplitPane dividerPositions="0.29797979797979796" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.AddIngredientCtrl">
-  <items>
-    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
-         <children>
-            <Text layoutX="14.0" layoutY="106.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%description" />
-            <Text layoutX="14.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%optional_fields" />
-            <Text layoutX="8.0" layoutY="317.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%kcal_inferred" wrappingWidth="167.7109375" />
-            <TextField fx:id="calorieField" layoutX="8.0" layoutY="350.0" />
-            <TextArea fx:id="descriptionField" layoutX="3.0" layoutY="111.0" prefHeight="175.0" prefWidth="175.0" />
-            <Label fx:id="calorieError" layoutX="25.0" layoutY="376.0" text="Label" textFill="RED" />
-         </children></AnchorPane>
-    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
-         <children>
-            <Text layoutX="28.0" layoutY="45.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%name" />
-            <Text layoutX="28.0" layoutY="99.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%protein_content" />
-            <Text layoutX="278.0" layoutY="99.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%per_100" wrappingWidth="46.927734375" />
-            <Text layoutX="27.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%fat_content" />
-            <Text layoutX="27.0" layoutY="191.0" strokeType="OUTSIDE" strokeWidth="0.0" text="%carbs_content" />
-            <TextField fx:id="nameField" layoutX="27.0" layoutY="49.0" />
-            <TextField fx:id="proteinField" layoutX="27.0" layoutY="108.0" />
-            <TextField fx:id="fatField" layoutX="27.0" layoutY="153.0" />
-            <TextField fx:id="carbsField" layoutX="27.0" layoutY="199.0" />
-            <Button layoutX="293.0" layoutY="359.0" mnemonicParsing="false" onAction="#addIngredient" text="%add_ingredient" />
-            <Label fx:id="proteinError" layoutX="181.0" layoutY="112.0" text="Label" textFill="RED" />
-            <Label fx:id="fatError" layoutX="181.0" layoutY="157.0" text="Label" textFill="RED" />
-            <Label fx:id="carbsError" layoutX="181.0" layoutY="203.0" text="Label" textFill="RED" />
-            <Button layoutX="222.0" layoutY="359.0" mnemonicParsing="false" onAction="#goBack" text="%go_back" />
-         </children></AnchorPane>
-  </items>
+<SplitPane dividerPositions="0.45"
+           prefHeight="400.0" prefWidth="600.0"
+           xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="client.AddIngredientCtrl">
+
+    <items>
+
+        <!-- Left: optional fields -->
+        <VBox spacing="10.0">
+            <padding>
+                <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+            </padding>
+
+            <Label text="%optional_fields" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <Separator/>
+
+            <Label text="%description" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="descriptionField" prefRowCount="8" wrapText="true" VBox.vgrow="ALWAYS"/>
+
+            <Label text="%kcal_inferred" wrapText="true"/>
+            <TextField fx:id="calorieField"/>
+
+            <Label fx:id="calorieError" text="" textFill="RED" wrapText="true"/>
+        </VBox>
+
+        <!-- Right: required fields -->
+        <VBox spacing="12.0">
+            <padding>
+                <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+            </padding>
+
+            <Label text="%name" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="NEVER" minWidth="120.0"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints hgrow="NEVER" minWidth="180.0"/>
+                </columnConstraints>
+
+                <!-- Name -->
+                <Label text="%name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+                <!-- Protein -->
+                <Label text="%protein_content" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="proteinField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label fx:id="proteinError" text="" textFill="RED" GridPane.rowIndex="1" GridPane.columnIndex="2" wrapText="true"/>
+
+                <!-- Fat -->
+                <Label text="%fat_content" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="fatField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label fx:id="fatError" text="" textFill="RED" GridPane.rowIndex="2" GridPane.columnIndex="2" wrapText="true"/>
+
+                <!-- Carbs -->
+                <Label text="%carbs_content" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="carbsField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label fx:id="carbsError" text="" textFill="RED" GridPane.rowIndex="3" GridPane.columnIndex="2" wrapText="true"/>
+            </GridPane>
+
+            <Label text="%per_100" style="-fx-font-style: italic;"/>
+
+            <Label fx:id="carbohydrateError" text="" textFill="RED" wrapText="true"/>
+
+            <HBox spacing="10.0">
+                <javafx.scene.layout.Region HBox.hgrow="ALWAYS"/>
+                <Button mnemonicParsing="false" onAction="#goBack" text="%go_back"/>
+                <Button mnemonicParsing="false" onAction="#addIngredient" text="%add_ingredient"/>
+            </HBox>
+        </VBox>
+
+    </items>
 </SplitPane>
