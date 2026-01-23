@@ -24,7 +24,7 @@ public class RecipePdfExporter {
             writer.write("Ingredients:\n");
             for (RecipeIngredientDTO ri : recipe.ingredients) {
                 writer.write(" - " + ri.name
-                        + " (" + ri.amount + " " + ri.unit + ")\n");
+                        + " (" + ri.amount + " " + ri.unitName + ")\n");
             }
 
             writer.write("\nSteps:\n");

@@ -1,6 +1,5 @@
 package client.ShoppingList;
 
-
 import client.PrimaryCtrl;
 import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
@@ -9,8 +8,10 @@ import commons.Config;
 import commons.ShoppingListEntry;
 import commons.Unit;
 import commons.dto.IngredientDTO;
+import commons.dto.UnitDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.util.StringConverter;
 
 import java.util.List;
 
@@ -25,8 +26,7 @@ public class AddToShoppingAndPantryCtrl {
     private TextField amountField;
 
     @FXML
-    private ChoiceBox<Unit> unitChoice;
-
+    private ChoiceBox<UnitDTO> unitChoice;
 
     @FXML private Label nameLabel;
     @FXML private Label proteinLabel;
@@ -47,9 +47,9 @@ public class AddToShoppingAndPantryCtrl {
      * @param configUtils to write to local.
      */
     @Inject
-    public AddToShoppingAndPantryCtrl(PrimaryCtrl primaryCtrl, ConfigUtils configUtils,ServerUtils server) {
-        this.server=server;
-        this.configUtils=configUtils;
+    public AddToShoppingAndPantryCtrl(PrimaryCtrl primaryCtrl, ConfigUtils configUtils, ServerUtils server) {
+        this.server = server;
+        this.configUtils = configUtils;
         this.primaryCtrl = primaryCtrl;
     }
 
@@ -57,7 +57,7 @@ public class AddToShoppingAndPantryCtrl {
      * Goes back
      */
     @FXML
-    public void goBack(){
+    public void goBack() {
         System.out.println("Going to add recipe.");
         primaryCtrl.showShoppingList();
     }
@@ -66,7 +66,7 @@ public class AddToShoppingAndPantryCtrl {
      * Button to add Ingredient
      */
     @FXML
-    public void addIngredient(){
+    public void addIngredient() {
         System.out.println("adding ingredient");
         primaryCtrl.addIngredientCtrl.setThroughShopping(true);
         primaryCtrl.showAddIngredient();
@@ -87,8 +87,6 @@ public class AddToShoppingAndPantryCtrl {
         refreshIngredients();
     }
 
-
-
     /**
      * initializes list view with ingredients and when you click on the list view it changes the labels. Very nice.
      *
@@ -97,9 +95,26 @@ public class AddToShoppingAndPantryCtrl {
     public void initialize() {
         System.out.println("ingredient manager initialized!");
 
-        unitChoice.getItems().setAll(Unit.values());
-        unitChoice.setValue(Unit.PCS);
+        unitChoice.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(UnitDTO u) {
+                return (u == null || u.name == null) ? "" : u.name;
+            }
 
+            @Override
+            public UnitDTO fromString(String s) {
+                return null;
+            }
+        });
+
+        List<UnitDTO> units = server.getAllUnits();
+        unitChoice.getItems().setAll(units);
+
+        UnitDTO defaultUnit = units.stream()
+                .filter(u -> u != null && u.name != null && u.name.equalsIgnoreCase("pcs"))
+                .findFirst()
+                .orElse(units.isEmpty() ? null : units.get(0));
+        unitChoice.setValue(defaultUnit);
 
         refreshIngredients();
 
@@ -108,7 +123,7 @@ public class AddToShoppingAndPantryCtrl {
             @Override
             protected void updateItem(IngredientDTO item, boolean empty) {
                 super.updateItem(item, empty);
-                setText(empty ||item == null ? null : item.name);
+                setText(empty || item == null ? null : item.name);
             }
         });
 
@@ -116,29 +131,29 @@ public class AddToShoppingAndPantryCtrl {
             IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
             if (selected != null) {
                 System.out.println(selected.name);
-                nameLabel.setText("Name: "+selected.name);
-                carbsLabel.setText("Carbs per 100g: "+String.valueOf(selected.carbs));
-                proteinLabel.setText("Protein per 100g: "+String.valueOf(selected.protein));
-                fatLabel.setText("Fat per 100g: "+String.valueOf(selected.fat));
-                caloriesLabel.setText("Calories per 100g: "+String.valueOf(selected.calories));
-
-
-                descriptionLabel.setText("Description: "+selected.description);
-
+                nameLabel.setText("Name: " + selected.name);
+                carbsLabel.setText("Carbs per 100g: " + String.valueOf(selected.carbs));
+                proteinLabel.setText("Protein per 100g: " + String.valueOf(selected.protein));
+                fatLabel.setText("Fat per 100g: " + String.valueOf(selected.fat));
+                caloriesLabel.setText("Calories per 100g: " + String.valueOf(selected.calories));
+                descriptionLabel.setText("Description: " + selected.description);
             }
         });
     }
 
-
-
     /**
      * Refreshes list view and makes ingredient pairs.
      */
-
     public void refreshIngredients() {
         List<IngredientDTO> ingredients = server.getAllIngredients(); //huh
         ingredientList.getItems().setAll(ingredients);
+    }
 
+    private Unit toUnit(UnitDTO dto) {
+        if (dto == null) return null;
+        Unit u = new Unit(dto.name, dto.gramsFactor);
+        u.id = dto.id;
+        return u;
     }
 
     /**
@@ -155,7 +170,8 @@ public class AddToShoppingAndPantryCtrl {
 
         try {
             double amount = Double.parseDouble(amountField.getText().replace(',', '.'));
-            Unit unit = unitChoice.getValue();
+            UnitDTO unitDto = unitChoice.getValue();
+            Unit unit = toUnit(unitDto);
             if (unit == null) throw new IllegalArgumentException();
 
             ShoppingListEntry entry = new ShoppingListEntry();
@@ -172,6 +188,12 @@ public class AddToShoppingAndPantryCtrl {
         }
     }
 
+    private boolean sameUnit(Unit a, Unit b) {
+        if (a == null || b == null) return false;
+        if (a.id != 0 && b.id != 0) return a.id == b.id;
+        if (a.name == null || b.name == null) return false;
+        return a.name.equalsIgnoreCase(b.name);
+    }
 
     /**
      * adds to shopping list.
@@ -182,9 +204,15 @@ public class AddToShoppingAndPantryCtrl {
         if (entry == null) return;
 
         Config config = configUtils.read();
+        if (config.shoppingList == null) {
+            config.shoppingList = new java.util.ArrayList<>();
+        }
 
         for (ShoppingListEntry e : config.shoppingList) {
-            if (e.recipeId == null && e.ingredientName.equalsIgnoreCase(entry.ingredientName) && e.unit == entry.unit) {
+            if (e.recipeId == null
+                    && e.ingredientName != null
+                    && e.ingredientName.equalsIgnoreCase(entry.ingredientName)
+                    && sameUnit(e.unit, entry.unit)) {
 
                 e.amount += entry.amount;
                 configUtils.write(config);
@@ -205,9 +233,15 @@ public class AddToShoppingAndPantryCtrl {
         if (entry == null) return;
 
         Config config = configUtils.read();
+        if (config.pantryList == null) {
+            config.pantryList = new java.util.ArrayList<>();
+        }
 
         for (ShoppingListEntry p : config.pantryList) {
-            if (p.ingredientName.equalsIgnoreCase(entry.ingredientName) && p.unit == entry.unit) {
+            if (p.ingredientName != null
+                    && p.ingredientName.equalsIgnoreCase(entry.ingredientName)
+                    && sameUnit(p.unit, entry.unit)) {
+
                 p.amount += entry.amount;
                 configUtils.write(config);
                 return;
@@ -216,5 +250,4 @@ public class AddToShoppingAndPantryCtrl {
         config.pantryList.add(entry);
         configUtils.write(config);
     }
-
 }

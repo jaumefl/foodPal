@@ -6,10 +6,11 @@ public class RecipeIngredientDraft {
     public long ingredientId;
     public String ingredientName;
     public int amount;
-    public Unit unit;
+    public String unitName;
+    public long unitId;
 
     @Override
     public String toString() {
-        return ingredientName + " (" + amount + " "  + unit + ")";
+        return ingredientName + " (" + amount + " " + unitName + ")";
     }
 }

@@ -62,7 +62,13 @@ public class RecipeMapper {
         dto.ingredientId = ri.ingredient.id;
         dto.name = ri.ingredient.name;
         dto.amount = ri.amount;
-        dto.unit = ri.unit;
+
+        if (ri.unit != null) {
+            dto.unitId = ri.unit.id;
+            dto.unitName = ri.unit.name;
+            dto.gramsFactor = ri.unit.gramsFactor;
+        }
+
 
         dto.calories = ri.ingredient.getCalories();
         dto.protein = ri.ingredient.protein;

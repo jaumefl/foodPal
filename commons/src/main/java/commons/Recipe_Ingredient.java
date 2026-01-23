@@ -28,11 +28,12 @@ public class Recipe_Ingredient {
 
     public double amount;
 
-    @Enumerated(EnumType.STRING)
+    @ManyToOne(optional = true)
     public Unit unit;
 
 
-    public Recipe_Ingredient() {}
+    public Recipe_Ingredient() {
+    }
 
     public Recipe_Ingredient(Recipe recipe, Ingredient ingredient, double amount, Unit unit) {
         this.recipe = recipe;

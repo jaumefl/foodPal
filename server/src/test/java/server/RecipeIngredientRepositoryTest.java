@@ -43,7 +43,7 @@ class RecipeIngredientRepositoryTest {
         ri.recipe = recipe;
         ri.ingredient = ingredient;
         ri.amount = 1;
-        ri.unit = Unit.PCS;
+        //ri.unit = Unit.PCS;
 
         recipeIngredientRepository.save(ri);
 

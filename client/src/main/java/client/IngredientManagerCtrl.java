@@ -5,9 +5,11 @@ import com.google.inject.Inject;
 
 import client.model.RecipeIngredientDraft;
 import commons.dto.IngredientDTO;
-import commons.Unit;
+import commons.dto.UnitDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.ListCell;
+import javafx.util.StringConverter;
 
 import java.util.List;
 
@@ -22,8 +24,7 @@ public class IngredientManagerCtrl {
     private TextField amountField;
 
     @FXML
-    private ChoiceBox<Unit> unitChoice;
-
+    private ChoiceBox<UnitDTO> unitChoice;
 
     @FXML private Label nameLabel;
     @FXML private Label proteinLabel;
@@ -45,7 +46,7 @@ public class IngredientManagerCtrl {
      */
     @Inject
     public IngredientManagerCtrl(PrimaryCtrl primaryCtrl, ServerUtils server) {
-        this.server=server;
+        this.server = server;
         this.primaryCtrl = primaryCtrl;
     }
 
@@ -53,7 +54,7 @@ public class IngredientManagerCtrl {
      * Goes back
      */
     @FXML
-    public void goBack(){
+    public void goBack() {
         System.out.println("Going to add recipe.");
         primaryCtrl.showAddRecipe();
     }
@@ -62,7 +63,7 @@ public class IngredientManagerCtrl {
      * Button to add Ingredient
      */
     @FXML
-    public void addIngredient(){
+    public void addIngredient() {
         System.out.println("adding ingredient");
         primaryCtrl.showAddIngredient();
     }
@@ -79,8 +80,6 @@ public class IngredientManagerCtrl {
         refreshIngredients();
     }
 
-
-
     /**
      * initializes list view with ingredients and when you click on the list view it changes the labels. Very nice.
      *
@@ -89,9 +88,29 @@ public class IngredientManagerCtrl {
     public void initialize() {
         System.out.println("ingredient manager initialized!");
 
-        unitChoice.getItems().setAll(Unit.values());
-        unitChoice.setValue(Unit.PCS);
+        unitChoice.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(UnitDTO u) {
+                return (u == null || u.name == null) ? "" : u.name;
+            }
 
+            @Override
+            public UnitDTO fromString(String s) {
+                return unitChoice.getItems().stream()
+                        .filter(u -> u != null && u.name != null && u.name.equalsIgnoreCase(s))
+                        .findFirst()
+                        .orElse(null);
+            }
+        });
+
+        List<UnitDTO> units = server.getAllUnits();
+        unitChoice.getItems().setAll(units);
+
+        UnitDTO defaultUnit = units.stream()
+                .filter(u -> u != null && u.name != null && u.name.equalsIgnoreCase("pcs"))
+                .findFirst()
+                .orElse(units.isEmpty() ? null : units.get(0));
+        unitChoice.setValue(defaultUnit);
 
         refreshIngredients();
 
@@ -100,7 +119,7 @@ public class IngredientManagerCtrl {
             @Override
             protected void updateItem(IngredientDTO item, boolean empty) {
                 super.updateItem(item, empty);
-                setText(empty ||item == null ? null : item.name);
+                setText(empty || item == null ? null : item.name);
             }
         });
 
@@ -108,23 +127,17 @@ public class IngredientManagerCtrl {
                 .selectedItemProperty()
                 .addListener((obs, oldVal, selected) -> {
                     if (selected == null) return;
-
                     showIngredientDetails(selected);
                 });
     }
 
-
-
     /**
      * Refreshes list view and makes ingredient pairs.
      */
-
     public void refreshIngredients() {
-        List<IngredientDTO> ingredients = server.getAllIngredients(); //huh
+        List<IngredientDTO> ingredients = server.getAllIngredients();
         ingredientList.getItems().setAll(ingredients);
-
     }
-
 
     /**
      * If ingredient is selected lets you click on button and eventually will let you add it to recipe.
@@ -134,7 +147,6 @@ public class IngredientManagerCtrl {
      *     addToRecipeButton.setDisable(newVal == null);
      * }); something like this in initialize.
      */
-
     public void addToRecipe() {
         IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
         if (selected == null) {
@@ -144,24 +156,24 @@ public class IngredientManagerCtrl {
 
         int amount;
         try {
-            amount = Integer.parseInt(amountField.getText());
+            amount = Integer.parseInt(amountField.getText().replace(',', '.').trim());
             if (amount <= 0) {
                 notSelected.setText("Amount must be greater than 0!");
                 return;
             }
-        } catch (NumberFormatException e) {
+        } catch (Exception e) {
             notSelected.setText("Please enter a valid amount!");
             return;
         }
 
-        Unit unit = unitChoice.getValue();
-        if (unit == null){
+        UnitDTO unit = unitChoice.getValue();
+        if (unit == null) {
             notSelected.setText("Please select a unit!");
             return;
         }
 
         boolean alreadyAdded = primaryCtrl.currentIngredientsToAdd.stream()
-                .anyMatch(i -> i.ingredientId ==  selected.id);
+                .anyMatch(i -> i.ingredientId == selected.id);
         if (alreadyAdded) {
             notSelected.setText("Already added this ingredient!");
             return;
@@ -171,15 +183,14 @@ public class IngredientManagerCtrl {
         draft.ingredientId = selected.id;
         draft.ingredientName = selected.name;
         draft.amount = amount;
-        draft.unit = unit;
+        draft.unitId = unit.id;
+        draft.unitName = unit.name;
 
         primaryCtrl.currentIngredientsToAdd.add(draft);
         primaryCtrl.addRecipeCtrl.refreshIngredientsList();
 
         notSelected.setText("");
         amountField.clear();
-
-        System.out.println("Added ingredient "+selected.name);
 
         openAddMode();
     }
@@ -189,7 +200,7 @@ public class IngredientManagerCtrl {
         amountField.clear();
     }
 
-    public void openAddMode(){
+    public void openAddMode() {
         ingredientList.setDisable(false);
         editingDraft = null;
         clearFields();
@@ -201,23 +212,37 @@ public class IngredientManagerCtrl {
         selectIngredientById(draft.ingredientId);
 
         amountField.setText(String.valueOf(draft.amount));
-        unitChoice.setValue(draft.unit);
-
+        unitChoice.setValue(resolveUnitForDraft(draft));
     }
 
     public void updateIngredient() {
-        editingDraft.amount = Integer.parseInt(amountField.getText());
-        editingDraft.unit = unitChoice.getValue();
+        int amount;
+        try {
+            amount = Integer.parseInt(amountField.getText().replace(',', '.').trim());
+        } catch (Exception e) {
+            notSelected.setText("Please enter a valid amount!");
+            return;
+        }
+
+        UnitDTO unit = unitChoice.getValue();
+        if (unit == null) {
+            notSelected.setText("Please select a unit!");
+            return;
+        }
+
+        editingDraft.amount = amount;
+        editingDraft.unitId = unit.id;
+        editingDraft.unitName = unit.name;
 
         primaryCtrl.addRecipeCtrl.refreshIngredientsList();
         openAddMode();
     }
 
     @FXML
-    public void addIngredientToRecipe(){
-        if(editingDraft == null){
+    public void addIngredientToRecipe() {
+        if (editingDraft == null) {
             addToRecipe();
-        } else{
+        } else {
             updateIngredient();
         }
     }
@@ -234,6 +259,24 @@ public class IngredientManagerCtrl {
         }
     }
 
+    private UnitDTO resolveUnitForDraft(RecipeIngredientDraft draft) {
+        if (draft == null) return null;
+
+        for (UnitDTO u : unitChoice.getItems()) {
+            if (u != null && u.id == draft.unitId) return u;
+        }
+
+        if (draft.unitName != null) {
+            for (UnitDTO u : unitChoice.getItems()) {
+                if (u != null && u.name != null && u.name.equalsIgnoreCase(draft.unitName)) {
+                    return u;
+                }
+            }
+        }
+
+        return unitChoice.getItems().isEmpty() ? null : unitChoice.getItems().get(0);
+    }
+
     private void showIngredientDetails(IngredientDTO ingredient) {
         if (ingredient == null) return;
 
@@ -246,5 +289,4 @@ public class IngredientManagerCtrl {
         caloriesLabel.setText("Calories per 100g: " + ingredient.calories);
         descriptionLabel.setText("Description: " + ingredient.description);
     }
-
 }

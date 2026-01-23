@@ -131,42 +131,25 @@ public class Recipe implements Comparable<Recipe> {
      */
     private static double toGrams(Recipe_Ingredient ri) {
         if (ri == null) return Double.NaN;
-
-        double amount = ri.amount;
-        Unit unit = ri.unit;
-
-        if (unit == null) return Double.NaN;
-
-        return switch (unit) {
-            case g -> amount;
-            case kg -> amount * 1000.0;
-
-            // informal / not safely convertible (for now)
-            case pinch, PCS, mL, L, tablespoon, teaspoon, cup -> Double.NaN;
-        };
+        if (ri.unit == null) return Double.NaN;
+        if (ri.unit.gramsFactor == null) return Double.NaN;
+        return ri.amount * ri.unit.gramsFactor;
     }
 
     public int getCalories() {
         if (ingredients == null) return 0;
 
         double total = 0;
-
         for (Recipe_Ingredient ri : ingredients) {
             if (ri == null || ri.ingredient == null) continue;
-            System.out.println("RI: " + ri.ingredient.name + " " + ri.amount + " " + ri.unit);
+
             double grams = toGrams(ri);
-            if (Double.isNaN(grams)) {
-                // ignore informal / non-convertible units for now
-                continue;
-            }
+            if (Double.isNaN(grams)) continue;
 
-            int kcalPer100g = ri.ingredient.getCalories();
-            total += (grams / 100.0) * kcalPer100g;
+            total += scaledPer100g(grams, ri.ingredient.getCalories());
         }
-
         return (int) Math.round(total);
     }
-
 
     private static double scaledPer100g(double grams, Integer per100g) {
         if (per100g == null) return 0.0;
@@ -187,6 +170,7 @@ public class Recipe implements Comparable<Recipe> {
         }
         return (int) Math.round(total);
     }
+
 
     public int totalCarbs() {
         if (ingredients == null) return 0;

@@ -18,6 +18,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import javax.swing.text.Element;
+
 import javafx.scene.image.ImageView;
 import org.checkerframework.common.reflection.qual.GetClass;
 
@@ -37,30 +38,40 @@ public class MainSceneCtrl {
     private DownloadRecipeService downloadService;
 
     //show recipes in the mainScene
-    @FXML public ListView<RecipeDTO> recipeList;
+    @FXML
+    public ListView<RecipeDTO> recipeList;
 
     //recipe title popup
-    @FXML public Label recipeTitleLabel;
+    @FXML
+    public Label recipeTitleLabel;
 
-    @FXML public Label languageLabel;
+    @FXML
+    public Label languageLabel;
 
-    @FXML private ImageView languageImage;
+    @FXML
+    private ImageView languageImage;
 
     //ingredients in the popup
-    @FXML public ListView<String> detailIngredientList;
+    @FXML
+    public ListView<String> detailIngredientList;
 
     //steps in the popup
-    @FXML public ListView<String> detailStepsList;
+    @FXML
+    public ListView<String> detailStepsList;
 
     //Field for recipe search
     @FXML
     private TextField searchField;
 
     @FXML
-    private void switchLanguageEn() { changeLanguage("en"); }
+    private void switchLanguageEn() {
+        changeLanguage("en");
+    }
 
     @FXML
-    private void switchLanguageNl() { changeLanguage("nl"); }
+    private void switchLanguageNl() {
+        changeLanguage("nl");
+    }
 
     @FXML
     private void switchLanguageDe() { changeLanguage("de"); }
@@ -91,9 +102,10 @@ public class MainSceneCtrl {
 
     /**
      * Constructs the controller with necessary dependencies.
-     * @param primaryCtrl as the main controller.
-     * @param server for server-side API communication.
-     * @param configUtils to manage local client configuration.
+     *
+     * @param primaryCtrl     as the main controller.
+     * @param server          for server-side API communication.
+     * @param configUtils     to manage local client configuration.
      * @param downloadService service used for downloading recipes.
      */
     @Inject
@@ -113,6 +125,7 @@ public class MainSceneCtrl {
      * Changes the language toggled from mainScene
      * it then sends a language to restart the pages
      * with that language.
+     *
      * @param langCode the language selected
      */
     private void changeLanguage(String langCode) {
@@ -153,6 +166,8 @@ public class MainSceneCtrl {
         updateLanguageFilterCheckboxes();
 
         //Use the esc button to clear search
+        clearNutritionLabels();
+
         searchField.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ESCAPE) {
                 searchField.clear();
@@ -163,6 +178,7 @@ public class MainSceneCtrl {
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             refreshRecipes(newValue);
         });
+
         refreshAllRecipes();
         refreshFilteredRecipes();
         render(filteredRecipes);
@@ -208,7 +224,7 @@ public class MainSceneCtrl {
             }
         });
 
-        changeLanguageFlag(configUtils.read().language);
+        changeLanguageFlag(config.language);
 
     }
 
@@ -244,17 +260,21 @@ public class MainSceneCtrl {
             server.deleteRecipe(selected.id);
 
             // clear details panel
-            recipeTitleLabel.setText("");
-            languageLabel.setText("");
-            detailIngredientList.getItems().clear();
-            detailStepsList.getItems().clear();
-            clearNutritionLabels();
+            clearDetailsPanel();
 
             bigRefresh();
 
         } catch (Exception e) {
             new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
         }
+    }
+
+    public void clearDetailsPanel() {
+        recipeTitleLabel.setText("");
+        languageLabel.setText("");
+        detailIngredientList.getItems().clear();
+        detailStepsList.getItems().clear();
+        clearNutritionLabels();
     }
 
     /**
@@ -287,7 +307,7 @@ public class MainSceneCtrl {
      * so the recipe can be mourned.
      */
     public void refreshAllRecipes() {
-        List<RecipeDTO> listRecipes = server.getAllRecipes("", selectedLanguages);;
+        List<RecipeDTO> listRecipes = server.getAllRecipes("", selectedLanguages);
         checkForDeletedFavorites(listRecipes);
         this.allRecipes = listRecipes;
     }
@@ -297,6 +317,7 @@ public class MainSceneCtrl {
      * to check if any are missing.
      * If they are missing, then they are removed locally
      * and a mourning window pops up.
+     *
      * @param r as the most recent recipes
      */
     private void toggleFavorite(RecipeDTO r) {
@@ -334,30 +355,10 @@ public class MainSceneCtrl {
         }
     }
 
-    private static double toGrams(double amount, Unit unit) {
-        if (unit == null) return Double.NaN;
-        return switch (unit) {
-            case g -> amount;
-            case kg -> amount * 1000.0;
-            default -> Double.NaN;
-        };
-    }
-
-    private static double contrib(double grams, Integer per100g) {
-        if (per100g == null) return 0.0;
-        return (grams / 100.0) * per100g;
-    }
-
-    private void clearNutritionLabels() {
-        caloriesLabel.setText("-");
-        proteinLabel.setText("-");
-        carbsLabel.setText("-");
-        fatLabel.setText("-");
-    }
-
     /**
      * Displays a window to the user
      * to mourn a lost recipe.
+     *
      * @param count of recipes lost.
      */
     private void showMourningAlert(int count) {
@@ -395,15 +396,35 @@ public class MainSceneCtrl {
     /**
      * Clears and re-adds the recipes, also adding a star
      * if favourite.
+     *
      * @param recipes that will be shown
      */
     private void render(List<RecipeDTO> recipes) {
         recipeList.getItems().setAll(recipes); //set the object, not strings anymore
     }
 
+    private static double toGrams(commons.dto.RecipeIngredientDTO ri) {
+        if (ri == null) return Double.NaN;
+        if (ri.gramsFactor == null) return Double.NaN;
+        return ri.amount * ri.gramsFactor;
+    }
+
+    private static double contrib(double grams, Integer per100g) {
+        if (per100g == null) return 0.0;
+        return (grams / 100.0) * per100g;
+    }
+
+    private void clearNutritionLabels() {
+        caloriesLabel.setText("-");
+        proteinLabel.setText("-");
+        carbsLabel.setText("-");
+        fatLabel.setText("-");
+    }
+
     /**
      * Puts the data of a recipe on the right side of the mainScene.fxml
      * title, ingredients and steps are included
+     *
      * @param recipe that will get displayed
      */
     private void showRecipeDetails(RecipeDTO recipe) {
@@ -417,28 +438,20 @@ public class MainSceneCtrl {
         detailIngredientList.getItems().clear();
         if (recipe.ingredients != null) {
             for (var ri : recipe.ingredients) {
+                String unitName = (ri.unitName != null) ? ri.unitName : "";
                 String ingredientDisplay = String.format("%.2f %s %s",
                         ri.amount,
-                        ri.unit != null ? ri.unit.toString().toLowerCase() : "",
+                        unitName,
                         ri.name != null ? ri.name : "Unknown Ingredient");
                 detailIngredientList.getItems().add(ingredientDisplay);
 
-                double grams = toGrams(ri.amount, ri.unit);
+                double grams = toGrams(ri);
                 if (Double.isNaN(grams)) continue;
 
                 totalKcal += contrib(grams, ri.calories);
                 totalP += contrib(grams, ri.protein);
                 totalC += contrib(grams, ri.carbs);
                 totalF += contrib(grams, ri.fat);
-                System.out.println(
-                        "DTO ri: name=" + ri.name +
-                                " amount=" + ri.amount +
-                                " unit=" + ri.unit +
-                                " kcal=" + ri.calories +
-                                " p=" + ri.protein +
-                                " c=" + ri.carbs +
-                                " f=" + ri.fat
-                );
             }
         }
 
@@ -453,7 +466,38 @@ public class MainSceneCtrl {
         }
     }
 
+    /**
+     * Refreshes recipes each time a new one is added.
+     * The recipes are also filtered.
+     * Now checks if we are in favorite mode, if we are,
+     * then it filters by the config fav list.
+     * @param query filters list by terms (each term is separated by space)
+     */
+    public void refreshRecipes(String query) {
+        System.out.println("Refreshing recipes with query: " + query);
 
+        List<RecipeDTO> serverRecipes = server.getAllRecipes(query, selectedLanguages);
+
+        // favorites mode
+        if (favoritesOnlyMode) {
+            serverRecipes = serverRecipes.stream()
+                    .filter(r -> favorites.contains(r.id))
+                    .toList();
+        }
+
+        // pantry filter mode
+        if (pantryFilterActive) {
+            serverRecipes = serverRecipes.stream()
+                    .filter(r -> filterMinCalories == null || r.calories >= filterMinCalories)
+                    .filter(r -> filterMaxCalories == null || r.calories <= filterMaxCalories)
+                    .filter(r -> pantryTextMatch(r, filterSelectedPantry, filterOnlyMode))
+                    .filter(r -> pantryCanCook(r, pantryByName())) // enable when ready
+                    .toList();
+        }
+
+        filteredRecipes = serverRecipes;
+        render(filteredRecipes);
+    }
 
     /**
      * Sort the lists by what the user chooses
@@ -461,6 +505,7 @@ public class MainSceneCtrl {
      * - name
      * - calories
      * - ingredient count
+     *
      * @param query - user's option to sort.
      */
     public void refreshAfterSorting(String query) {
@@ -492,10 +537,12 @@ public class MainSceneCtrl {
         render(recipes);
     }
 
-
-
-
-
+    public void refreshFilterByCalories(Integer min, Integer max) {
+        List<RecipeDTO> recipes = filteredRecipes.stream()
+                .filter(x -> x.calories >= min && x.calories <= max).toList();
+        filteredRecipes = recipes;
+        render(recipes);
+    }
 
 
     /**
@@ -520,7 +567,7 @@ public class MainSceneCtrl {
             new Alert(Alert.AlertType.INFORMATION, alertMessage).showAndWait();
             return;
         }
-        primaryCtrl.showAddRecipe(selected); // overloaded method
+        primaryCtrl.showAddRecipe(selected);
     }
 
     @FXML
@@ -538,7 +585,6 @@ public class MainSceneCtrl {
         }
         primaryCtrl.showAddRecipeClone(selected);
     }
-
 
     @FXML
     public void Order() {
@@ -573,7 +619,7 @@ public class MainSceneCtrl {
     public void downloadRecipe() {
         System.out.println("Downloading Recipe:\n" + downloadService.getRecipeContents());
 
-        if(downloadService.getRecipeContents() == null){
+        if (downloadService.getRecipeContents() == null) {
             System.out.println("This can theoretically never happen, " +
                     "but if it does, you somehow selected a recipe that doesn't exist");
             return;
@@ -586,9 +632,9 @@ public class MainSceneCtrl {
         String documentsPath = System.getProperty("user.home") + File.separator + "Documents";
         File documentsDir = new File(documentsPath);
 
-        if(documentsDir.exists() && documentsDir.isDirectory()){
+        if (documentsDir.exists() && documentsDir.isDirectory()) {
             fileChooser.setInitialDirectory(documentsDir);
-        }else{
+        } else {
             //If Documents doesn't exist, use home directory instead
             fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
             System.out.println("Could not find documents directory; now using home instead");
@@ -597,25 +643,25 @@ public class MainSceneCtrl {
         //Set initial file name to the recipe's name
         fileChooser.setInitialFileName(downloadService.getRecipeName() + ".txt");
 
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files","*.txt"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files", "*.txt"));
 
         Stage stage = new Stage();
 
         File file = fileChooser.showSaveDialog(stage);
 
-        if (file != null){
-            try(FileWriter writer = new FileWriter(file)){
+        if (file != null) {
+            try (FileWriter writer = new FileWriter(file)) {
                 String content = downloadService.getRecipeContents();
                 writer.write(content);
                 System.out.println("Saved file at: " + file.getAbsolutePath());
-            }catch(IOException e){
+            } catch (IOException e) {
                 System.out.println("Error when selecting file");
                 e.printStackTrace();
             }
         }
     }
 
-    public void clearDownloadRecipeData(){
+    public void clearDownloadRecipeData() {
         downloadService.clearRecipe();
     }
 
@@ -668,7 +714,6 @@ public class MainSceneCtrl {
             case "ro" -> "/images/romanian_flag.png";
             default -> "/images/us_flag.png";
         };
-        //getClass().getResourceAsStream(flagURL)
         Image image = new Image(flagURL, true);
         languageImage.setImage(image);
         languageImage.setVisible(true);
@@ -699,33 +744,7 @@ public class MainSceneCtrl {
         filterSelectedPantry = List.of();
         filterOnlyMode = false;
     }
-    public void refreshRecipes(String query) {
 
-        List<RecipeDTO> serverRecipes = server.getAllRecipes(query, selectedLanguages);
-
-        // favorites mode (keep your existing behavior)
-        if (favoritesOnlyMode) {
-            serverRecipes = serverRecipes.stream()
-                    .filter(r -> favorites.contains(r.id))
-                    .toList();
-        }
-
-        // pantry filter mode (NEW)
-        if (pantryFilterActive) {
-
-            Map<String, ShoppingListEntry> pantry = pantryByName();
-
-            serverRecipes = serverRecipes.stream()
-                    .filter(r -> filterMinCalories == null || r.calories >= filterMinCalories)
-                    .filter(r -> filterMaxCalories == null || r.calories <= filterMaxCalories)
-                    .filter(r -> pantryTextMatch(r, filterSelectedPantry, filterOnlyMode))
-                    //.filter(r -> pantryCanCook(r, pantry)) TODO: precise qunatitys.
-                    .toList();
-        }
-
-        filteredRecipes = serverRecipes;     // IMPORTANT
-        render(filteredRecipes);
-    }
     private boolean pantryTextMatch(RecipeDTO r, List<ShoppingListEntry> selected, boolean onlyMode) {
         if (selected == null || selected.isEmpty()) return true;
         if (r.ingredients == null) return false;
@@ -753,25 +772,53 @@ public class MainSceneCtrl {
         Config config = configUtils.read();
 
         Map<String, ShoppingListEntry> map = new HashMap<>();
+        if (config == null || config.pantryList == null) return map;
+
         for (ShoppingListEntry e : config.pantryList) {
-            if (e.ingredientName == null) continue;
+            if (e == null || e.ingredientName == null) continue;
             map.put(e.ingredientName.trim().toLowerCase(), e);
         }
         return map;
     }
 
-    private boolean pantryCanCook(RecipeDTO recipe, Map<String, ShoppingListEntry> pantry) { //TODO.
-        if (recipe.ingredients == null) return false;
+    private static String norm(String s) {
+        return s == null ? "" : s.trim().toLowerCase();
+    }
+
+    private static Double toGrams(double amount, Double gramsFactor) {
+        return gramsFactor == null ? null : amount * gramsFactor;
+    }
+
+    private boolean pantryCanCook(RecipeDTO recipe, Map<String, ShoppingListEntry> pantry) {
+        if (recipe == null || recipe.ingredients == null) return false;
 
         for (RecipeIngredientDTO req : recipe.ingredients) {
-            if (req.name == null) return false;
+            if (req == null || req.name == null) return false;
 
             ShoppingListEntry have = pantry.get(req.name.trim().toLowerCase());
             if (have == null) return false;
 
-            if (have.unit != req.unit) return false;
-            if (have.amount < req.amount) return false;
+            Double haveGf = (have.unit != null) ? have.unit.gramsFactor : null;
+            Double reqGf  = req.gramsFactor;
+
+            // Case 1: both convertible
+            if (haveGf != null && reqGf != null) {
+                double haveGrams = have.amount * haveGf;
+                double reqGrams  = req.amount * reqGf;
+
+                if ((int)haveGrams != (int)reqGrams) return false;
+                continue;
+            }
+
+            // Case 2: non-convertible units (pcs, scoops, etc.)
+            String haveUnitName = have.unit != null ? have.unit.name : null;
+            String reqUnitName  = req.unitName;
+
+            if (haveUnitName == null || reqUnitName == null) return false;
+            if (!haveUnitName.equalsIgnoreCase(reqUnitName)) return false;
+            if ((int)have.amount<(int)req.amount) return false;
         }
+
         return true;
     }
 

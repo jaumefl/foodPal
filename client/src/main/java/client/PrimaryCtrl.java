@@ -151,6 +151,7 @@ public class PrimaryCtrl {
     public void showAddRecipe() {
         stage.setTitle("Adding recipe");
         stage.setScene(addRecipeScene);
+        addRecipeCtrl.refreshIngredientsList();
     }
 
     public void showAddRecipeClone(RecipeDTO recipe) {

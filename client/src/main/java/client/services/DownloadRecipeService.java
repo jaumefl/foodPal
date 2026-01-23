@@ -44,7 +44,7 @@ public class DownloadRecipeService {
                 fileContent.append("   -   ")
                         .append(ingredient.amount)
                         .append(" ")
-                        .append(ingredient.unit.toString())
+                        .append(ingredient.unitName.toString())
                         .append(" of ")
                         .append(ingredient.name)
                         .append("\n");
