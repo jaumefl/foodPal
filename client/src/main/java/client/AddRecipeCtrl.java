@@ -12,6 +12,8 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.cell.TextFieldListCell;
+import javafx.util.converter.DefaultStringConverter;
 
 import java.util.HashSet;
 import java.util.List;
@@ -62,6 +64,36 @@ public class AddRecipeCtrl {
                 }
             }
         });
+        stepsList.setEditable(true);
+
+        stepsList.setCellFactory(lv -> {
+            TextFieldListCell<String> cell =
+                    new TextFieldListCell<>(new DefaultStringConverter()) {
+
+                        @Override
+                        public void commitEdit(String newValue) {
+                            if (newValue == null) {
+                                cancelEdit();
+                                return;
+                            }
+                            String trimmed = newValue.trim();
+                            if (trimmed.isEmpty()) {
+                                cancelEdit();
+                                return;
+                            }
+                            super.commitEdit(trimmed);
+                        }
+                    };
+
+            cell.setOnMouseClicked(e -> {
+                if (e.getClickCount() == 2 && !cell.isEmpty()) {
+                    stepsList.edit(cell.getIndex());
+                }
+            });
+
+            return cell;
+        });
+
     }
 
     public void setCreateMode() {
