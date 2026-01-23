@@ -6,6 +6,7 @@ import commons.dto.mappers.IngredientMapper;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import server.database.IngredientRepository;
+import server.database.RecipeIngredientRepository;
 import server.service.IngredientService;
 
 import java.util.List;
@@ -16,11 +17,14 @@ public class IngredientController {
 
     private final IngredientRepository ingredientRepo;
     private final IngredientService ingredientService;
+    private final RecipeIngredientRepository recipeIngredientRepo;
 
     public IngredientController(IngredientRepository ingredientRepo,
-                                IngredientService ingredientService) {
+                                IngredientService ingredientService,
+                                RecipeIngredientRepository recipeIngredientRepo) {
         this.ingredientRepo = ingredientRepo;
         this.ingredientService = ingredientService;
+        this.recipeIngredientRepo = recipeIngredientRepo;
     }
 
     /**
@@ -35,6 +39,25 @@ public class IngredientController {
         return IngredientMapper.toDTO(saved);
     }
 
+    @PutMapping({"/{id}"})
+    @Transactional
+    public IngredientDTO updateIngredient(@PathVariable long id, @RequestBody IngredientDTO dto) {
+        Ingredient existing = ingredientRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Ingredient not found: " + id));
+
+        existing.name = dto.name;
+        existing.protein = dto.protein;
+        existing.carbs = dto.carbs;
+        existing.fat = dto.fat;
+        existing.calories = dto.calories;
+        existing.description = dto.description;
+
+        Ingredient saved = ingredientRepo.save(existing);
+        return IngredientMapper.toDTO(saved);
+    }
+
+
+
     /**
      *
      * @return - returns all ingredients by using the repo
@@ -44,7 +67,11 @@ public class IngredientController {
     public List<IngredientDTO> getAllIngredients() {
         return ingredientRepo.findAll()
                 .stream()
-                .map(IngredientMapper::toDTO)
+                .map(ing -> {
+                    IngredientDTO dto = IngredientMapper.toDTO(ing);
+                    dto.recipeCount = recipeIngredientRepo.countRecipesUsingIngredient(ing.id);
+                    return dto;
+                })
                 .toList();
     }
 

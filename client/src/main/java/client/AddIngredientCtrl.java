@@ -12,6 +12,10 @@ public class AddIngredientCtrl {
     private final PrimaryCtrl primaryCtrl;
     private final ServerUtils server;
 
+
+    private boolean editMode = false;
+    private Long editingId = null;
+
     @FXML
     private TextField nameField;
     @FXML
@@ -38,8 +42,6 @@ public class AddIngredientCtrl {
     private Label carbsError;
     @FXML
     private Label calorieError;
-    @FXML
-    private Label carbohydrateError;
 
 
     @Inject
@@ -49,6 +51,36 @@ public class AddIngredientCtrl {
 
     }
 
+    /**
+     * Set controller in edit mode and prefill the fields.
+     * @param ingredient - the ingredient to edit
+     */
+    public void setEditMode(IngredientDTO ingredient) {
+        if (ingredient == null) return;
+
+        editMode = true;
+        editingId = ingredient.id;
+
+        nameField.setText(ingredient.name != null ? ingredient.name : "");
+        proteinField.setText(ingredient.protein != null ? String.valueOf(ingredient.protein) : "");
+        carbsField.setText(ingredient.carbs != null ? String.valueOf(ingredient.carbs) : "");
+        fatField.setText(ingredient.fat != null ? String.valueOf(ingredient.fat) : "");
+        calorieField.setText(ingredient.calories != null ? String.valueOf(ingredient.calories) : "");
+        descriptionField.setText(ingredient.description != null ? ingredient.description : "");
+
+        proteinError.setText("");
+        carbsError.setText("");
+        fatError.setText("");
+        calorieError.setText("");
+    }
+
+    /**
+     * Resets to create mode
+     */
+    public void setCreateMode() {
+        editMode = false;
+        editingId = null;
+    }
 
     /**
      * Adds ingredient if all criteria are met.
@@ -97,7 +129,18 @@ public class AddIngredientCtrl {
 
 
         try {
-            server.addIngredient(dto);
+            if (!editMode) {
+                server.addIngredient(dto);
+            } else {
+                if (editingId == null) {
+                    System.out.println("Editing id is missing!");
+                    return;
+                }
+                dto.id = editingId;
+                // IMPORTANT: you need a matching endpoint in ServerUtils, e.g. updateIngredient(dto) or updateIngredient(editingId, dto)
+                server.updateIngredient(dto);
+            }
+
             System.out.println("Ingredient saved!");
 
 
@@ -105,6 +148,9 @@ public class AddIngredientCtrl {
                 primaryCtrl.addToShoppingAndPantryCtrl.refreshIngredients();
             }
             else primaryCtrl.ingredientManagerCtrl.refreshIngredients();
+            setCreateMode();
+            goBack();
+
         } catch (Exception e) {
             System.out.println("Error saving Ingredient: " + e.getMessage());
         }
