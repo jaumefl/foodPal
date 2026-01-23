@@ -53,7 +53,7 @@
                         <VBox spacing="6.0">
                             <Label text="%amount"/>
                             <TextField fx:id="amountField"
-                                       promptText="e.g. 100"
+                                       promptText="%manager.amount_prompt"
                                        prefWidth="200.0"/>
                         </VBox>
 

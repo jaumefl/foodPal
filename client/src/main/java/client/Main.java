@@ -61,12 +61,6 @@ public class Main extends Application {
 
         UILanguage = getLanguageFromConfig();
         if(UILanguage == null){ UILanguage = "en";}
-        /*
-        Supported Language codes:
-            "nl"
-            "de"
-            "en"
-        */
         loadFXML(primaryStage);
     }
 

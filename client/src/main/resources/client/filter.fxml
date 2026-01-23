@@ -39,7 +39,7 @@
                        maxWidth="Infinity"
                        GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-            <Label text="to"
+            <Label text="%to"
                    GridPane.rowIndex="0" GridPane.columnIndex="2"/>
 
             <TextField fx:id="maxCaloriesField"
@@ -54,17 +54,17 @@
                 <Button text="%reset" onAction="#onResetFilters"/>
             </HBox>
         </GridPane>
-        <Label text="Select pantry ingredients:"/>
+        <Label text="%filter.select_pantry"/>
 
         <ListView fx:id="pantryIngredientList" prefHeight="140.0"/>
 
 
         <RadioButton fx:id="includeRadio"
-                     text="Must include"
+                     text="%filter.must_include"
                      toggleGroup="$modeGroup"/>
 
         <RadioButton fx:id="onlyRadio"
-                     text="Only include"
+                     text="%filter.only_include"
                      toggleGroup="$modeGroup"/>
     </children>
 

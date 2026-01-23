@@ -50,7 +50,7 @@ public class AddRecipeCtrl {
 
     @FXML
     public void initialize() {
-        languageField.setItems(FXCollections.observableArrayList("EN","NL","DE"));
+        languageField.setItems(FXCollections.observableArrayList("English","Dutch","German", "Romanian"));
         refreshIngredientsList();
     }
 
@@ -207,7 +207,7 @@ public class AddRecipeCtrl {
      * this has become rather complicated.
      * first of all i want to check so that nothing is null.
      * then i create a recipe request without the ingredients, grabbing stuff only from the fields
-     * if im not in edit mode , i just add the recipes and then the ingredients
+     * if im not in edit mode, i just add the recipes and then the ingredients
      * if i am in edit mode, things change:
      * i have to first call the server update recipe
      * then for all the ingredients that haven't already been added
@@ -224,6 +224,7 @@ public class AddRecipeCtrl {
         String noName = switch (primaryCtrl.getUILanguage()){
           case "de" -> "Rezept hat keine Name.";
           case "nl" -> "Recept heeft geen naam.";
+          case "ro" -> "Reteta nu are nume.";
           default -> "Recipe has no name.";
         };
 
@@ -235,6 +236,7 @@ public class AddRecipeCtrl {
         String noLanguage = switch(primaryCtrl.getUILanguage()){
             case "de" -> "Rezept hat keine Sprache.";
             case "nl" -> "Recept heeft geen taal.";
+            case "ro" -> "Reteta nu are limba.";
             default -> "Recipe has no language.";
         };
 
@@ -246,6 +248,7 @@ public class AddRecipeCtrl {
         String noSteps = switch(primaryCtrl.getUILanguage()){
             case "nl" -> "Instructies zijn leeg.";
             case "de" -> "Anweisungen sind leer.";
+            case "ro" -> "Pasi sunt goi.";
             default -> "Steps are blank.";
         };
 
@@ -257,6 +260,7 @@ public class AddRecipeCtrl {
         String noIngredients = switch(primaryCtrl.getUILanguage()){
             case "nl" -> "Recept heeft geen ingrediënten";
             case "de" -> "Rezept hat kein Zutaten";
+            case "ro" -> "Reteta nu are ingrediente";
             default -> "Recipe has no ingredients";
         };
 
@@ -297,6 +301,7 @@ public class AddRecipeCtrl {
             String saveError = switch(primaryCtrl.getUILanguage()){
                 case "nl" -> "Een fout is opgetreden tijdens het opslaan:\n";
                 case "de" -> "Error mit Rezept speichern:\n";
+                case "ro" -> "Eroare la salvarea retetei:\n";
                 default -> "Error saving recipe:\n";
             };
             alert(saveError + e.getMessage());
