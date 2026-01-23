@@ -6,10 +6,6 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.RecipePopupCtrl">
 
     <children>
-        <Button text="Add example ingredient to shopping list"
-                layoutX="20"
-                layoutY="20"
-                onAction="#addExampleIngredientToShoppingList"/>
     </children>
 
 </AnchorPane>

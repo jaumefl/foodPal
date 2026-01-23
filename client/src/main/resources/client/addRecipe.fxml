@@ -22,7 +22,7 @@
         <Insets top="12" right="12" bottom="12" left="12"/>
     </padding>
 
-    <Label text="Add recipe">
+    <Label text="%add_recipe">
         <style>
             -fx-font-size: 16px;
             -fx-font-weight: bold;
@@ -30,17 +30,17 @@
     </Label>
 
     <VBox spacing="6.0">
-        <Label text="Name"/>
+        <Label text="%name"/>
         <TextField fx:id="nameField" prefHeight="30.0" />
     </VBox>
 
     <VBox spacing="6.0">
-        <Label text="Language"/>
+        <Label text="%language"/>
         <ChoiceBox fx:id="languageField" prefWidth="150.0" />
     </VBox>
 
     <VBox spacing="6.0" VBox.vgrow="ALWAYS">
-        <Label text="Steps"/>
+        <Label text="%steps"/>
 
         <BorderPane VBox.vgrow="ALWAYS">
             <center>
@@ -53,11 +53,11 @@
                         <Insets top="10"/>
                     </padding>
 
-                    <Button text="Up" onAction="#moveStepUp" prefWidth="110.0"/>
-                    <Button text="Down" onAction="#moveStepDown" prefWidth="110.0"/>
+                    <Button text="%up" onAction="#moveStepUp" prefWidth="110.0"/>
+                    <Button text="%down" onAction="#moveStepDown" prefWidth="110.0"/>
 
-                    <Button text="Add" onAction="#addStep" prefWidth="110.0"/>
-                    <Button text="Remove" onAction="#removeStep" prefWidth="110.0"/>
+                    <Button text="%add" onAction="#addStep" prefWidth="110.0"/>
+                    <Button text="%remove" onAction="#removeStep" prefWidth="110.0"/>
                 </HBox>
             </bottom>
         </BorderPane>
@@ -81,8 +81,8 @@
                             <Insets top="10" right="0" bottom="0" left="0"/>
                         </padding>
 
-                        <Button text="Add" onAction="#addIngredient" prefWidth="110.0"/>
-                        <Button text="Remove" onAction="#removeIngredient" prefWidth="110.0"/>
+                        <Button text="%add" onAction="#addIngredient" prefWidth="110.0"/>
+                        <Button text="%remove" onAction="#removeIngredient" prefWidth="110.0"/>
                     </HBox>
                 </bottom>
             </BorderPane>
@@ -94,8 +94,8 @@
 
                 <Region HBox.hgrow="ALWAYS"/>
 
-                <Button text="Cancel (Go back)" onAction="#GoToMain" prefWidth="150.0"/>
-                <Button text="Save and add" onAction="#Save" prefWidth="150.0"/>
+                <Button text="%cancel" onAction="#GoToMain" prefWidth="150.0"/>
+                <Button text="%save_and_add" onAction="#Save" prefWidth="150.0"/>
             </HBox>
         </items>
 

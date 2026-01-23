@@ -83,10 +83,10 @@ public class MainSceneTest {
 
     }
 
-    @Test
-    public void initTest(){
-        assertTrue(true);
-    }
+//    @Test
+//    public void initTest(){
+//        assertTrue(true);
+//    }
 
     /*
     @Test

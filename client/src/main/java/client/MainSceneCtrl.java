@@ -5,13 +5,22 @@ import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Inject;
 import commons.Config;
+import commons.Unit;
+import commons.ShoppingListEntry;
 import commons.dto.RecipeDTO;
+import commons.dto.RecipeIngredientDTO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+
+import javax.swing.text.Element;
+
+import javafx.scene.image.ImageView;
+import org.checkerframework.common.reflection.qual.GetClass;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -31,14 +40,21 @@ public class MainSceneCtrl {
     //show recipes in the mainScene
     @FXML
     public ListView<RecipeDTO> recipeList;
+
     //recipe title popup
     @FXML
     public Label recipeTitleLabel;
+
     @FXML
     public Label languageLabel;
+
+    @FXML
+    private ImageView languageImage;
+
     //ingredients in the popup
     @FXML
     public ListView<String> detailIngredientList;
+
     //steps in the popup
     @FXML
     public ListView<String> detailStepsList;
@@ -58,41 +74,38 @@ public class MainSceneCtrl {
     }
 
     @FXML
-    private void switchLanguageDe() {
-        changeLanguage("de");
-    }
+    private void switchLanguageDe() { changeLanguage("de"); }
 
     @FXML
-    private Button favFilterBtn;
+    private void switchLanguageRo() { changeLanguage("ro"); }
 
-    @FXML
-    private CheckMenuItem englishFilter;
-    @FXML
-    private CheckMenuItem dutchFilter;
-    @FXML
-    private CheckMenuItem germanFilter;
+    @FXML private Button favFilterBtn;
 
-    @FXML
-    private Label caloriesLabel;
-    @FXML
-    private Label proteinLabel;
-    @FXML
-    private Label carbsLabel;
-    @FXML
-    private Label fatLabel;
+    @FXML private CheckMenuItem englishFilter;
+    @FXML private CheckMenuItem dutchFilter;
+    @FXML private CheckMenuItem germanFilter;
+    @FXML private CheckMenuItem romanianFilter;
+
+    @FXML private Label caloriesLabel;
+    @FXML private Label proteinLabel;
+    @FXML private Label carbsLabel;
+    @FXML private Label fatLabel;
+
 
     private List<String> selectedLanguages = new ArrayList<>();
+
     //Inherits from all recipes.
     private List<RecipeDTO> filteredRecipes;
+
     //To stop calling server every time, i get everything once, and then refresh it if it gets messed up.
     private List<RecipeDTO> allRecipes;
 
-
     /**
      * Constructs the controller with necessary dependencies.
-     * @param primaryCtrl as the main controller.
-     * @param server for server-side API communication.
-     * @param configUtils to manage local client configuration.
+     *
+     * @param primaryCtrl     as the main controller.
+     * @param server          for server-side API communication.
+     * @param configUtils     to manage local client configuration.
      * @param downloadService service used for downloading recipes.
      */
     @Inject
@@ -112,14 +125,17 @@ public class MainSceneCtrl {
      * Changes the language toggled from mainScene
      * it then sends a language to restart the pages
      * with that language.
+     *
      * @param langCode the language selected
      */
     private void changeLanguage(String langCode) {
+
         config.language = langCode;
         configUtils.write(config);
-        //live switching requires reloading the FXML with the new bundle.
-        //this method should be in PrimaryCtrl
-        // primaryCtrl.reloadMainScene(langCode);
+
+        primaryCtrl.onLanguageSwitch(langCode);
+
+        changeLanguageFlag(langCode);
     }
 
     @FXML
@@ -207,6 +223,9 @@ public class MainSceneCtrl {
                 showRecipeDetails(newVal);
             }
         });
+
+        changeLanguageFlag(configUtils.read().language);
+
     }
 
     private void updateLanguageFilterCheckboxes() {
@@ -216,20 +235,30 @@ public class MainSceneCtrl {
         englishFilter.setSelected(lowerCaseSelected.contains("english"));
         dutchFilter.setSelected(lowerCaseSelected.contains("dutch"));
         germanFilter.setSelected(lowerCaseSelected.contains("german"));
+        romanianFilter.setSelected(lowerCaseSelected.contains("romanian"));
     }
 
     private boolean favoritesOnlyMode = false;
+
 
     @FXML
     public void deleteRecipe() {
         RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            String alertMessage = switch(primaryCtrl.getUILanguage()){
+                case "nl" -> "Selecteer a.u.b. een recept.";
+                case "de" -> "Wähle zuerst ein Rezept.";
+                case "ro" -> "Selecteaza mai intai o reteta.";
+                default -> "Select a recipe first.";
+            };
+
+            new Alert(Alert.AlertType.INFORMATION, alertMessage).showAndWait();
             return;
         }
 
         try {
             server.deleteRecipe(selected.id);
+
             // clear details panel
             clearDetailsPanel();
 
@@ -266,7 +295,6 @@ public class MainSceneCtrl {
     /**
      * Performs a complete synchronization
      * of the latest data.
-     *
      */
     public void bigRefresh() {
         refreshAllRecipes();
@@ -277,7 +305,6 @@ public class MainSceneCtrl {
     /**
      * Refreshes all recipes but also checks for deletions
      * so the recipe can be mourned.
-     *
      */
     public void refreshAllRecipes() {
         List<RecipeDTO> listRecipes = server.getAllRecipes("", selectedLanguages);
@@ -290,8 +317,8 @@ public class MainSceneCtrl {
      * to check if any are missing.
      * If they are missing, then they are removed locally
      * and a mourning window pops up.
-     * @param r as the most recent recipes
      *
+     * @param r as the most recent recipes
      */
     private void toggleFavorite(RecipeDTO r) {
         if (favorites.contains(r.id)) {
@@ -331,14 +358,34 @@ public class MainSceneCtrl {
     /**
      * Displays a window to the user
      * to mourn a lost recipe.
+     *
      * @param count of recipes lost.
      */
     private void showMourningAlert(int count) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
+        String header;
+        String body;
+
+        switch(primaryCtrl.getUILanguage()){
+            case "de":
+                header = "Ein favorites Rezept wär entfernt";
+                body = count + " Rezepten sind entfernt. Sie sind auch entfernt von Ihrem Favoriten.";
+                break;
+            case "nl":
+                header = "Een favoriet recept was verwijderd";
+                body = count + " recepten zijn van uw favorieten verwijderd.";
+                break;
+            case "ro":
+                header = "O reteta favorita a fost stearsa";
+                body = count + " retete au fost sterse. Acestea au fost eliminate din favoritele locale.";
+                break;
+            default:
+                header = "A favorite recipe was deleted";
+                body = count + " recipes were deleted. They have been removed from your local favorites.";
+        }
         alert.setTitle("Mourning");
-        alert.setHeaderText("A favorite recipe was deleted");
-        alert.setContentText(count + "recipes were deleted. They " +
-                "have been removed from your local favorites.");
+        alert.setHeaderText(header);
+        alert.setContentText(body);
         alert.showAndWait();
     }
 
@@ -349,6 +396,7 @@ public class MainSceneCtrl {
     /**
      * Clears and re-adds the recipes, also adding a star
      * if favourite.
+     *
      * @param recipes that will be shown
      */
     private void render(List<RecipeDTO> recipes) {
@@ -376,6 +424,7 @@ public class MainSceneCtrl {
     /**
      * Puts the data of a recipe on the right side of the mainScene.fxml
      * title, ingredients and steps are included
+     *
      * @param recipe that will get displayed
      */
     private void showRecipeDetails(RecipeDTO recipe) {
@@ -447,6 +496,7 @@ public class MainSceneCtrl {
      * - name
      * - calories
      * - ingredient count
+     *
      * @param query - user's option to sort.
      */
     public void refreshAfterSorting(String query) {
@@ -468,7 +518,9 @@ public class MainSceneCtrl {
                 System.out.println("Ordering recipes by ingredient count");
                 recipes.sort(Comparator.comparingInt(r -> r.ingredients.size()));
                 break;
+
             default:
+                //fix this
                 System.out.println("Invalid option");
         }
         recipes.forEach(r -> System.out.println(r.name));
@@ -483,6 +535,7 @@ public class MainSceneCtrl {
         render(recipes);
     }
 
+
     /**
      * opens recipe FXML for the purpose of adding one.
      */
@@ -496,7 +549,13 @@ public class MainSceneCtrl {
     public void editRecipe() {
         RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            String alertMessage = switch(primaryCtrl.getUILanguage()) {
+                case "nl" -> "Selecteer a.u.b. een recept.";
+                case "de" -> "Wähle zuerst ein Rezept.";
+                case "ro" -> "Selecteaza mai intai o reteta.";
+                default -> "Select a recipe first.";
+            };
+            new Alert(Alert.AlertType.INFORMATION, alertMessage).showAndWait();
             return;
         }
         primaryCtrl.showAddRecipe(selected);
@@ -506,7 +565,13 @@ public class MainSceneCtrl {
     public void cloneRecipe() {
         RecipeDTO selected = recipeList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            new Alert(Alert.AlertType.INFORMATION, "Select a recipe first.").showAndWait();
+            String alertMessage = switch(primaryCtrl.getUILanguage()) {
+                case "nl" -> "Selecteer a.u.b. een recept.";
+                case "de" -> "Wähle zuerst ein Rezept.";
+                case "ro" -> "Selecteaza mai intai o reteta.";
+                default -> "Select a recipe first.";
+            };
+            new Alert(Alert.AlertType.INFORMATION, alertMessage).showAndWait();
             return;
         }
         primaryCtrl.showAddRecipeClone(selected);
@@ -522,6 +587,23 @@ public class MainSceneCtrl {
     public void Filter() {
         System.out.println("Filtering recipes");
         primaryCtrl.showFilter();
+    }
+    @FXML
+    public void shop(){
+        System.out.println("shopping recipes");
+        RecipeDTO selected = recipeList
+                .getSelectionModel()
+                .getSelectedItem();
+
+        if (selected == null) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setHeaderText("No recipe selected");
+            alert.setContentText("Please select a recipe first.");
+            alert.show();
+            return;
+        }
+
+        primaryCtrl.openShopping(selected);
     }
 
     @FXML
@@ -551,9 +633,11 @@ public class MainSceneCtrl {
 
         //Set initial file name to the recipe's name
         fileChooser.setInitialFileName(downloadService.getRecipeName() + ".txt");
+
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files", "*.txt"));
 
         Stage stage = new Stage();
+
         File file = fileChooser.showSaveDialog(stage);
 
         if (file != null) {
@@ -576,10 +660,26 @@ public class MainSceneCtrl {
         //not yet working, unsure how to deal with deleting yet
     }
 
+    /**
+     * Changes the language filter so it works for
+     * all languages toggled
+     * @param event
+     */
     @FXML
     public void toggleLanguageFilter(ActionEvent event) {
         CheckMenuItem source = (CheckMenuItem) event.getSource();
-        String language = source.getText().toLowerCase().replace("show ", "").replace(" recipes", "");
+        String language = switch (source.getId()) {
+            case "englishFilter" -> "english";
+            case "dutchFilter" -> "dutch";
+            case "germanFilter" -> "german";
+            case "romanianFilter" -> "romanian";
+            default -> null;
+        };
+
+        if (language == null) {
+            System.err.println("Unknown language filter source: " + source.getId());
+            return;
+        }
 
         if (source.isSelected()) {
             if (!selectedLanguages.contains(language)) {
@@ -593,4 +693,131 @@ public class MainSceneCtrl {
         configUtils.write(config);
         refreshRecipes(searchField.getText());
     }
+
+    /**
+     * Changes the flag of the language dropdown menu to the given flag
+     * @param langCode the flag that should be changed to
+     * */
+    public void changeLanguageFlag(String langCode){
+        String flagURL = switch(langCode){
+            case "nl" -> "/images/dutch_flag.png";
+            case "de" -> "/images/german_flag.png";
+            case "ro" -> "/images/romanian_flag.png";
+            default -> "/images/us_flag.png";
+        };
+        //getClass().getResourceAsStream(flagURL)
+        Image image = new Image(flagURL, true);
+        languageImage.setImage(image);
+        languageImage.setVisible(true);
+        System.out.println("New flag image set!");
+    }
+    private boolean pantryFilterActive = false;
+    private Integer filterMinCalories = null;
+    private Integer filterMaxCalories = null;
+    private List<ShoppingListEntry> filterSelectedPantry = List.of();
+
+    private boolean filterOnlyMode = false;
+    public void filterByCaloriesAndPantry(Integer minCalories, Integer maxCalories,
+                                          List<ShoppingListEntry> selectedPantry,
+                                          boolean onlyMode) {
+        pantryFilterActive = true;
+        filterMinCalories = minCalories;
+        filterMaxCalories = maxCalories;
+        filterSelectedPantry = (selectedPantry == null) ? List.of() : new ArrayList<>(selectedPantry);
+        filterOnlyMode = onlyMode;
+
+        refreshRecipes(searchField.getText());
+    }
+
+    public void clearPantryFilters() {
+        pantryFilterActive = false;
+        filterMinCalories = null;
+        filterMaxCalories = null;
+        filterSelectedPantry = List.of();
+        filterOnlyMode = false;
+    }
+    public void refreshRecipes(String query) {
+
+        List<RecipeDTO> serverRecipes = server.getAllRecipes(query, selectedLanguages);
+
+        // favorites mode (keep your existing behavior)
+        if (favoritesOnlyMode) {
+            serverRecipes = serverRecipes.stream()
+                    .filter(r -> favorites.contains(r.id))
+                    .toList();
+        }
+
+        // pantry filter mode (NEW)
+        if (pantryFilterActive) {
+
+            Map<String, ShoppingListEntry> pantry = pantryByName();
+
+            serverRecipes = serverRecipes.stream()
+                    .filter(r -> filterMinCalories == null || r.calories >= filterMinCalories)
+                    .filter(r -> filterMaxCalories == null || r.calories <= filterMaxCalories)
+                    .filter(r -> pantryTextMatch(r, filterSelectedPantry, filterOnlyMode))
+                    //.filter(r -> pantryCanCook(r, pantry)) TODO: precise qunatitys.
+                    .toList();
+        }
+
+        filteredRecipes = serverRecipes;     // IMPORTANT
+        render(filteredRecipes);
+    }
+    private boolean pantryTextMatch(RecipeDTO r, List<ShoppingListEntry> selected, boolean onlyMode) {
+        if (selected == null || selected.isEmpty()) return true;
+        if (r.ingredients == null) return false;
+
+        var recipeNames = r.ingredients.stream()
+                .map(i -> i.name == null ? "" : i.name.trim().toLowerCase())
+                .filter(s -> !s.isBlank())
+                .toList();
+
+        // treat selection as a set of ingredient names (ignore amount/unit for now)
+        var selectedNames = selected.stream()
+                .map(e -> e.ingredientName == null ? "" : e.ingredientName.trim().toLowerCase())
+                .filter(s -> !s.isBlank())
+                .distinct()
+                .toList();
+
+        if (onlyMode) {
+            return recipeNames.stream().allMatch(selectedNames::contains);
+        } else {
+            return selectedNames.stream().allMatch(recipeNames::contains);
+        }
+    }
+
+    private Map<String, ShoppingListEntry> pantryByName() {
+        Config config = configUtils.read();
+
+        Map<String, ShoppingListEntry> map = new HashMap<>();
+        for (ShoppingListEntry e : config.pantryList) {
+            if (e.ingredientName == null) continue;
+            map.put(e.ingredientName.trim().toLowerCase(), e);
+        }
+        return map;
+    }
+
+    private boolean pantryCanCook(RecipeDTO recipe, Map<String, ShoppingListEntry> pantry) { //TODO.
+        if (recipe.ingredients == null) return false;
+
+        for (RecipeIngredientDTO req : recipe.ingredients) {
+            if (req.name == null) return false;
+
+            ShoppingListEntry have = pantry.get(req.name.trim().toLowerCase());
+            if (have == null) return false;
+
+            if (have.unit != req.unit) return false;
+            if (have.amount < req.amount) return false;
+        }
+        return true;
+    }
+
+    /**
+     * Goes to shopping list.
+     */
+    @FXML
+    public void goToShoppingList() {
+        primaryCtrl.showShoppingList();
+    }
+
 }

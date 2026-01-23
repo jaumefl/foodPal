@@ -6,6 +6,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -18,6 +19,8 @@ public class Config {
     public List<String> languageFilter;
 
     public List<Long> favoriteRecipeIds;
+    public List<ShoppingListEntry> shoppingList = new ArrayList<>();
+    public List<ShoppingListEntry> pantryList = new ArrayList<>();
 
     /**
      * creates the config object with user preferences

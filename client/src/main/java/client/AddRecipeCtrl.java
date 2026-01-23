@@ -12,6 +12,8 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.cell.TextFieldListCell;
+import javafx.util.converter.DefaultStringConverter;
 
 import java.util.HashSet;
 import java.util.List;
@@ -50,8 +52,48 @@ public class AddRecipeCtrl {
 
     @FXML
     public void initialize() {
-        languageField.setItems(FXCollections.observableArrayList("English", "Dutch", "German"));
+        languageField.setItems(FXCollections.observableArrayList("English","Dutch","German", "Romanian"));
         refreshIngredientsList();
+        ingredientsList.setOnMouseClicked(e -> {
+            if (e.getClickCount() == 2) {
+                RecipeIngredientDraft selected =
+                        ingredientsList.getSelectionModel().getSelectedItem();
+
+                if (selected != null) {
+                    primaryCtrl.editRecipeIngredient(selected);
+                }
+            }
+        });
+        stepsList.setEditable(true);
+
+        stepsList.setCellFactory(lv -> {
+            TextFieldListCell<String> cell =
+                    new TextFieldListCell<>(new DefaultStringConverter()) {
+
+                        @Override
+                        public void commitEdit(String newValue) {
+                            if (newValue == null) {
+                                cancelEdit();
+                                return;
+                            }
+                            String trimmed = newValue.trim();
+                            if (trimmed.isEmpty()) {
+                                cancelEdit();
+                                return;
+                            }
+                            super.commitEdit(trimmed);
+                        }
+                    };
+
+            cell.setOnMouseClicked(e -> {
+                if (e.getClickCount() == 2 && !cell.isEmpty()) {
+                    stepsList.edit(cell.getIndex());
+                }
+            });
+
+            return cell;
+        });
+
     }
 
     public void setCreateMode() {
@@ -144,7 +186,7 @@ public class AddRecipeCtrl {
 
     @FXML
     public void addIngredient() {
-        primaryCtrl.showIngredientManager();
+        primaryCtrl.showIngredientManagerForAdd();
     }
 
     /**
@@ -217,7 +259,7 @@ public class AddRecipeCtrl {
      * this has become rather complicated.
      * first of all i want to check so that nothing is null.
      * then i create a recipe request without the ingredients, grabbing stuff only from the fields
-     * if im not in edit mode , i just add the recipes and then the ingredients
+     * if im not in edit mode, i just add the recipes and then the ingredients
      * if i am in edit mode, things change:
      * i have to first call the server update recipe
      * then for all the ingredients that haven't already been added
@@ -230,23 +272,52 @@ public class AddRecipeCtrl {
         String language = languageField.getValue();
         List<String> steps = stepsList.getItems();
 
+        //Transalte alerts
+        String noName = switch (primaryCtrl.getUILanguage()){
+          case "de" -> "Rezept hat keine Name.";
+          case "nl" -> "Recept heeft geen naam.";
+          case "ro" -> "Reteta nu are nume.";
+          default -> "Recipe has no name.";
+        };
+
         if (name == null || name.isBlank()) {
-            alert("Recipe has no name.");
+            alert(noName);
             return;
         }
+
+        String noLanguage = switch(primaryCtrl.getUILanguage()){
+            case "de" -> "Rezept hat keine Sprache.";
+            case "nl" -> "Recept heeft geen taal.";
+            case "ro" -> "Reteta nu are limba.";
+            default -> "Recipe has no language.";
+        };
 
         if (language == null || language.isBlank()) {
-            alert("Recipe has no language.");
+            alert(noLanguage);
             return;
         }
+
+        String noSteps = switch(primaryCtrl.getUILanguage()){
+            case "nl" -> "Instructies zijn leeg.";
+            case "de" -> "Anweisungen sind leer.";
+            case "ro" -> "Pasi sunt goi.";
+            default -> "Steps are blank.";
+        };
 
         if (steps == null || steps.isEmpty()) {
-            alert("Steps are blank.");
+            alert(noSteps);
             return;
         }
 
+        String noIngredients = switch(primaryCtrl.getUILanguage()){
+            case "nl" -> "Recept heeft geen ingrediënten";
+            case "de" -> "Rezept hat kein Zutaten";
+            case "ro" -> "Reteta nu are ingrediente";
+            default -> "Recipe has no ingredients";
+        };
+
         if (primaryCtrl.currentIngredientsToAdd.isEmpty()) {
-            alert("Recipe has no ingredients.");
+            alert(noIngredients);
             return;
         }
 
@@ -275,6 +346,10 @@ public class AddRecipeCtrl {
                 }
             } else {
                 server.updateRecipe(editingId, req);
+                for (Long ingredientId : originalIngredientIds) {
+                    server.removeIngredientFromRecipe(editingId, ingredientId);
+                }
+
                 for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
                     if (!originalIngredientIds.contains(d.ingredientId)) {
                         server.addIngredientToRecipe(editingId, d.ingredientId, d.amount, d.unitId);
@@ -289,7 +364,13 @@ public class AddRecipeCtrl {
 
         } catch (Exception e) {
             e.printStackTrace();
-            alert("Error saving recipe:\n" + e.getMessage());
+            String saveError = switch(primaryCtrl.getUILanguage()){
+                case "nl" -> "Een fout is opgetreden tijdens het opslaan:\n";
+                case "de" -> "Error mit Rezept speichern:\n";
+                case "ro" -> "Eroare la salvarea retetei:\n";
+                default -> "Error saving recipe:\n";
+            };
+            alert(saveError + e.getMessage());
         }
     }
 
@@ -313,4 +394,6 @@ public class AddRecipeCtrl {
     public void refreshIngredientsList() {
         ingredientsList.getItems().setAll(primaryCtrl.currentIngredientsToAdd);
     }
+
+
 }

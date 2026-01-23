@@ -6,9 +6,9 @@
 
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="156.0" prefWidth="275.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.OrderCtrl">
    <children>
-      <Button mnemonicParsing="false" onAction="#orderByName" text="Order By Name" />
-      <Button mnemonicParsing="false" onAction="#orderByIngredientCount" text="Order By Ingredient Count" />
-      <Button mnemonicParsing="false" onAction="#orderByCaloriesIncreasing" text="Order By Calories Increasing" />
-      <Button mnemonicParsing="false" onAction="#orderByCaloriesDecreasing" text="Order By Calories Decreasing" />
+      <Button mnemonicParsing="false" onAction="#orderByName" text="%order_by_name" />
+      <Button mnemonicParsing="false" onAction="#orderByIngredientCount" text="%order_by_ingredient" />
+      <Button mnemonicParsing="false" onAction="#orderByCaloriesIncreasing" text="%order_by_calories_inc" />
+      <Button mnemonicParsing="false" onAction="#orderByCaloriesDecreasing" text="%order_by_calories_dec" />
    </children>
 </VBox>

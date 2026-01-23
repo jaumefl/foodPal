@@ -67,8 +67,8 @@ public class SignupTest {
     }
 
 
-    @Test
-    public void initTest(){
-        assertTrue(true);
-    }
+//    @Test
+//    public void initTest(){
+//        assertTrue(true);
+//    }
 }

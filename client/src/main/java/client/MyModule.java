@@ -15,6 +15,8 @@
  */
 package client;
 
+import ShoppingList.ShopIngredientsCtrl;
+import ShoppingList.ShoppingListCtrl;
 import client.utils.ConfigUtils;
 import client.utils.ServerUtils;
 import com.google.inject.Binder;
@@ -42,5 +44,8 @@ public class MyModule implements Module {
         binder.bind(OrderCtrl.class).in(Scopes.SINGLETON);
         binder.bind(FilterCtrl.class).in(Scopes.SINGLETON);
         binder.bind(ShoppingListCtrl.class).in(Scopes.SINGLETON);
+
+        binder.bind(ShopIngredientsCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(client.ShoppingList.AddToShoppingAndPantryCtrl.class).in(Scopes.SINGLETON);
     }
 }
