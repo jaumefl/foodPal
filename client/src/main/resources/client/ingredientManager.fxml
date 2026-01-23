@@ -72,6 +72,7 @@
 
                     <VBox spacing="10.0">
                         <Label fx:id="nameLabel" text="—"/>
+                        <Label fx:id="usedInRecipesLabel" text="Used in recipes: —"/>
                         <Label fx:id="caloriesLabel" text="—"/>
                         <Label fx:id="proteinLabel" text="—"/>
                         <Label fx:id="fatLabel" text="—"/>

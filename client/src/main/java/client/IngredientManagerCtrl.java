@@ -26,6 +26,8 @@ public class IngredientManagerCtrl {
     @FXML
     private ChoiceBox<UnitDTO> unitChoice;
 
+    @FXML
+    private Label usedInRecipesLabel;
     @FXML private Label nameLabel;
     @FXML private Label proteinLabel;
     @FXML private Label fatLabel;
@@ -163,6 +165,8 @@ public class IngredientManagerCtrl {
 
     }
 
+
+
     @FXML
     public void editIngredient() {
         openEditSelectedIngredient();
@@ -172,8 +176,16 @@ public class IngredientManagerCtrl {
      * Refreshes list view and makes ingredient pairs.
      */
     public void refreshIngredients() {
+        // remember current selection
+        IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
+        Long selectedId = (selected == null) ? null : selected.id;
         List<IngredientDTO> ingredients = server.getAllIngredients();
         ingredientList.getItems().setAll(ingredients);
+        if (selectedId != null) {
+            selectIngredientById(selectedId);
+            IngredientDTO reselected = ingredientList.getSelectionModel().getSelectedItem();
+            if (reselected != null) showIngredientDetails(reselected);
+        }
     }
 
     /**
@@ -231,6 +243,7 @@ public class IngredientManagerCtrl {
 
         openAddMode();
     }
+
 
     public void clearFields() {
         nameLabel.setText("");
@@ -325,5 +338,6 @@ public class IngredientManagerCtrl {
         fatLabel.setText("Fat per 100g: " + ingredient.fat);
         caloriesLabel.setText("Calories per 100g: " + ingredient.calories);
         descriptionLabel.setText("Description: " + ingredient.description);
+        usedInRecipesLabel.setText("Used in recipes: " + ingredient.recipeCount);
     }
 }

@@ -13,6 +13,8 @@ public class IngredientDTO {
     public Integer calories;
     public String description;
 
+    public long recipeCount;
+
     /**
      * Empty constructor for JSON serialization.
      */

@@ -357,6 +357,7 @@ public class AddRecipeCtrl {
             }
 
             reset();
+            primaryCtrl.ingredientManagerCtrl.refreshIngredients();
             primaryCtrl.mainSceneCtrl.bigRefresh();
             primaryCtrl.showMainMenu();
 
