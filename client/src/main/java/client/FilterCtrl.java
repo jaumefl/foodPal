@@ -93,9 +93,12 @@ public class FilterCtrl {
 
                     {
                         checkBox.setOnAction(e -> {
+                            ShoppingListEntry item = getItem();
+                            if (item == null) return;
+
                             if (checkBox.isSelected()) {
                                 pantryIngredientList.getSelectionModel()
-                                        .select(getItem());
+                                        .select(item);
                             } else {
                                 pantryIngredientList.getSelectionModel()
                                         .clearSelection(getIndex());
@@ -112,9 +115,11 @@ public class FilterCtrl {
                             return;
                         }
 
+                        String unitName = (item.unit == null || item.unit.name == null) ? "" : item.unit.name;
+
                         checkBox.setText(
                                 item.ingredientName + " – " +
-                                        String.format("%.2f", item.amount) + " " + item.unit
+                                        String.format("%.2f", item.amount) + " " + unitName
                         );
 
                         checkBox.setSelected(
