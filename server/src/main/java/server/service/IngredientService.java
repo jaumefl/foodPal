@@ -23,6 +23,15 @@ public class IngredientService {
     }
 
     @Transactional
+    public void deleteIngredientEverywhere(long ingredientId) {
+        // remove from all recipes first (join table)
+        recipeIngredientRepo.deleteByIngredient_Id(ingredientId);
+        // then delete ingredient itself
+        ingredientRepo.deleteById(ingredientId);
+    }
+
+
+    @Transactional
     public void deleteIngredient(long id) {
 
         if (!ingredientRepo.existsById(id)) {

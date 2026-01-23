@@ -24,6 +24,7 @@ public class PrimaryCtrl {
     private Scene signUpScene;
     private Scene orderScene;
     private Scene filterScene;
+    private Scene addUnitScene;
     private FilterCtrl filterCtrl;
     private Scene userMangerScene;
     public LoginData loggedInUser; //Current user logged in.
@@ -49,6 +50,8 @@ public class PrimaryCtrl {
     public ShopIngredientsCtrl shopIngredientsCtrl;
     public Scene shopIngredients;
 
+    public AddUnitCtrl addUnitCtrl;
+
 
     private ServerUtils serverUtils;
 
@@ -72,12 +75,13 @@ public class PrimaryCtrl {
                      Pair<RecipePopupCtrl, Parent> recipePopup,
                      Pair<AddRecipeCtrl, Parent> addRecipe,
                      Pair<IngredientManagerCtrl, Parent> ingredientManager,
+                     Pair<AddUnitCtrl, Parent> addUnit,
                      Pair<AddIngredientCtrl, Parent> addIngredient,
                      Pair<ShoppingListCtrl, Parent> shoppingList,
                      Pair<ShopIngredientsCtrl, Parent> shopIngredients,
                      Pair<AddToShoppingAndPantryCtrl, Parent> addToShopAndPantry,
                      Main appInstance
-                     ) {
+    ) {
 
 
         this.appInstance = appInstance;
@@ -87,6 +91,7 @@ public class PrimaryCtrl {
         this.mainSceneCtrl = main.getKey();
         this.ingredientManagerCtrl = ingredientManager.getKey();
         this.addRecipeCtrl=addRecipe.getKey();
+        this.addUnitCtrl = addUnit.getKey();
         // SHOPPING LIST SCENE SETUP
         this.shoppingListCtrl = shoppingList.getKey();
         this.shopIngredientsCtrl = shopIngredients.getKey();
@@ -96,7 +101,7 @@ public class PrimaryCtrl {
         reloadFXMLPairs(
                 login, main, signUp, order,
                 filter, userManger, recipePopup, addRecipe,
-                ingredientManager, addIngredient, shoppingList,shopIngredients,addToShopAndPantry);
+                ingredientManager, addIngredient, addUnit, shoppingList,shopIngredients,addToShopAndPantry);
         showLogin();
         stage.show();
     }
@@ -192,6 +197,12 @@ public class PrimaryCtrl {
         stage.setScene(shoppingListScene);
     }
 
+    public void showAddUnit() {
+        stage.setTitle("Adding unit");
+        addUnitCtrl.setCreateMode();
+        stage.setScene(addUnitScene);
+    }
+
 
 
 
@@ -220,10 +231,11 @@ public class PrimaryCtrl {
                                 Pair<AddRecipeCtrl, Parent> addRecipe,
                                 Pair<IngredientManagerCtrl, Parent> ingredientManager,
                                 Pair<AddIngredientCtrl, Parent> addIngredient,
+                                Pair<AddUnitCtrl, Parent> addUnit,
                                 Pair<ShoppingListCtrl, Parent> shoppingList,
                                 Pair<ShopIngredientsCtrl, Parent> shopIngredients,
                                 Pair<AddToShoppingAndPantryCtrl, Parent> addToShopAndPantry
-                                ){
+    ){
         this.loginScene = new Scene(login.getValue());
         this.mainScene = new Scene(main.getValue());
         this.orderScene = new Scene(order.getValue());
@@ -234,6 +246,7 @@ public class PrimaryCtrl {
         this.addRecipeScene = new Scene(addRecipe.getValue());
         this.ingredientManagerScene = new Scene(ingredientManager.getValue());
         this.addIngredientScene = new Scene(addIngredient.getValue());
+        this.addUnitScene = new Scene(addUnit.getValue());
         // SHOPPING LIST SCENE SETUP
         this.shoppingListScene = new Scene(shoppingList.getValue());
         this.addToShopAndPantryScene = new Scene(addToShopAndPantry.getValue());
@@ -280,9 +293,9 @@ public class PrimaryCtrl {
     public String getUILanguage(){
         return appInstance.getUILanguage();
         /*  Supported langCodes
-        * en
-        * de
-        * nl
-        * */
+         * en
+         * de
+         * nl
+         * */
     }
 }

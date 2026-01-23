@@ -39,6 +39,7 @@ public class MyModule implements Module {
         binder.bind(UserManagementCtrl.class).in(Scopes.SINGLETON);
         binder.bind(RecipePopupCtrl.class).in(Scopes.SINGLETON);
         binder.bind(AddRecipeCtrl.class).in(Scopes.SINGLETON);
+        binder.bind(AddUnitCtrl.class).in(Scopes.SINGLETON);
         binder.bind(IngredientManagerCtrl.class).in(Scopes.SINGLETON);
         binder.bind(AddIngredientCtrl.class).in(Scopes.SINGLETON);
         binder.bind(OrderCtrl.class).in(Scopes.SINGLETON);

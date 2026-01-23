@@ -29,6 +29,7 @@ import commons.LoginData;
 import commons.Config;
 import commons.Unit;
 import commons.dto.*;
+import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.core.MediaType;
 import org.glassfish.jersey.client.ClientConfig;
 
@@ -98,6 +99,9 @@ public class ServerUtils {
         server = tempServer;        //Returns serverIP to original address
         return false;
     }
+
+
+
 
     /**
      * Checks the availability of the server by sending a request.
@@ -433,6 +437,23 @@ public class ServerUtils {
         }
     }
 
+    public void deleteIngredientEverywhere(long id) {
+        ClientBuilder.newClient()
+                .target(server)
+                .path("api/ingredients/" + id + "/everywhere")
+                .request()
+                .delete();
+    }
+
+    public UnitDTO addUnit(UnitDTO dto) {
+        return ClientBuilder.newClient()
+                .target(server)
+                .path("api/units/")
+                .request()
+                .post(Entity.entity(dto, MediaType.APPLICATION_JSON), UnitDTO.class);
+    }
+
+
     public RecipeDTO getRecipeById(long id) {
         return ClientBuilder.newClient()
                 .target(server)
@@ -440,5 +461,7 @@ public class ServerUtils {
                 .request()
                 .get(RecipeDTO.class);
     }
+
+
 
 }

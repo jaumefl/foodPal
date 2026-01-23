@@ -27,6 +27,12 @@ public class IngredientController {
         this.recipeIngredientRepo = recipeIngredientRepo;
     }
 
+    @DeleteMapping("/{id}/everywhere")
+    public void deleteIngredientEverywhere(@PathVariable long id) {
+        ingredientService.deleteIngredientEverywhere(id);
+    }
+
+
     /**
      * adds an ingredient
      * @param dto - the dto of the ingr to be added
