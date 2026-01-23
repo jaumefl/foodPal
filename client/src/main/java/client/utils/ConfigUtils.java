@@ -7,7 +7,8 @@ import java.io.IOException;
 
 public class ConfigUtils {
 
-    private static final File CONFIG_FILE = new File("clientConfig.json");
+    private static final File CONFIG_FILE =
+            new File(System.getProperty("user.home"), ".clientConfig.json");
 
     /**
      * Serializes the config files and writes it into CONFIG_FILE.

@@ -224,7 +224,7 @@ public class MainSceneCtrl {
             }
         });
 
-        changeLanguageFlag(configUtils.read().language);
+        changeLanguageFlag(config.language);
 
     }
 
@@ -476,17 +476,26 @@ public class MainSceneCtrl {
     public void refreshRecipes(String query) {
         System.out.println("Refreshing recipes with query: " + query);
 
-        // Get the latest recipes from the server as DTOs
         List<RecipeDTO> serverRecipes = server.getAllRecipes(query, selectedLanguages);
 
+        // favorites mode
         if (favoritesOnlyMode) {
-            // Filter the server results by your local favorites list
-            filteredRecipes = serverRecipes.stream()
+            serverRecipes = serverRecipes.stream()
                     .filter(r -> favorites.contains(r.id))
                     .toList();
-        } else {
-            filteredRecipes = serverRecipes;
         }
+
+        // pantry filter mode
+        if (pantryFilterActive) {
+            serverRecipes = serverRecipes.stream()
+                    .filter(r -> filterMinCalories == null || r.calories >= filterMinCalories)
+                    .filter(r -> filterMaxCalories == null || r.calories <= filterMaxCalories)
+                    .filter(r -> pantryTextMatch(r, filterSelectedPantry, filterOnlyMode))
+                    .filter(r -> pantryCanCook(r, pantryByName())) // enable when ready
+                    .toList();
+        }
+
+        filteredRecipes = serverRecipes;
         render(filteredRecipes);
     }
 
@@ -705,7 +714,6 @@ public class MainSceneCtrl {
             case "ro" -> "/images/romanian_flag.png";
             default -> "/images/us_flag.png";
         };
-        //getClass().getResourceAsStream(flagURL)
         Image image = new Image(flagURL, true);
         languageImage.setImage(image);
         languageImage.setVisible(true);
@@ -736,33 +744,7 @@ public class MainSceneCtrl {
         filterSelectedPantry = List.of();
         filterOnlyMode = false;
     }
-    public void refreshRecipes(String query) {
 
-        List<RecipeDTO> serverRecipes = server.getAllRecipes(query, selectedLanguages);
-
-        // favorites mode (keep your existing behavior)
-        if (favoritesOnlyMode) {
-            serverRecipes = serverRecipes.stream()
-                    .filter(r -> favorites.contains(r.id))
-                    .toList();
-        }
-
-        // pantry filter mode (NEW)
-        if (pantryFilterActive) {
-
-            Map<String, ShoppingListEntry> pantry = pantryByName();
-
-            serverRecipes = serverRecipes.stream()
-                    .filter(r -> filterMinCalories == null || r.calories >= filterMinCalories)
-                    .filter(r -> filterMaxCalories == null || r.calories <= filterMaxCalories)
-                    .filter(r -> pantryTextMatch(r, filterSelectedPantry, filterOnlyMode))
-                    //.filter(r -> pantryCanCook(r, pantry)) TODO: precise qunatitys.
-                    .toList();
-        }
-
-        filteredRecipes = serverRecipes;     // IMPORTANT
-        render(filteredRecipes);
-    }
     private boolean pantryTextMatch(RecipeDTO r, List<ShoppingListEntry> selected, boolean onlyMode) {
         if (selected == null || selected.isEmpty()) return true;
         if (r.ingredients == null) return false;
@@ -790,25 +772,53 @@ public class MainSceneCtrl {
         Config config = configUtils.read();
 
         Map<String, ShoppingListEntry> map = new HashMap<>();
+        if (config == null || config.pantryList == null) return map;
+
         for (ShoppingListEntry e : config.pantryList) {
-            if (e.ingredientName == null) continue;
+            if (e == null || e.ingredientName == null) continue;
             map.put(e.ingredientName.trim().toLowerCase(), e);
         }
         return map;
     }
 
-    private boolean pantryCanCook(RecipeDTO recipe, Map<String, ShoppingListEntry> pantry) { //TODO.
-        if (recipe.ingredients == null) return false;
+    private static String norm(String s) {
+        return s == null ? "" : s.trim().toLowerCase();
+    }
+
+    private static Double toGrams(double amount, Double gramsFactor) {
+        return gramsFactor == null ? null : amount * gramsFactor;
+    }
+
+    private boolean pantryCanCook(RecipeDTO recipe, Map<String, ShoppingListEntry> pantry) {
+        if (recipe == null || recipe.ingredients == null) return false;
 
         for (RecipeIngredientDTO req : recipe.ingredients) {
-            if (req.name == null) return false;
+            if (req == null || req.name == null) return false;
 
             ShoppingListEntry have = pantry.get(req.name.trim().toLowerCase());
             if (have == null) return false;
 
-            if (have.unit != req.unit) return false;
-            if (have.amount < req.amount) return false;
+            Double haveGf = (have.unit != null) ? have.unit.gramsFactor : null;
+            Double reqGf  = req.gramsFactor;
+
+            // Case 1: both convertible
+            if (haveGf != null && reqGf != null) {
+                double haveGrams = have.amount * haveGf;
+                double reqGrams  = req.amount * reqGf;
+
+                if ((int)haveGrams != (int)reqGrams) return false;
+                continue;
+            }
+
+            // Case 2: non-convertible units (pcs, scoops, etc.)
+            String haveUnitName = have.unit != null ? have.unit.name : null;
+            String reqUnitName  = req.unitName;
+
+            if (haveUnitName == null || reqUnitName == null) return false;
+            if (!haveUnitName.equalsIgnoreCase(reqUnitName)) return false;
+            if ((int)have.amount<(int)req.amount) return false;
         }
+
         return true;
     }
 

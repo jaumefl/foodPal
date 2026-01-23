@@ -346,15 +346,13 @@ public class AddRecipeCtrl {
                 }
             } else {
                 server.updateRecipe(editingId, req);
+
                 for (Long ingredientId : originalIngredientIds) {
                     server.removeIngredientFromRecipe(editingId, ingredientId);
                 }
 
                 for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
-                    if (!originalIngredientIds.contains(d.ingredientId)) {
-                        server.addIngredientToRecipe(editingId, d.ingredientId, d.amount, d.unitId);
-                        originalIngredientIds.add(d.ingredientId);
-                    }
+                    server.addIngredientToRecipe(editingId, d.ingredientId, d.amount, d.unitId);
                 }
             }
 

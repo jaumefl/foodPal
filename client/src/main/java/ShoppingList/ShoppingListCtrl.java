@@ -7,6 +7,7 @@ import com.google.inject.Inject;
 import commons.Config;
 import commons.ShoppingListEntry;
 import commons.Unit;
+import commons.dto.UnitDTO;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
@@ -15,6 +16,7 @@ import javafx.stage.FileChooser;
 import java.io.File;
 import java.io.PrintWriter;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class ShoppingListCtrl {
@@ -23,6 +25,7 @@ public class ShoppingListCtrl {
     private final ConfigUtils configUtils;
     private final ServerUtils server;
     private final Map<Long, String> recipeNameById = new HashMap<>();
+    private List<UnitDTO> units;
 
 
     @FXML
@@ -43,6 +46,7 @@ public class ShoppingListCtrl {
 
     @FXML
     public void initialize() {
+        units = server.getAllUnits();
         setupShoppingCellFactory();
         setupPantryCellFactory();
         refresh();
@@ -66,14 +70,46 @@ public class ShoppingListCtrl {
         shoppingListView.getItems().setAll(config.shoppingList);
     }
 
+    private Unit toUnit(UnitDTO dto) {
+        if (dto == null) return null;
+        Unit u = new Unit();
+        u.id = dto.id;
+        u.name = dto.name;
+        u.gramsFactor = dto.gramsFactor;
+        return u;
+    }
 
+    private UnitDTO findUnitDTO(Unit unit) {
+        if (unit == null || units == null) return null;
+
+        if (unit.id != 0) {
+            for (UnitDTO u : units) {
+                if (u != null && u.id == unit.id) return u;
+            }
+        }
+
+        if (unit.name != null) {
+            for (UnitDTO u : units) {
+                if (u != null && u.name != null && u.name.equalsIgnoreCase(unit.name)) return u;
+            }
+        }
+
+        return null;
+    }
+
+    private boolean sameUnit(Unit a, Unit b) {
+        if (a == null || b == null) return false;
+        if (a.id != 0 && b.id != 0) return a.id == b.id;
+        if (a.name == null || b.name == null) return false;
+        return a.name.equalsIgnoreCase(b.name);
+    }
 
     private void setupShoppingCellFactory() {
         shoppingListView.setCellFactory(list -> new ListCell<>() {
 
             private final Label displayLabel = new Label();   // shows "Ingredient (Recipe)" or just "Ingredient"
             private final TextField amountField = new TextField();
-            private final ComboBox<Unit> unitBox = new ComboBox<>();
+            private final ComboBox<UnitDTO> unitBox = new ComboBox<>();
             private final Button saveBtn = new Button("Save");
             private final Button deleteBtn = new Button("Delete");
             private final Button toPantryBtn = new Button("to Pantry");
@@ -81,11 +117,28 @@ public class ShoppingListCtrl {
             private final HBox container = new HBox(10);
 
             {
-                unitBox.getItems().setAll(Unit.values());
+                if (units != null) unitBox.getItems().setAll(units);
+
+                unitBox.setCellFactory(lv -> new ListCell<>() {
+                    @Override
+                    protected void updateItem(UnitDTO item, boolean empty) {
+                        super.updateItem(item, empty);
+                        setText(empty || item == null ? null : item.name);
+                    }
+                });
+
+                unitBox.setButtonCell(new ListCell<>() {
+                    @Override
+                    protected void updateItem(UnitDTO item, boolean empty) {
+                        super.updateItem(item, empty);
+                        setText(empty || item == null ? null : item.name);
+                    }
+                });
+
                 amountField.setPrefWidth(70);
 
                 container.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
-                container.getChildren().addAll(displayLabel, amountField, unitBox, saveBtn, deleteBtn,toPantryBtn);
+                container.getChildren().addAll(displayLabel, amountField, unitBox, saveBtn, deleteBtn, toPantryBtn);
 
                 saveBtn.setOnAction(e -> saveChanges());
                 deleteBtn.setOnAction(e -> deleteItem());
@@ -98,9 +151,10 @@ public class ShoppingListCtrl {
 
                 try {
                     entry.amount = Double.parseDouble(amountField.getText().replace(',', '.'));
-                    entry.unit = unitBox.getValue();
 
-                    if (entry.unit == null) throw new IllegalArgumentException();
+                    UnitDTO picked = unitBox.getValue();
+                    if (picked == null) throw new IllegalArgumentException();
+                    entry.unit = toUnit(picked);
 
                     Config config = configUtils.read();
                     int idx = getIndex();
@@ -118,6 +172,7 @@ public class ShoppingListCtrl {
                     new Alert(Alert.AlertType.ERROR, "Invalid values").show();
                 }
             }
+
             private void moveToPantry() {
                 ShoppingListEntry entry = getItem();
                 if (entry == null) return;
@@ -133,7 +188,7 @@ public class ShoppingListCtrl {
                 // Try to find an existing pantry entry
                 ShoppingListEntry existing = null;
                 for (ShoppingListEntry p : config.pantryList) {
-                    if (p.ingredientName != null && p.unit == unit && p.ingredientName.trim().toLowerCase().equals(nameKey)) {
+                    if (p.ingredientName != null && sameUnit(p.unit, unit) && p.ingredientName.trim().toLowerCase().equals(nameKey)) {
                         existing = p;
                         break;
                     }
@@ -157,7 +212,6 @@ public class ShoppingListCtrl {
                 refresh();
             }
 
-
             private void deleteItem() {
                 int idx = getIndex();
                 if (idx < 0) return;
@@ -170,7 +224,6 @@ public class ShoppingListCtrl {
                 shoppingListView.getItems().remove(idx);
             }
 
-
             @Override
             protected void updateItem(ShoppingListEntry item, boolean empty) {
                 super.updateItem(item, empty);
@@ -182,7 +235,7 @@ public class ShoppingListCtrl {
 
                 // Fill editable fields
                 amountField.setText(String.format("%.2f", item.amount));
-                unitBox.setValue(item.unit);
+                unitBox.setValue(findUnitDTO(item.unit));
 
                 // Start with ingredient only (always safe)
                 displayLabel.setText(item.ingredientName);
@@ -235,14 +288,31 @@ public class ShoppingListCtrl {
 
             private final Label label = new Label();
             private final TextField amountField = new TextField();
-            private final ComboBox<Unit> unitBox = new ComboBox<>();
+            private final ComboBox<UnitDTO> unitBox = new ComboBox<>();
             private final Button deleteBtn = new Button("delete");
             private final Button saveBtn = new Button("Save");
 
             private final HBox container = new HBox(10);
 
             {
-                unitBox.getItems().setAll(Unit.values());
+                if (units != null) unitBox.getItems().setAll(units);
+
+                unitBox.setCellFactory(lv -> new ListCell<>() {
+                    @Override
+                    protected void updateItem(UnitDTO item, boolean empty) {
+                        super.updateItem(item, empty);
+                        setText(empty || item == null ? null : item.name);
+                    }
+                });
+
+                unitBox.setButtonCell(new ListCell<>() {
+                    @Override
+                    protected void updateItem(UnitDTO item, boolean empty) {
+                        super.updateItem(item, empty);
+                        setText(empty || item == null ? null : item.name);
+                    }
+                });
+
                 amountField.setPrefWidth(70);
 
                 container.getChildren().addAll(
@@ -276,9 +346,10 @@ public class ShoppingListCtrl {
 
                 try {
                     entry.amount = Double.parseDouble(amountField.getText().replace(',', '.'));
-                    entry.unit = unitBox.getValue();
 
-                    if (entry.unit == null) throw new IllegalArgumentException();
+                    UnitDTO picked = unitBox.getValue();
+                    if (picked == null) throw new IllegalArgumentException();
+                    entry.unit = toUnit(picked);
 
                     Config config = configUtils.read();
                     int idx = getIndex();
@@ -296,6 +367,7 @@ public class ShoppingListCtrl {
                     new Alert(Alert.AlertType.ERROR, "Invalid values").show();
                 }
             }
+
             @Override
             protected void updateItem(ShoppingListEntry item, boolean empty) {
                 super.updateItem(item, empty);
@@ -306,12 +378,13 @@ public class ShoppingListCtrl {
                 }
                 label.setText(item.ingredientName);
                 amountField.setText(String.format("%.2f", item.amount));
-                unitBox.setValue(item.unit);
+                unitBox.setValue(findUnitDTO(item.unit));
 
                 setGraphic(container);
             }
         });
     }
+
     @FXML
     private void downloadShopping() {
         downloadList("shopping.txt", configUtils.read().shoppingList, true);
@@ -334,6 +407,7 @@ public class ShoppingListCtrl {
         configUtils.write(config);
         shoppingListView.getItems().clear();
     }
+
     @FXML
     private void resetPantry() {
         Config config = configUtils.read();
@@ -368,7 +442,8 @@ public class ShoppingListCtrl {
 
         try (PrintWriter w = new PrintWriter(file)) {
             for (ShoppingListEntry e : list) {
-                String line = e.ingredientName + " - " + e.amount + " " + e.unit;
+                String unitName = (e.unit == null || e.unit.name == null) ? "" : e.unit.name;
+                String line = e.ingredientName + " - " + e.amount + " " + unitName;
 
                 if (showRecipe && e.recipeId != null) {
                     try {

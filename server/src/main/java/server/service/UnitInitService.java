@@ -16,19 +16,19 @@ public class UnitInitService {
 
     @PostConstruct
     public void init() {
-        seed("g", "MASS", 1.0);
-        seed("kg", "MASS", 1000.0);
-        seed("pcs", "COUNT", 100.0);
-        seed("pinch", "OTHER", 0.3);
-        seed("teaspoon", "OTHER", 5.0);
-        seed("tablespoon", "OTHER", 15.0);
-        seed("cup", "OTHER", 250.0);
+        seed("g", 1.0);
+        seed("kg", 1000.0);
+        seed("pcs", 100.0);
+        seed("pinch", 0.3);
+        seed("teaspoon",  5.0);
+        seed("tablespoon", 15.0);
+        seed("cup", 250.0);
     }
 
-    private void seed(String name, String category, Double gramsFactor) {
+    private void seed(String name, Double gramsFactor) {
         if (unitRepo.existsByNameIgnoreCase(name)) return;
 
-        Unit u = new Unit(name, category, gramsFactor);
+        Unit u = new Unit(name, gramsFactor);
         unitRepo.save(u);
     }
 }
