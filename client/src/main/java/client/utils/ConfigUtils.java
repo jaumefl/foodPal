@@ -7,37 +7,32 @@ import java.io.IOException;
 
 public class ConfigUtils {
 
-    private static final File CONFIG_FILE =
-            new File(System.getProperty("user.home"), ".clientConfig.json");
+    private final File configFile;
 
-    /**
-     * Serializes the config files and writes it into CONFIG_FILE.
-     * Creates the file in case it does not exist.
-     * @param config the preferences user has (language, url, favourite recipes)
-     */
+    public ConfigUtils() {
+        this(new File(System.getProperty("user.home"), ".clientConfig.json"));
+    }
+
+    public ConfigUtils(File configFile) {
+        this.configFile = configFile;
+    }
+
     public void write(Config config) {
-        ObjectMapper mapper = new ObjectMapper();
         try {
-            mapper.writeValue(CONFIG_FILE, config);
+            new ObjectMapper().writeValue(configFile, config);
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
-    /**
-     * Loads the config from CONFIG_FILE (local file from disk).
-     * @return the config object created
-     */
     public Config read() {
-        ObjectMapper mapper = new ObjectMapper();
         try {
-            if (CONFIG_FILE.exists()) {
-                return mapper.readValue(CONFIG_FILE, Config.class);
+            if (configFile.exists()) {
+                return new ObjectMapper().readValue(configFile, Config.class);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
-        // Return default config if file doesn't exist
         return new Config();
     }
 }

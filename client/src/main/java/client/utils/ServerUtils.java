@@ -59,6 +59,10 @@ public class ServerUtils {
         this.configUtils = configUtils;
         this.config = configUtils.read();
 
+        System.out.println("user.home=" + System.getProperty("user.home"));
+        System.out.println("loaded serverUrl=" + config.serverUrl);
+
+
         // Initialization logic moved from static block to constructor
         if (config.serverUrl == null || config.serverUrl.isEmpty()) {
             this.server = "http://localhost:8080/";
