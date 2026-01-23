@@ -18,20 +18,20 @@
         <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
     </padding>
 
-    <Text text="Add Unit">
+    <Text text="%addUnit.title">
         <font>
             <Font size="18.0"/>
         </font>
     </Text>
 
     <VBox spacing="6.0">
-        <Label text="Name"/>
-        <TextField fx:id="nameField" promptText="e.g. tbsp"/>
+        <Label text="%addUnit.name"/>
+        <TextField fx:id="nameField" promptText="%addUnit.name.prompt"/>
     </VBox>
 
     <VBox spacing="6.0">
-        <Label text="gramsFactor"/>
-        <TextField fx:id="gramsFactorField" promptText="e.g. 15"/>
+        <Label text="%addUnit.gramsFactor"/>
+        <TextField fx:id="gramsFactorField" promptText="%addUnit.gramsFactor.prompt"/>
     </VBox>
 
     <Label fx:id="errorLabel" textFill="RED" wrapText="true"/>
@@ -40,8 +40,8 @@
 
     <HBox spacing="10.0">
         <Region HBox.hgrow="ALWAYS"/>
-        <Button text="Cancel" onAction="#cancel" minWidth="90.0"/>
-        <Button text="Create" onAction="#create" minWidth="90.0" defaultButton="true"/>
+        <Button text="%addUnit.cancel" onAction="#cancel" minWidth="90.0"/>
+        <Button text="%addUnit.create" onAction="#create" minWidth="90.0" defaultButton="true"/>
     </HBox>
 
 </VBox>

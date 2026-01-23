@@ -61,7 +61,7 @@
                             <Label text="%unit"/>
                             <HBox spacing="8.0">
                                 <ChoiceBox fx:id="unitChoice" HBox.hgrow="ALWAYS" prefWidth="200.0"/>
-                                <Button text="Add" onAction="#addCustomUnit" minWidth="60.0"/>
+                                <Button text="%add" onAction="#addCustomUnit" minWidth="60.0"/>
                             </HBox>
                         </VBox>
 

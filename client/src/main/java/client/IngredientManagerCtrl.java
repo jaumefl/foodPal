@@ -105,14 +105,69 @@ public class IngredientManagerCtrl {
 
         long count = selected.recipeCount; // coming from server
 
+        String language = primaryCtrl.getUILanguage();
         if (count > 1) {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-            alert.setTitle("Delete ingredient");
-            alert.setHeaderText("This ingredient is used in " + count + " recipes.");
-            alert.setContentText("Delete it from all recipes and remove it permanently?");
+            switch (language) {
+                case "en":
+                    alert.setTitle("Delete ingredient");
+                    alert.setHeaderText("This ingredient is used in " + count + " recipes.");
+                    alert.setContentText("Delete it from all recipes and remove it permanently?");
+                    break;
 
-            ButtonType yes = new ButtonType("Yes", ButtonBar.ButtonData.YES);
-            ButtonType no = new ButtonType("No", ButtonBar.ButtonData.NO);
+                case "nl":
+                    alert.setTitle("Ingrediënt verwijderen");
+                    alert.setHeaderText("Dit ingrediënt wordt gebruikt in " + count + " recepten.");
+                    alert.setContentText("Uit alle recepten verwijderen en definitief wissen?");
+                    break;
+
+                case "de":
+                    alert.setTitle("Zutat löschen");
+                    alert.setHeaderText("Diese Zutat wird in " + count + " Rezepten verwendet.");
+                    alert.setContentText("Aus allen Rezepten löschen und dauerhaft entfernen?");
+                    break;
+
+                case "ro":
+                    alert.setTitle("Ștergere ingredient");
+                    alert.setHeaderText("Acest ingredient este folosit în " + count + " rețete.");
+                    alert.setContentText("Ștergi din toate rețetele și îl elimini definitiv?");
+                    break;
+
+                default:
+                    alert.setTitle("Delete ingredient");
+                    alert.setHeaderText("This ingredient is used in " + count + " recipes.");
+                    alert.setContentText("Delete it from all recipes and remove it permanently?");
+            }
+
+            ButtonType yes;
+            ButtonType no;
+
+            switch (language) {
+                case "en":
+                    yes = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+                    no  = new ButtonType("No",  ButtonBar.ButtonData.NO);
+                    break;
+
+                case "nl":
+                    yes = new ButtonType("Ja",  ButtonBar.ButtonData.YES);
+                    no  = new ButtonType("Nee", ButtonBar.ButtonData.NO);
+                    break;
+
+                case "de":
+                    yes = new ButtonType("Ja",    ButtonBar.ButtonData.YES);
+                    no  = new ButtonType("Nein",  ButtonBar.ButtonData.NO);
+                    break;
+
+                case "ro":
+                    yes = new ButtonType("Da", ButtonBar.ButtonData.YES);
+                    no  = new ButtonType("Nu", ButtonBar.ButtonData.NO);
+                    break;
+
+                default:
+                    yes = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+                    no  = new ButtonType("No",  ButtonBar.ButtonData.NO);
+            }
+
             alert.getButtonTypes().setAll(yes, no);
 
             var result = alert.showAndWait();
