@@ -29,7 +29,7 @@
                 <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#goToUserManagement" text="%account" />
                 <Button fx:id="favFilterBtn" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#toggleFavoritesFilter" text="%favorite" />
                 <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#AddRecipe" text="%add" />
-                <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#goToShoppingList" text="List" />
+                <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#goToShoppingList" text="%list" />
 
                 <MenuButton minHeight="-Infinity" minWidth="-Infinity" text="%view">
                     <items>

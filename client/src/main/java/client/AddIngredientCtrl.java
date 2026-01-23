@@ -147,7 +147,10 @@ public class AddIngredientCtrl {
             if(throughShopping){
                 primaryCtrl.addToShoppingAndPantryCtrl.refreshIngredients();
             }
-            else primaryCtrl.ingredientManagerCtrl.refreshIngredients();
+            else {
+                primaryCtrl.ingredientManagerCtrl.refreshIngredients();
+                primaryCtrl.addRecipeCtrl.refreshIngredientsList();
+            }
             setCreateMode();
             goBack();
 

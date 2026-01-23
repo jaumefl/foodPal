@@ -97,6 +97,7 @@ public class Main extends Application {
         var addRecipe = FXML.load(AddRecipeCtrl.class, UILanguage, "client", "addRecipe.fxml");
         var ingredientManager = FXML.load(IngredientManagerCtrl.class,
                 UILanguage, "client", "ingredientManager.fxml");
+        var addUnit = FXML.load(AddUnitCtrl.class, UILanguage, "client", "addUnit.fxml");
         var addIngredient = FXML.load(AddIngredientCtrl.class, UILanguage, "client", "addIngredient.fxml");
         var order = FXML.load(OrderCtrl.class, UILanguage, "client", "order.fxml");
         var filter = FXML.load(FilterCtrl.class, UILanguage, "client", "filter.fxml");
@@ -112,12 +113,12 @@ public class Main extends Application {
             primary.reloadFXMLPairs(
                     login, main, signUp, order,
                     filter, userManager, recipePopup, addRecipe,
-                    ingredientManager, addIngredient, shoppingList,shopIngredients,addToShoppingAndPantry);
+                    ingredientManager, addIngredient, addUnit, shoppingList,shopIngredients,addToShoppingAndPantry);
         }else{
             System.out.println("Initializing UI");
             primary.init(primaryStage,
                     login, main, signUp, order, filter, userManager,
-                    recipePopup, addRecipe, ingredientManager, addIngredient,
+                    recipePopup, addRecipe, ingredientManager, addUnit, addIngredient,
                     shoppingList,shopIngredients,addToShoppingAndPantry, this);
 
             primaryStage.show();

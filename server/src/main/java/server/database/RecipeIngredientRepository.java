@@ -10,7 +10,7 @@ import java.util.Optional;
 public interface RecipeIngredientRepository extends JpaRepository<Recipe_Ingredient, Long> {
 
     void deleteByRecipe_Id(long recipeId);
-
+    void deleteByIngredient_Id(long ingredientId);
     Optional<Recipe_Ingredient> findByRecipe_IdAndIngredient_Id(long recipeId, long ingredientId);
 
     boolean existsByIngredient_Id(long ingredientId);
