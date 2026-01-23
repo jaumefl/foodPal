@@ -28,11 +28,7 @@ import client.ShoppingList.AddToShoppingAndPantryCtrl;
 import ShoppingList.ShopIngredientsCtrl;
 import ShoppingList.ShoppingListCtrl;
 import client.utils.ServerUtils;
-import commons.Config;
 import javafx.application.Application;
-import javafx.scene.Parent;
-import javafx.stage.Stage;
-import javafx.util.Pair;
 import javafx.stage.Stage;
 
 public class Main extends Application {
