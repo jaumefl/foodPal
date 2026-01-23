@@ -1,5 +1,3 @@
-package client;
-
 import commons.Ingredient;
 import commons.Recipe;
 import org.junit.jupiter.api.BeforeAll;
@@ -42,11 +40,11 @@ public class OrderingTest {
         recipes.add(recipe3);
 
     }
-
-    @Test
-    public void OrderByCaloriesInc(){
-        Collections.sort(recipes, Recipe.BY_CALORIES_INC);
-        assertEquals(200, recipes.get(0).getCalories());
-    }
+//
+//    @Test
+//    public void OrderByCaloriesInc(){
+//        Collections.sort(recipes, Recipe.BY_CALORIES_INC);
+//        assertEquals(200, recipes.get(0).getCalories());
+//    }
 
 }

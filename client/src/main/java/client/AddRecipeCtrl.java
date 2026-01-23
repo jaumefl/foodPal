@@ -12,6 +12,8 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.cell.TextFieldListCell;
+import javafx.util.converter.DefaultStringConverter;
 
 import java.util.HashSet;
 import java.util.List;
@@ -52,6 +54,46 @@ public class AddRecipeCtrl {
     public void initialize() {
         languageField.setItems(FXCollections.observableArrayList("English","Dutch","German", "Romanian"));
         refreshIngredientsList();
+        ingredientsList.setOnMouseClicked(e -> {
+            if (e.getClickCount() == 2) {
+                RecipeIngredientDraft selected =
+                        ingredientsList.getSelectionModel().getSelectedItem();
+
+                if (selected != null) {
+                    primaryCtrl.editRecipeIngredient(selected);
+                }
+            }
+        });
+        stepsList.setEditable(true);
+
+        stepsList.setCellFactory(lv -> {
+            TextFieldListCell<String> cell =
+                    new TextFieldListCell<>(new DefaultStringConverter()) {
+
+                        @Override
+                        public void commitEdit(String newValue) {
+                            if (newValue == null) {
+                                cancelEdit();
+                                return;
+                            }
+                            String trimmed = newValue.trim();
+                            if (trimmed.isEmpty()) {
+                                cancelEdit();
+                                return;
+                            }
+                            super.commitEdit(trimmed);
+                        }
+                    };
+
+            cell.setOnMouseClicked(e -> {
+                if (e.getClickCount() == 2 && !cell.isEmpty()) {
+                    stepsList.edit(cell.getIndex());
+                }
+            });
+
+            return cell;
+        });
+
     }
 
     public void setCreateMode() {
@@ -134,7 +176,7 @@ public class AddRecipeCtrl {
 
     @FXML
     public void addIngredient() {
-        primaryCtrl.showIngredientManager();
+        primaryCtrl.showIngredientManagerForAdd();
     }
 
     /**
@@ -283,12 +325,17 @@ public class AddRecipeCtrl {
                 }
             } else {
                 server.updateRecipe(editingId, req);
+                for (Long ingredientId : originalIngredientIds) {
+                    server.removeIngredientFromRecipe(editingId, ingredientId);
+                }
+
                 for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
-                    if (!originalIngredientIds.contains(d.ingredientId)) {
-                        server.addIngredientToRecipe(editingId, d.ingredientId, d.amount, d.unit);
-                        // so if user hits Save twice, it won't try to add again
-                        originalIngredientIds.add(d.ingredientId);
-                    }
+                    server.addIngredientToRecipe(editingId, d.ingredientId, d.amount, d.unit);
+                }
+
+                originalIngredientIds.clear();
+                for (RecipeIngredientDraft d : primaryCtrl.currentIngredientsToAdd) {
+                    originalIngredientIds.add(d.ingredientId);
                 }
             }
 

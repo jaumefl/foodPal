@@ -36,6 +36,8 @@ public class IngredientManagerCtrl {
     @FXML
     private Button deleteIngredientButton;
 
+    private RecipeIngredientDraft editingDraft;
+
     /**
      * constructor
      * @param primaryCtrl to change between stages.
@@ -102,21 +104,13 @@ public class IngredientManagerCtrl {
             }
         });
 
-        ingredientList.setOnMouseClicked(e -> {
-            IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
-            if (selected != null) {
-                System.out.println(selected.name);
-                nameLabel.setText("Name: "+selected.name);
-                carbsLabel.setText("Carbs per 100g: "+String.valueOf(selected.carbs));
-                proteinLabel.setText("Protein per 100g: "+String.valueOf(selected.protein));
-                fatLabel.setText("Fat per 100g: "+String.valueOf(selected.fat));
-                caloriesLabel.setText("Calories per 100g: "+String.valueOf(selected.calories));
+        ingredientList.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((obs, oldVal, selected) -> {
+                    if (selected == null) return;
 
-
-                descriptionLabel.setText("Description: "+selected.description);
-
-            }
-        });
+                    showIngredientDetails(selected);
+                });
     }
 
 
@@ -136,12 +130,11 @@ public class IngredientManagerCtrl {
      * If ingredient is selected lets you click on button and eventually will let you add it to recipe.
      * COULD MAKE DISAPPEARING BUTTON but I tried to but couldn't figure it out.
      * addToRecipeButton.setDisable(true);
-     *
      * ingredientList.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
      *     addToRecipeButton.setDisable(newVal == null);
      * }); something like this in initialize.
      */
-    @FXML
+
     public void addToRecipe() {
         IngredientDTO selected = ingredientList.getSelectionModel().getSelectedItem();
         if (selected == null) {
@@ -187,6 +180,71 @@ public class IngredientManagerCtrl {
         amountField.clear();
 
         System.out.println("Added ingredient "+selected.name);
+
+        openAddMode();
+    }
+
+    public void clearFields() {
+        nameLabel.setText("");
+        amountField.clear();
+    }
+
+    public void openAddMode(){
+        ingredientList.setDisable(false);
+        editingDraft = null;
+        clearFields();
+    }
+
+    public void openEditMode(RecipeIngredientDraft draft) {
+        ingredientList.setDisable(true);
+        editingDraft = draft;
+        selectIngredientById(draft.ingredientId);
+
+        amountField.setText(String.valueOf(draft.amount));
+        unitChoice.setValue(draft.unit);
+
+    }
+
+    public void updateIngredient() {
+        editingDraft.amount = Integer.parseInt(amountField.getText());
+        editingDraft.unit = unitChoice.getValue();
+
+        primaryCtrl.addRecipeCtrl.refreshIngredientsList();
+        openAddMode();
+    }
+
+    @FXML
+    public void addIngredientToRecipe(){
+        if(editingDraft == null){
+            addToRecipe();
+        } else{
+            updateIngredient();
+        }
+    }
+
+    private void selectIngredientById(Long ingredientId) {
+        if (ingredientId == null) return;
+
+        for (IngredientDTO dto : ingredientList.getItems()) {
+            if (ingredientId.equals(dto.id)) {
+                ingredientList.getSelectionModel().select(dto);
+                ingredientList.scrollTo(dto);
+                break;
+            }
+        }
+    }
+
+    private void showIngredientDetails(IngredientDTO ingredient) {
+        if (ingredient == null) return;
+
+        System.out.println(ingredient.name);
+
+        nameLabel.setText("Name: " + ingredient.name);
+        carbsLabel.setText("Carbs per 100g: " + ingredient.carbs);
+        proteinLabel.setText("Protein per 100g: " + ingredient.protein);
+        fatLabel.setText("Fat per 100g: " + ingredient.fat);
+        caloriesLabel.setText("Calories per 100g: " + ingredient.calories);
+        descriptionLabel.setText("Description: " + ingredient.description);
     }
 
 }
