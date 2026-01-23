@@ -51,9 +51,4 @@ public class UserManagementCtrl {
             System.out.println("Error deleting user: " + e.getMessage());
         }
     }
-
-
-
-
-
 }
