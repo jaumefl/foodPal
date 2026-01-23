@@ -1,0 +1,53 @@
+# Week 09 – Team 19 Meeting Agenda
+## Meeting Information
+| *Item*         | *Details*                                                                                                                                                |
+|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *Chair*        | Munteanu, David-Ioan                                                                                                                                          |
+| *Minute taker* | van Delft, Bas                                                                                                                                    |
+| *Date*         | 23-01-2026                                                                                                                                                 |
+| *Time*         | 13:45 - 14:25                                                                                                                                          |
+| *Location*     | Physical                                                                                                                                    |
+| *Attendees*    | De Castro González, Mateo<br/> Munteanu, David-Ioan <br/>van Delft, Bas<br/>Mitu, Dragos-Andrei<br/>Ferrer, Jaume<br/>Etezadi, Behdad ||
+
+---
+## 1. Opening (1 minute)
+
+## 2. Additions or questions about the agenda (2 minutes)
+
+## 3. TA announcements (2 minutes)
+
+## 4. Questions to the TA (5 minutes)
+- Dependency injection and use of Guice, initial commit/ template modification
+- How do the reviewers download the project? Maybe we can replicate it to make sure our basic requirements work
+
+## 5. Presentation of Current App to TA (3 minutes)
+
+---
+
+## 6. Status quo from everyone (5 minutes)
+- (Is there anyone still working on a feature?)
+- Gitlab is working very slow, we should finish as soon as we can without taking time extensions into account
+
+## 7. Overview over requirements (10 minutes)
+- **Basic**: we go over them together again, would be amazing if this could be checked on a clean copy (check TA second question)
+- **Nutrition**: Andrei Mitu
+- **Searching**: David
+- **Shopping**: Mateo
+- **Language**: Bas and David
+
+## 8. Assigning last minute tasks (0-5 minutes)
+- Only relevant if anything is missing from backlog
+
+## 9. What can we do on the last day for a grade bump? (5 minutes)
+- A good chance we can't do much more than requirements but good to look over them.
+- **Issues**
+- **Milestones**
+- More line coverage on **tests**
+- David and Bas should push their notes right after the meeting
+
+## 10. README editing (2 minutes)
+- Include anything that might not seem intuitive in the app or anything worthy of a grade increase in requirements
+
+---
+
+## 11. Closure (1 minute)
